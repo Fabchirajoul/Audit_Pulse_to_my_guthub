@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Audit Planning Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet" />
+    <link href="{{ url_for('static', filename='CSS/styles.css') }}" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  </head>
+
+  <body>
+    <!-- Sidebar -->
+    <div
+      class="sidebar d-flex flex-column justify-content-between bg-dark text-white"
+      style="height: 100vh; width: 250px; padding: 20px">
+      <!-- Top Navigation -->
+      <div>
+        <!-- Logo -->
+        <div class="text-center mb-4">
+          <img src="static/IMAGES/logo.JPG" alt="Logo" class="img-fluid" style="max-height: 50px" />
+        </div>
+
+        <!-- Main Navigation -->
+        <nav class="nav flex-column">
+          <a class="nav-link text-white active" href="{{ url_for('Audit_Manager_Dashboard') }}">
+            <i class="fas fa-home me-2"></i>
+            Home
+          </a>
+          <div>
+            <li class="nav-item">
+              <div class="d-flex justify-content-between align-items-center">
+                <!-- Left side: link to route -->
+                <a href="" class="nav-link text-white small w-100">
+                  <i class="fas fa-calendar-check me-2"></i>
+                  Minutes and Reports
+                </a>
+
+                <!-- Right side: toggle collapse -->
+                <button
+                  class="btn btn-sm text-white"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#minutesReportsMenu"
+                  aria-expanded="false"
+                  aria-controls="minutesReportsMenu">
+                  <i class="fas fa-chevron-down small"></i>
+                </button>
+              </div>
+
+              <!-- Sub-menu items -->
+              <div class="collapse ms-3" id="minutesReportsMenu">
+                <ul class="nav flex-column mt-2">
+                  <li class="nav-item">
+                    <a href="" class="nav-link text-white small">Committee Meeting Minutes</a>
+                  </li>
+                  <li class="nav-item">
+                    <a href="" class="nav-link text-white small">Prior Year Annual Financial Statement</a>
+                  </li>
+                  <li class="nav-item">
+                    <a href="" class="nav-link text-white small">Fraud Reports and Whistle Blowing</a>
+                  </li>
+                  <li class="nav-item">
+                    <a href="" class="nav-link text-white small">Strategic Documents</a>
+                  </li>
+                  <li class="nav-item">
+                    <a href="" class="nav-link text-white small">Policies</a>
+                  </li>
+                </ul>
+              </div>
+            </li>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Bottom Navigation -->
+      <div>
+        <hr class="border-secondary" />
+
+        <!-- Settings and Admin Links -->
+        <nav class="nav flex-column px-1 mb-3">
+          <a class="nav-link text-white" href="{{ url_for('Chief_Executive_Officer_Dashboard_user_Management') }}">
+            <i class="fas fa-users me-2"></i>
+            User Management
+          </a>
+          <a
+            class="nav-link text-white position-relative"
+            href="{{ url_for('Chief_Executive_Officer_Dashboard_Announcement') }}">
+            <i class="fas fa-bullhorn me-2"></i>
+            Announcements
+            <span class="position-absolute top-0 end-0 translate-middle badge rounded-pill bg-danger">3</span>
+          </a>
+          <a class="nav-link text-white" href="{{ url_for('Chief_Executive_Officer_Dashboard_Settings') }}">
+            <i class="fas fa-cog me-2"></i>
+            Settings
+          </a>
+        </nav>
+
+        <!-- User Profile -->
+        <div class="d-flex align-items-center">
+          <img src="/static/IMAGES/profile pic.JPG" alt="User" class="rounded-circle me-2" width="40" height="40" />
+          <div>
+            <div class="fw-semibold">Andile Mncube</div>
+            <a href="{{ url_for('logout') }}" class="text-light text-decoration-none small">
+              <i class="fas fa-sign-out-alt me-1"></i>
+              Log Out
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <!-- Page Header -->
+      <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap">
+        <div class="mb-4 page-header">
+          <h3 class="fw-bold mb-2">AUDIT MANAGER DASHBOARD | REVIEW TEAM UPDATES</h3>
+        </div>
+      </div>
+
+      <!-- Tabs for Audit Manager Workflow Steps 5–8 -->
+      <div class="bg-white p-4 rounded shadow-sm mb-4">
+        <h6 class="fw-bold mb-4">
+          <i class="fas fa-tasks me-2 text-primary"></i>
+          Junior Auditor Workflow
+        </h6>
+
+        <!-- Tab Navigation -->
+        <ul class="nav nav-tabs mb-3" id="juniorTabs" role="tablist">
+          <li class="nav-item">
+            <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tasks">Assigned Tasks</button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#checklists">Use Templates</button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#evidence">Upload Evidence</button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tests">Test Results</button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#irregularities">Flag Irregularities</button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#review">Respond to Feedback</button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#complete">Mark Complete</button>
+          </li>
+        </ul>
+
+        <!-- Tab Content -->
+        <div class="tab-content" id="juniorTabsContent">
+          <!-- Assigned Tasks -->
+          <div class="tab-pane fade show active" id="tasks">
+            <div class="mb-3">
+              <p class="text-muted small">These are the tasks assigned by your Senior Auditor:</p>
+              <ul class="list-group small">
+                <li class="list-group-item">✔️ Review vendor payments for Q1</li>
+                <li class="list-group-item">✔️ Inspect procurement policy compliance</li>
+                <li class="list-group-item">❗ Collect supporting documents for asset audit</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Use Templates -->
+          <div class="tab-pane fade" id="checklists">
+            <form>
+              <label class="form-label small fw-semibold">Select Template</label>
+              <select class="form-select mb-3">
+                <option>Checklist: Financial Audit</option>
+                <option>Template: Asset Verification</option>
+                <option>Checklist: Policy Compliance</option>
+              </select>
+              <p class="text-muted small">Use the template during your fieldwork or upload a filled checklist below.</p>
+              <input type="file" class="form-control" />
+            </form>
+          </div>
+
+          <!-- Upload Evidence -->
+          <div class="tab-pane fade" id="evidence">
+            <form>
+              <label class="form-label small fw-semibold">Upload Audit Evidence</label>
+              <input type="file" class="form-control mb-2" />
+              <input type="text" class="form-control" placeholder="Label (e.g., Payment Invoice Jan 2025)" />
+            </form>
+          </div>
+
+          <!-- Test Results -->
+          <div class="tab-pane fade" id="tests">
+            <form>
+              <label class="form-label small fw-semibold">Enter Test Procedure Results</label>
+              <textarea
+                class="form-control"
+                rows="4"
+                placeholder="Describe what was tested and the result..."></textarea>
+            </form>
+          </div>
+
+          <!-- Flag Irregularities -->
+          <div class="tab-pane fade" id="irregularities">
+            <form>
+              <label class="form-label small fw-semibold">Flag Irregularities</label>
+              <textarea
+                class="form-control"
+                rows="3"
+                placeholder="Describe any non-compliance, missing docs, or red flags..."></textarea>
+            </form>
+          </div>
+
+          <!-- Respond to Feedback -->
+          <div class="tab-pane fade" id="review">
+            <form>
+              <label class="form-label small fw-semibold">Feedback from Senior Auditor</label>
+              <textarea class="form-control" rows="3" readonly>
+This field will be auto-filled based on review.</textarea
+              >
+              <label class="form-label small fw-semibold mt-3">Your Response</label>
+              <textarea class="form-control" rows="3" placeholder="Respond to the comments above..."></textarea>
+            </form>
+          </div>
+
+          <!-- Mark as Complete -->
+          <div class="tab-pane fade" id="complete">
+            <form>
+              <div class="form-check mb-3">
+                <input class="form-check-input" type="checkbox" id="confirmDone" />
+                <label class="form-check-label small" for="confirmDone">
+                  I confirm all tasks are complete and documentation is submitted.
+                </label>
+              </div>
+              <div class="text-end">
+                <button class="btn btn-success">
+                  <i class="fas fa-check-circle me-1"></i>
+                  Mark as Complete
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      const triggerTabList = document.querySelectorAll("#auditTabs button");
+      triggerTabList.forEach(function (tab) {
+        tab.addEventListener("click", function (event) {
+          const tabTrigger = new bootstrap.Tab(tab);
+          tabTrigger.show();
+        });
+      });
+    </script>
+  </body>
+</html>

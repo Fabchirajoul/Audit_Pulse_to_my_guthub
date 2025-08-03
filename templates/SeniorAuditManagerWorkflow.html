@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Audit Planning Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet" />
+    <link href="{{ url_for('static', filename='CSS/styles.css') }}" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="/static/JS/minutes.js"></script>
+    <script src="/static/JS/assessment_and_response.js"></script>
+  </head>
+
+  <body>
+    <!-- Sidebar -->
+    <div class="sidebar d-flex flex-column justify-content-between bg-dark text-white">
+      <!-- Top Navigation -->
+      <div>
+        <!-- Logo -->
+        <div class="text-center mb-4">
+          <img src="static/IMAGES/logo.JPG" alt="Logo" class="img-fluid" style="max-height: 50px" />
+        </div>
+
+        <!-- Main Navigation -->
+        <nav class="nav flex-column">
+          <a class="nav-link text-white active" href="{{ url_for('Senior_Auditor_Dashboard') }}">
+            <i class="fas fa-home me-2"></i>
+            Home
+          </a>
+
+          <a class="nav-link text-white" href="Senior_Auditor_Dashboard_view_all_uploaded_documents">
+            <i class="fas fa-calendar-check me-2"></i>
+            View Uploaded Planning Templates
+          </a>
+           <a class="nav-link text-white" href="{{ url_for('Senior_audit_Manager_Dashboard_execution') }}">
+            <i class="fas fa-calendar-check me-2"></i>
+            Execution
+          </a>
+          <a class="nav-link text-white" href="">
+            <i class="fas fa-calendar-check me-2"></i>
+            Reporting
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Navigation -->
+      <div>
+        <hr class="border-secondary" />
+
+        <!-- Settings and Admin Links -->
+        <nav class="nav flex-column px-1 mb-3">
+          <a
+            class="nav-link text-white position-relative"
+            href="{{ url_for('Senior_Auditor_Dashboard_Announcement') }}">
+            <i class="fas fa-bullhorn me-2"></i>
+            Announcements {% if unread_announcement_count > 0 %}
+            <span class="position-absolute top-0 end-0 translate-middle badge rounded-pill bg-danger">
+              {{ unread_announcement_count }}
+            </span>
+            {% endif %}
+          </a>
+          <a class="nav-link text-white" href="{{ url_for('Senior_Auditor_Dashboard_Settings') }}">
+            <i class="fas fa-cog me-2"></i>
+            Settings
+          </a>
+        </nav>
+
+        <!-- User Profile and Logout -->
+        <div class="sidebar-footer mt-auto px-3 py-4 border-top">
+          <div class="d-flex align-items-center mb-2">
+            <img
+              src="{{ user_profile['profile_picture'] or url_for('static', filename='IMAGES/default_profile.jpg') }}"
+              alt="User"
+              class="rounded-circle me-2 border border-light"
+              style="width: 40px; height: 40px; object-fit: cover" />
+            <div>
+              <div class="fw-semibold text-white">{{ user_profile['full_name'] }}</div>
+              <small class="text-muted">{{ user_profile['account_type'] }}</small>
+            </div>
+          </div>
+
+          <a
+            href="{{ url_for('logout') }}"
+            class="btn btn-outline-light w-100 d-flex align-items-center justify-content-center gap-2">
+            <i class="fas fa-sign-out-alt"></i>
+            Log Out
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <!-- Page Header -->
+      <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap">
+        <div class="mb-4 page-header">
+          <h3 class="fw-bold mb-2">SENIOR AUDIT MANAGER DASHBOARD | WORKFLOW</h3>
+          <p class="text-muted mb-0">Senior Audit Manager</p>
+        </div>
+      </div>
+
+      <!-- Tabs for Audit Manager Workflow Steps 5–8 -->
+      <div class="bg-white p-4 rounded shadow-sm mb-4">
+        <div class="mb-3">
+          <a href="{{ url_for('Senior_Auditor_Dashboard') }}" class="btn btn-outline-primary">
+            <i class="fas fa-arrow-left me-2"></i>
+            Back
+          </a>
+        </div>
+
+        <h6 class="fw-bold mb-4">
+          <i class="fas fa-briefcase me-2 text-primary"></i>
+          Senior Auditor Workflow
+        </h6>
+
+        <!-- Conduct Tests: Professional Grouped View -->
+        <div class="tab-pane fade show active" id="test">
+          <div class="mb-4 p-3 bg-light border rounded shadow-sm">
+            <h5 class="mb-0 text-primary">
+              <i class="fas fa-file-alt me-2"></i>
+              Audit Plan:
+              <span class="fw-semibold text-dark">{{ senior_audit_record['Audit_Plan_Name'] }}</span>
+
+              <form method="POST" action="{{ url_for('Senior_Auditor_Dashboard_bulk_submit_all') }}">
+                <input type="hidden" name="audit_plan_name" value="{{ senior_audit_record['Audit_Plan_Name'] }}">
+                <input type="hidden" name="audit_id" value="{{ audit_id }}">
+                <button type="submit" class="btn btn-outline-success btn-sm d-flex align-items-center ms-auto float-end">
+                  <i class="fas fa-share-square me-2"></i>
+                  Submit all to Audit Manager
+                </button>
+              </form>
+              
+              
+            </h5>
+          </div>
+
+          <div>
+            {% with messages = get_flashed_messages(with_categories=true) %} {% if messages %} {% for category, message
+            in messages %}
+            <div class="alert alert-{{ category }} alert-dismissible fade show mt-3" role="alert">
+              {{ message }}
+              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+            {% endfor %} {% endif %} {% endwith %}
+          </div>
+          {% set assignments = senior_audit_record.senior_assignments.values() | list | first %} {% if assignments %} {%
+          set grouped = {} %} {% for a in assignments %} {% set _ = grouped.setdefault(a.main_category,
+          []).append(a.sub_category) %} {% endfor %} {% for main_cat, sub_cats in grouped.items() %}
+          <div class="card mb-4 shadow-sm border-0">
+            <div class="card-header bg-primary text-white fw-semibold">{{ main_cat }}</div>
+            <table class="table table-bordered align-middle text-start">
+              <thead class="table-primary">
+                <tr style="height: 50px">
+                  <th style="width: 30%">Subcategory</th>
+                  <th style="width: 12%">Conduct Status</th>
+                  <th style="width: 18%">Action</th>
+                  <th style="width: 20%">Transfered to AM Status </th>
+                  <th style="width: 20%">Transfer</th>
+
+                 
+                </tr>
+              </thead>
+              <tbody>
+                {% for sub in sub_cats %}
+                {% set status, sent_to_manager, sent_to_cae = sub_category_statuses[(main_cat, sub)] %}
+                <tr style="height: 50px">
+                  <!-- Subcategory -->
+                  <td class="align-middle">{{ sub }}</td>
+              
+                  <!-- Conduct Status -->
+                  <td class="align-middle">
+                    {% set status_class =
+                      'bg-success' if status == 'Performed' else
+                      'bg-info text-dark' if status == 'Started' else
+                      'bg-warning text-dark'
+                    %}
+                    <span class="badge {{ status_class }}">
+                      {{ status }}
+                    </span>
+                  </td>
+                  
+              
+                  <!-- Action Button -->
+                  <td class="align-middle">
+                    {% set route = '#' %}
+                    {% if main_cat == 'Risk-Based Audit Planning' %}
+                      {% set route = url_for('Senior_Auditor_Dashboard_workflow_risk_based_audit_planning', audit_id=audit_id) %}
+                    {% elif main_cat == 'Minutes and Reports' %}
+                      {% set route = url_for('Senior_Auditor_Dashboard_workflow_Minutes_and_meeting', audit_id=audit_id) %}
+                    {% elif main_cat == 'Component Audit Planning and Communication' %}
+                      {% set route = url_for('Senior_Auditor_Dashboard_workflow_component_audit_and_communication', audit_id=audit_id) %}
+                    {% elif main_cat == 'Business Processes' %}
+                      {% set route = url_for('Senior_Auditor_Dashboard_workflow_business_process', audit_id=audit_id) %}
+                    {% elif main_cat == 'Risk Assessment and Response' %}
+                      {% set route = url_for('Senior_Auditor_Dashboard_workflow_risk_assessment_and_response', audit_id=audit_id) %}
+                    {% endif %}
+              
+                    <a href="{{ route }}&sub_category={{ sub }}" class="btn btn-outline-success btn-sm">
+                      <i class="fas fa-play-circle me-1"></i>
+                      Start Workflow
+                    </a>
+                  </td>
+              
+                
+              
+                  <!-- Transfer to AM Status -->
+                  <td class="align-middle">
+                    <span class="badge {{ 'bg-success' if sent_to_manager == 'Yes' else 'bg-warning text-dark' }}">
+                      {{ sent_to_manager }}
+                    </span>
+                  </td>
+
+                    <!-- Send Button -->
+                    <td class="align-middle">
+                      <form method="POST" action="{{ url_for('Senior_Auditor_Dashboard_workflow') }}">
+                        <input type="hidden" name="audit_plan_name" value="{{ senior_audit_record['Audit_Plan_Name'] }}">
+                        <input type="hidden" name="main_category" value="{{ main_cat }}">
+                        <input type="hidden" name="sub_category" value="{{ sub }}">
+                        <input type="hidden" name="audit_id" value="{{ audit_id }}">
+                      
+                        <button type="submit" class="btn btn-outline-success btn-sm d-flex align-items-center">
+                          <i class="fas fa-share-square me-2"></i>
+                          Send to Audit Manager
+                        </button>
+                      </form>
+                      
+                    </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+              
+            </table>
+          </div>
+          {% endfor %} {% else %}
+          <div class="alert alert-info">
+            <i class="fas fa-info-circle me-2"></i>
+            No test categories assigned to you.
+          </div>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Audit Workflow Submission Preview -->
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

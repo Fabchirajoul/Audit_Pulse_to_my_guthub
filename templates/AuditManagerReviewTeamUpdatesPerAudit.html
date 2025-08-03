@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Audit Planning Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet" />
+    <link href="{{ url_for('static', filename='CSS/styles.css') }}" rel="stylesheet" />
+  </head>
+
+  <body>
+    <!-- Sidebar -->
+    <div class="sidebar d-flex flex-column justify-content-between bg-dark text-white">
+      <!-- Top Navigation -->
+      <div>
+        <!-- Logo -->
+        <div class="text-center mb-4">
+          <img src="static/IMAGES/logo.JPG" alt="Logo" class="img-fluid" style="max-height: 50px" />
+        </div>
+
+        <!-- Main Navigation -->
+        <nav class="nav flex-column">
+          <a class="nav-link text-white" href="{{ url_for('Audit_Manager_Dashboard') }}">
+            <i class="fas fa-home me-2"></i>
+            Home
+          </a>
+
+          <a class="nav-link text-white active" href="{{ url_for('Audit_Manager_Dashboard_Review_team_updates') }}">
+            <i class="fas fa-calendar-check me-2"></i>
+            Team Updates
+          </a>
+
+          <a class="nav-link text-white" href="{{ url_for('Audit_Manager_Dashboard_audit_test_plans') }}">
+            <i class="fas fa-calendar-check me-2"></i>
+            Audit Test Plans
+          </a>
+
+          <a class="nav-link text-white" href="{{ url_for('Audit_Manager_Dashboard_planning_documents') }}">
+            <i class="fas fa-calendar-check me-2"></i>
+            Upload Planning Documents
+          </a>
+
+          <a class="nav-link text-white" href="{{ url_for('Audit_Manager_Dashboard_view_all_uploaded_documents') }}">
+            <i class="fas fa-calendar-check me-2"></i>
+            View Uploaded Planning Documents
+          </a>
+                     <a class="nav-link text-white" href="{{ url_for('Audit_Manager_Dashboard_execution') }}">
+            <i class="fas fa-calendar-check me-2"></i>
+            Execution
+          </a>
+
+
+          
+           <a class="nav-link text-white" href="">
+            <i class="fas fa-calendar-check me-2"></i>
+            Reporting
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Navigation -->
+      <div>
+        <hr class="border-secondary" />
+
+        <!-- Settings and Admin Links -->
+        <nav class="nav flex-column px-1 mb-3">
+          <a class="nav-link text-white position-relative" href="{{ url_for('Audit_Manager_Dashboard_Announcement') }}">
+            <i class="fas fa-bullhorn me-2"></i>
+            Announcements {% if unread_announcement_count > 0 %}
+            <span class="position-absolute top-0 end-0 translate-middle badge rounded-pill bg-danger">
+              {{ unread_announcement_count }}
+            </span>
+            {% endif %}
+          </a>
+          <a class="nav-link text-white" href="{{ url_for('Audit_Manager_Dashboard_Settings') }}">
+            <i class="fas fa-cog me-2"></i>
+            Settings
+          </a>
+        </nav>
+
+        <!-- User Profile and Logout -->
+        <div class="sidebar-footer mt-auto px-3 py-4 border-top">
+          <div class="d-flex align-items-center mb-2">
+            <img
+              src="{{ user_profile['profile_picture'] or url_for('static', filename='IMAGES/default_profile.jpg') }}"
+              alt="User"
+              class="rounded-circle me-2 border border-light"
+              style="width: 40px; height: 40px; object-fit: cover" />
+            <div>
+              <div class="fw-semibold text-white">{{ user_profile['full_name'] }}</div>
+              <small class="text-muted">{{ user_profile['account_type'] }}</small>
+            </div>
+          </div>
+
+          <a
+            href="{{ url_for('logout') }}"
+            class="btn btn-outline-light w-100 d-flex align-items-center justify-content-center gap-2">
+            <i class="fas fa-sign-out-alt"></i>
+            Log Out
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <!-- Page Header -->
+      <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap">
+        <div class="mb-4 page-header">
+          <h3 class="fw-bold mb-2">AUDIT MANAGER DASHBOARD | REVIEW TEAM UPDATES</h3>
+          <p class="text-muted mb-0">Audit Manager</p>
+        </div>
+      </div>
+
+      <div class="bg-white p-4 rounded shadow-sm mb-4">
+        <div class="mb-3">
+          <a href="{{ url_for('Audit_Manager_Dashboard_Review_team_updates') }}" class="btn btn-outline-primary">
+            <i class="fas fa-arrow-left me-2"></i>
+            Back
+          </a>
+
+          <button type="submit" class="btn btn-outline-success btn-sm d-flex align-items-center ms-auto float-end">
+            <i class="fas fa-share-square me-2"></i>
+            Submit all to Chief Audit Executives
+          </button>
+        </div>
+
+        
+
+        <br />
+        <div>
+          <h6 class="fw-bold mb-3">
+            <i class="fas fa-file-alt me-2"></i>
+            Audit Plan:
+            <span class="fw-semibold text-dark">{{ audit_plan_name }}</span>
+          </h6>
+          
+          {% for main_cat, items in all_team_submissions_by_main.items() %}
+          <div class="mb-4">
+            <h5 class="fw-bold text-white bg-primary p-2 rounded">{{ main_cat }}</h5>
+            <table class="table table-bordered table-striped table-sm align-middle">
+                <thead class="table-light">
+                  <tr>
+                    <th style="width: 30%">Sub Category</th>
+                    <th class="text-center" style="width: 20%">Verified and Approved?</th>
+                    <th class="text-center" style="width: 10%">Open Submission</th>
+                    <th class="text-center" style="width: 15%">Reporting Action</th>
+                    <th class="text-center" style="width: 15%">Reporting Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for item in items %}
+                  <tr>
+                    <!-- Sub Category -->
+                    <td>{{ item.sub_category }}</td>
+
+                    <!-- Verified and Approved -->
+                    <td class="text-center">
+                      <span class="badge {{ 'bg-success' if item.sent_to_manager == 'Yes' else 'bg-warning text-dark' }}">
+                        {{ item.sent_to_manager }}
+                      </span>
+                    </td>
+
+                    <!-- Open Submission Button -->
+                    <td class="text-center">
+                      <a href="{{ url_for('Audit_Manager_Dashboard_Review_team_updates_per_audit_id_ReviewandSign',
+                                          audit_plan_name=item.audit_plan_name,
+                                          main_category=item.main_category,
+                                          sub_category=item.sub_category) }}"
+                        class="btn btn-sm btn-primary px-3 py-1 d-inline-flex align-items-center gap-1"
+                        title="Open Submission">
+                        <i class="fas fa-folder-open"></i>
+                        Open
+                      </a>
+                    </td>
+
+                    <!-- Reporting Action -->
+                    <td class="text-center">
+                      <a href="#" class="btn btn-sm btn-outline-secondary px-3 py-1 d-inline-flex align-items-center gap-1"
+                        title="Launch Reporting Interface">
+                        <i class="fas fa-file-signature"></i>
+                        Launch Reporting
+                      </a>
+                    </td>
+
+                    <!-- Reporting Status -->
+                    <td class="text-center">
+                      <span class="badge {{ 'bg-success' if item.reporting_status == 'Performed' else 'bg-danger' }}">
+                        {{ item.reporting_status }}
+                      </span>
+                    </td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+          </table>
+
+          </div>
+          {% endfor %}
+
+          <div class="mb-4">
+            <h5 class="fw-bold text-dark bg-info p-3 rounded border border-dark d-flex align-items-center gap-2">
+              <i class="fas fa-users"></i> Team Members
+            </h5>
+            <table class="table table-bordered table-striped table-sm align-middle">
+              <thead class="table-info text-center align-middle">
+                <tr style="font-size: 1rem; font-weight: 600;">
+                  <th class="py-3 border-bottom border-dark">Audit Manager(s)</th>
+                  <th class="py-3 border-bottom border-dark">Senior Auditor(s)</th>
+                  <th class="py-3 border-bottom border-dark">Junior Auditor(s)</th>
+                </tr>
+              </thead>
+              
+              <tbody>
+                <tr>
+
+                 <td>
+                  <ul class="list-unstyled mb-0">
+                    {% if audit_manager_name %}
+                      {% for manager in audit_manager_name %}
+                        <li>{{ manager }}</li>
+                      {% endfor %}
+                    {% else %}
+                      <li class="text-muted">No audit manager assigned.</li>
+                    {% endif %}
+                  </ul>
+                  
+
+                 </td>
+                  
+
+
+                  <td>
+                    <ul class="list-unstyled mb-0">
+                      {% for senior in senior_auditors %}
+                        <li>{{ senior }}</li>
+                      {% else %}
+                        <li class="text-muted">No senior auditors assigned.</li>
+                      {% endfor %}
+                    </ul>
+                  </td>
+                  <td>
+                    <ul class="list-unstyled mb-0">
+                      {% for junior in junior_auditors %}
+                        <li>{{ junior }}</li>
+                      {% else %}
+                        <li class="text-muted">No junior auditors assigned.</li>
+                      {% endfor %}
+                    </ul>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          
+          
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

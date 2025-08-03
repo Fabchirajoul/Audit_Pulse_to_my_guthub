@@ -1,0 +1,1677 @@
+  <div class="mb-3 d-flex justify-content-end">
+                <form method="POST" action="{{ url_for('Senior_Auditor_Dashboard_workflow_business_process') }}">
+                  <input type="hidden" name="mark_complete" value="yes" />
+                  <input type="hidden" name="Audit_Plan_Name" value="{{ senior_audit_record.get('Audit_Plan_Name', '') }}" />
+                  <input type="hidden" name="audit_id" value="{{ audit_id }}" />
+                  <input type="hidden" name="selected_sub_category" value="{{ selected_sub_category }}" />
+              
+                  <button type="submit" class="btn btn-success">
+                    <i class="fas fa-check-circle me-2"></i>
+                    Mark as Complete
+                  </button>
+                </form>
+              </div>
+        
+        
+        
+        
+        
+        
+
+
+        <div>
+          <div class="tab-content" id="seniorTabsContent">
+            <ul class="nav nav-tabs mb-3" id="seniorTabs" role="tablist">
+              <li class="nav-item">
+                <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#auditee" type="button">
+                  Auditee
+                </button>
+              </li>
+
+              <li class="nav-item">
+                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#cashandequivalence" type="button">
+                  Cash and Equivalence
+                </button>
+              </li>
+              <li class="nav-item">
+                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#cshorttermdeposits" type="button">
+                  Short Term Deposits
+                </button>
+              </li>
+              <li class="nav-item">
+                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#investmentequivalnce" type="button">
+                  Investments
+                </button>
+              </li>
+            </ul>
+
+            <div class="tab-content" id="seniorTabsContent">
+              <div class="tab-pane fade show active" id="auditee">
+                <div class="mb-5">
+                  <h3 class="form-label fw-semibold text-uppercase text-primary">
+                    Business cycle: Business cycle: Cash and Equivalence
+                  </h3>
+
+                  <div class="mb-4 p-3 bg-light border rounded shadow-sm">
+                    <h5 class="mb-0 text-primary">
+                      <i class="fas fa-file-alt me-2"></i>
+                      Audit Plan:
+                      <span class="fw-semibold text-dark">{{ senior_audit_record['Audit_Plan_Name'] }}</span>
+                    </h5>
+                  </div>
+
+                  <form method="POST" action="{{ url_for('Senior_Auditor_Dashboard_workflow_business_process' , sub_category='Cash and cash equivalents' , sub_sub_category='auditee') }}">
+
+                    <input type="hidden" name="sub_sub_category" value="New Bank and Cash Balances" />
+
+                    <input type="hidden" name="Audit_Plan_Name" value="{{ senior_audit_record['Audit_Plan_Name'] }}" />
+                    <input type="hidden" name="audit_id" value="{{ audit_id }}" />
+                  
+                    <div class="row g-3">
+                      <div class="col-md-6">
+                        <label class="form-label small fw-semibold">Auditee:</label>
+                        <input
+                          type="text"
+                          name="Auditee"
+                          class="form-control"
+                          value="{{ auditee_data.get('cash', {}).get('Audit_Plan_Auditee', '') }}"
+                          placeholder="Enter Auditee Name"
+                          required />
+                      </div>
+                  
+                      <div class="col-md-6">
+                        <label class="form-label small fw-semibold">Period-end:</label>
+                        <input
+                          type="text"
+                          name="Period_end"
+                          class="form-control"
+                          value="{{ auditee_data.get('cash', {}).get('Audit_Plan_Period_End', '') }}"
+                          placeholder="Enter Period End"
+                          required />
+                      </div>
+                  
+                      <div class="col-md-6">
+                        <label class="form-label small fw-semibold">Date:</label>
+                        <input
+                          type="date"
+                          name="Date"
+                          class="form-control"
+                          value="{{ auditee_data.get('cash', {}).get('Audit_Plan_date', '') }}"
+                          required />
+                      </div>
+                  
+                      <div class="col-md-6">
+                        <label class="form-label small fw-semibold">W/P reference:</label>
+                        <input
+                          type="text"
+                          name="WP_reference"
+                          class="form-control"
+                          value="{{ auditee_data.get('cash', {}).get('Audit_Plan_WP_Reference', '') }}"
+                          placeholder="Enter W/P Reference"
+                          required />
+                      </div>
+                    </div>
+                  
+                    <div class="mt-4 d-flex justify-content-end">
+                      <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save me-2"></i>
+                        Save | Auditee
+                      </button>
+                    </div>
+                  </form>
+                  
+                </div>
+              </div>
+
+              <div class="tab-pane fade" id="cashandequivalence">
+                <br />
+
+                <div class="mb-4">
+                  <div class="mb-4">
+                    <label class="form-label text-uppercase text-primary">
+                      Matters to prompt the auditor in documenting the Inventory recognition
+                    </label>
+
+                    <h5
+                      class="text-primary d-flex justify-content-between align-items-center"
+                      role="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#idpTableCACEA"
+                      aria-expanded="false"
+                      aria-controls="idpTableCACEA"
+                      style="cursor: pointer">
+                      A). Process Flow: New Bank and Cash Balances
+                      <i class="fas fa-chevron-down ms-2" id="idpIconCACEA"></i>
+                    </h5>
+
+                    <div class="border rounded p-3 bg-white shadow-sm">
+                      <div class="collapse" id="idpTableCACEA">
+                        <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                          1. Document the process to initiate the opening of new bank and cash balances
+                        </p>
+                        <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                          2. Consideration should be given to whether the process can continue further or be completed
+                          without entering information into a computerised system or using information that was created
+                          by a computerised system. If information needs to be entered into a computerised system, the
+                          controls (relating to input, process flow and output) relating to the computerised system also
+                          needs to be documented.
+                        </p>
+                        <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                          3. The auditor should consider the following matters when documenting the process which can
+                          either be done on a system or manually:
+                        </p>
+
+                        <ul>
+                          <li>
+                            What controls do the entity have in place when opening new bank accounts or cash floats to
+                            e.g. ensure compliance with legislation, assigning duties and responsibilities incl.
+                            authorised signatories, credit or float limit, etc.
+                          </li>
+                          <li>Who is delegated to authorise the opening of new bank balances or cash floats?</li>
+                        </ul>
+                        <p>
+                          Does the entity have controls to ensure a proper procurement process is followed to select the
+                          bank / institution with whom the account will be opened?
+                        </p>
+                      </div>
+
+                      <br />
+
+                      <form method="POST" action="{{ url_for('Senior_Auditor_Dashboard_workflow_business_process' , sub_category='Cash and cash equivalents' , sub_sub_category='New Bank and Cash Balances') }}">
+
+                        <div>
+                          <!-- First Table -->
+                          <table class="table table-bordered table-hover table-striped align-middle shadow-sm rounded" id="resourcesTable">
+                            <thead class="table-primary text-center">
+                              <tr>
+                                <th>Legislative Requirements</th>
+                                <th>Computerised System(s) used for this process</th>
+                                <th>Document the process/ response to compliance procedure</th>
+                              </tr>
+                            </thead>
+                      
+                            <!-- Hidden Inputs -->
+                            <input type="hidden" name="Audit_Plan_Name" value="{{ senior_audit_record['Audit_Plan_Name'] }}" />
+                            <input type="hidden" name="audit_id" value="{{ audit_id }}" />
+                      
+                            <tbody>
+                              <tr>
+                                <td>
+                                  <textarea
+                                    class="form-control"
+                                    name="legislative_requirements_inventory"
+                                    rows="4"
+                                    placeholder="Document legislative requirements applicable to inventory recognition">{{ auditee_data.get('cash', {}).get('Audit_Plan_New_Bank_and_Cash_Balances_Legislative_Requirements') or '' }}</textarea>
+                                </td>
+                      
+                                <td>
+                                  <textarea
+                                    class="form-control"
+                                    name="computerised_system_inventory"
+                                    rows="3"
+                                    placeholder="Document any computerised system(s) used for this process">{{ auditee_data.get('cash', {}).get('Audit_Plan_New_Bank_and_Cash_Balances_Computerised_System') or '' }}</textarea>
+                                </td>
+                      
+                                <td>
+                                  <textarea
+                                    class="form-control"
+                                    name="process_response_inventory"
+                                    rows="5"
+                                    placeholder="Document the process/ response to compliance procedure">{{ auditee_data.get('cash', {}).get('Audit_Plan_New_Bank_and_Cash_Balances_Document_the_process') or '' }}</textarea>
+                                </td>
+                              </tr>
+                            </tbody>
+                          </table>
+                      
+                          <!-- Second Table -->
+                          <table class="table table-bordered table-hover table-striped align-middle shadow-sm rounded" id="resourcesTable">
+                            <thead class="table-primary text-center">
+                              <tr>
+                                <th>Document the walkthrough performed</th>
+                                <th>Any non-compliance with legislation identified?</th>
+                                <th>Hyperlink to non-compliance WP / exception</th>
+                              </tr>
+                            </thead>
+                      
+                            <tbody>
+                              <tr>
+                                <td>
+                                  <textarea
+                                    class="form-control"
+                                    name="walkthrough_inventory"
+                                    rows="3"
+                                    placeholder="Describe the walkthrough performed">{{ auditee_data.get('cash', {}).get('Audit_Plan_New_Bank_and_Cash_Balances_Document_the_walkthrough_performed') or '' }}</textarea>
+                                </td>
+                      
+                                <td>
+                                  <select class="form-select" name="New Bank and Cash Balances Any non-compliance with legislation" required>
+                                    <option value="">---- Select ----</option>
+                                    <option value="Yes" {% if auditee_data.get('cash', {}).get('Audit_Plan_New_Bank_and_Cash_Balances_Any_non_compliance') == 'Yes' %}selected{% endif %}>Yes</option>
+                                    <option value="No" {% if auditee_data.get('cash', {}).get('Audit_Plan_New_Bank_and_Cash_Balances_Any_non_compliance') == 'No' %}selected{% endif %}>No</option>
+                                  </select>
+                                </td>
+                      
+                                <td>
+                                  <input
+                                    type="text"
+                                    class="form-control"
+                                    name="New Bank and Cash Balances Hyperlink to non-compliance WP"
+                                    value="{{ auditee_data.get('cash', {}).get('Audit_Plan_New_Bank_and_Cash_Balances_Hyperlink_to_non_compliance_WP') or '' }}"
+                                    placeholder="Add hyperlink to WP / exception if applicable" />
+                                </td>
+                              </tr>
+                            </tbody>
+                          </table>
+                      
+                          <!-- Comment Section -->
+                          <div class="border rounded p-3 bg-white shadow-sm">
+                            <label>New Bank and Cash Balances Comment</label>
+                            <textarea
+                              class="form-control"
+                              name="New Bank and Cash Balances comment"
+                              rows="3"
+                              placeholder="Describe the walkthrough performed">{{ auditee_data.get('cash', {}).get('Audit_Plan_New_Bank_and_Cash_Balances_comments') or '' }}</textarea>
+                          </div>
+                      
+                          <div class="text-end mt-4">
+                            <button type="submit" class="btn btn-primary">Save | New Bank and Cash Balances</button>
+                          </div>
+                        </div>
+                      </form>
+                      
+                      
+                    </div>
+
+                    <!--B). Process Flow: Recordings-->
+                    <br />
+
+                    <h5
+                      class="text-primary d-flex justify-content-between align-items-center"
+                      role="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#idpTableCACEB"
+                      aria-expanded="false"
+                      aria-controls="idpTableCACEB"
+                      style="cursor: pointer">
+                      B). Process Flow: Recordings
+                      <i class="fas fa-chevron-down ms-2" id="idpIconCACEB"></i>
+                    </h5>
+                    <div class="border rounded p-3 bg-white shadow-sm">
+                      <div class="collapse" id="idpTableCACEB">
+                        <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                          1. Document the process to record all movements of bank and cash balances
+                        </p>
+                        <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                          2. Consideration should be given to whether the process can continue further or be completed
+                          without entering information into a computerised system or using information that was created
+                          by a computerised system. If information needs to be entered into a computerised system, the
+                          controls (relating to input, process flow and output) relating to the computerised system also
+                          needs to be documented.
+                        </p>
+                        <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                          3. [Note that the Purchases, payables and payments business process deals with all payments
+                          relating to purchases and payables. The Revenue, Receivables and Receipts business process
+                          deals with all receipts relating to revenue and receivables. It is not necessary to repeat the
+                          process captured in those business processes in this business process.] The auditor should
+                          consider the following matters when documenting the process which can either be done on a
+                          system or manually: What process is in place to account for transactions that do not originate
+                          from payments or receipts (e.g. transactions directly on the bank statement such as interest
+                          paid or received, bank charges, other direct debits or credits on the bank statement)? Are
+                          these transactions reviewed by an independent person before it is finalised on the accounting
+                          system?
+                        </p>
+                      </div>
+
+                      <br />
+                     <!--Second table-->
+
+                     <form method="POST" action="{{ url_for('Senior_Auditor_Dashboard_workflow_business_process', sub_category='Cash and cash equivalents', sub_sub_category='Recordings') }}">
+                      <!-- Hidden Inputs -->
+                      <input type="hidden" name="Audit_Plan_Name" value="{{ senior_audit_record['Audit_Plan_Name'] }}" />
+                      <input type="hidden" name="audit_id" value="{{ audit_id }}" />
+                    
+                      <div>
+                        <!-- First Table -->
+                        <table class="table table-bordered table-hover table-striped align-middle shadow-sm rounded">
+                          <thead class="table-primary text-center">
+                            <tr>
+                              <th>Legislative Requirements</th>
+                              <th>Computerised System(s) used for this process</th>
+                              <th>Document the process/ response to compliance procedure</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr>
+                              <td>
+                                <textarea
+                                  class="form-control"
+                                  name="legislative_requirements_inventory"
+                                  rows="4"
+                                  placeholder="Document legislative requirements applicable to inventory recognition">{{ auditee_data.get('cash', {}).get('Audit_Plan_Recordings_Legislative_Requirements') or '' }}</textarea>
+                              </td>
+                              <td>
+                                <textarea
+                                  class="form-control"
+                                  name="computerised_system_inventory"
+                                  rows="3"
+                                  placeholder="Document any computerised system(s) used for this process">{{ auditee_data.get('cash', {}).get('Audit_Plan_Recordings_Computerised_System') or '' }}</textarea>
+                              </td>
+                              <td>
+                                <textarea
+                                  class="form-control"
+                                  name="process_response_inventory"
+                                  rows="5"
+                                  placeholder="Document the process/ response to compliance procedure">{{ auditee_data.get('cash', {}).get('Audit_Plan_Recordings_Document_the_process') or '' }}</textarea>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                    
+                        <!-- Second Table -->
+                        <table class="table table-bordered table-hover table-striped align-middle shadow-sm rounded">
+                          <thead class="table-primary text-center">
+                            <tr>
+                              <th>Document the walkthrough performed</th>
+                              <th>Any non-compliance with legislation identified?</th>
+                              <th>Hyperlink to non-compliance WP / exception</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr>
+                              <td>
+                                <textarea
+                                  class="form-control"
+                                  name="walkthrough_inventory"
+                                  rows="3"
+                                  placeholder="Describe the walkthrough performed">{{ auditee_data.get('cash', {}).get('Audit_Plan_Recordings_Document_the_walkthrough_performed') or '' }}</textarea>
+                              </td>
+                              <td>
+                                <select class="form-select" name="Audit_Plan_Recordings_Any_non_compliance" required>
+                                  <option value="">---- Select ----</option>
+                                  <option value="Yes" {% if auditee_data.get('cash', {}).get('Audit_Plan_Recordings_Any_non_compliance') == 'Yes' %}selected{% endif %}>Yes</option>
+                                  <option value="No" {% if auditee_data.get('cash', {}).get('Audit_Plan_Recordings_Any_non_compliance') == 'No' %}selected{% endif %}>No</option>
+                                </select>
+                              </td>
+                              <td>
+                                <input
+                                  type="text"
+                                  class="form-control"
+                                  name="Audit_Plan_Recordings_to_non_compliance_WP"
+                                  value="{{ auditee_data.get('cash', {}).get('Audit_Plan_Recordings_to_non_compliance_WP') or '' }}"
+                                  placeholder="Add hyperlink to WP / exception if applicable" />
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                    
+                        <!-- Comment Section -->
+                        <div class="border rounded p-3 bg-white shadow-sm">
+                          <label>Recordings Comment</label>
+                          <textarea
+                            class="form-control"
+                            name="Audit_Plan_Recordings_comments"
+                            rows="3"
+                            placeholder="Describe the walkthrough performed">{{ auditee_data.get('cash', {}).get('Audit_Plan_Recordings_comments') or '' }}</textarea>
+                        </div>
+                    
+                        <div class="text-end mt-4">
+                          <button type="submit" class="btn btn-primary">Save | Recordings</button>
+                        </div>
+                      </div>
+                    </form>
+                    
+                    
+                    
+                    
+                    </div>
+
+                    <br />
+
+                    <h5
+                      class="text-primary d-flex justify-content-between align-items-center"
+                      role="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#idpTableCACEC"
+                      aria-expanded="false"
+                      aria-controls="idpTableCACEC"
+                      style="cursor: pointer">
+                      C). Process Flow: Reconsiling
+                      <i class="fas fa-chevron-down ms-2" id="idpTableCACEC"></i>
+                    </h5>
+
+                    <div class="border rounded p-3 bg-white shadow-sm">
+                      <div class="collapse" id="idpTableCACEC">
+                        <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                          1. Document the process to reconcile bank and cash balances
+                        </p>
+                        <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                          2. Consideration should be given to whether the process can continue further or be completed
+                          without entering information into a computerised system or using information that was created
+                          by a computerised system. If information needs to be entered into a computerised system, the
+                          controls (relating to input, process flow and output) relating to the computerised system also
+                          needs to be documented.
+                        </p>
+                        <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                          3. The auditor should consider the following matters when documenting the process which can
+                          either be done on a system or manually: How often are reconciliations performed and for which
+                          bank accounts and cash floats? Who is responsible to perform the reconciliations and are the
+                          duties of handling cash, recording transactions and performing the reconciliations segregated?
+                          Are the reconciliations reviewed and approved by an independent senior person?
+                        </p>
+                      </div>
+
+                      <br />
+                      <form method="POST" action="{{ url_for('Senior_Auditor_Dashboard_workflow_business_process', sub_category='Cash and cash equivalents', sub_sub_category='Reconsiling') }}">
+                        <input type="hidden" name="Audit_Plan_Name" value="{{ senior_audit_record['Audit_Plan_Name'] }}" />
+                        <input type="hidden" name="audit_id" value="{{ audit_id }}" />
+                      
+                        <div>
+                          <table class="table table-bordered table-hover table-striped align-middle shadow-sm rounded" id="resourcesTable">
+                            <thead class="table-primary text-center">
+                              <tr>
+                                <th>Legislative Requirements</th>
+                                <th>Computerised System(s) used for this process</th>
+                                <th>Document the process/ response to compliance procedure</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              <tr>
+                                <td>
+                                  <textarea
+                                    class="form-control"
+                                    name="legislative_requirements_inventory"
+                                    rows="4"
+                                    placeholder="Document legislative requirements applicable to inventory recognition">{{ auditee_data.get('cash', {}).get('Audit_Plan_Reconsiling_Legislative_Requirements') or '' }}</textarea>
+                                </td>
+                                <td>
+                                  <textarea
+                                    class="form-control"
+                                    name="computerised_system_inventory"
+                                    rows="3"
+                                    placeholder="Document any computerised system(s) used for this process">{{ auditee_data.get('cash', {}).get('Audit_Plan_Reconsiling_Computerised_System') or '' }}</textarea>
+                                </td>
+                                <td>
+                                  <textarea
+                                    class="form-control"
+                                    name="process_response_inventory"
+                                    rows="5"
+                                    placeholder="Document the process/ response to compliance procedure">{{ auditee_data.get('cash', {}).get('Audit_Plan_Reconsiling_Document_the_process') or '' }}</textarea>
+                                </td>
+                              </tr>
+                            </tbody>
+                          </table>
+                      
+                          <table class="table table-bordered table-hover table-striped align-middle shadow-sm rounded" id="resourcesTable">
+                            <thead class="table-primary text-center">
+                              <tr>
+                                <th>Document the walkthrough performed</th>
+                                <th>Any non-compliance with legislation identified?</th>
+                                <th>Hyperlink to non-compliance WP / exception</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              <tr>
+                                <td>
+                                  <textarea
+                                    class="form-control"
+                                    name="walkthrough_inventory"
+                                    rows="3"
+                                    placeholder="Describe the walkthrough performed">{{ auditee_data.get('cash', {}).get('Audit_Plan_Reconsiling_Document_the_walkthrough_performed') or '' }}</textarea>
+                                </td>
+                                <td>
+                                  <select class="form-select" name="New Bank and Cash Balances Any non-compliance with legislation" required>
+                                    <option value="">---- Select ----</option>
+                                    <option value="Yes" {% if auditee_data.get('cash', {}).get('Audit_Plan_Reconsiling_Any_non_compliance') == 'Yes' %}selected{% endif %}>Yes</option>
+                                    <option value="No" {% if auditee_data.get('cash', {}).get('Audit_Plan_Reconsiling_Any_non_compliance') == 'No' %}selected{% endif %}>No</option>
+                                  </select>
+                                </td>
+                                <td>
+                                  <input
+                                    type="text"
+                                    class="form-control"
+                                    name="New Bank and Cash Balances Hyperlink to non-compliance WP"
+                                    value="{{ auditee_data.get('cash', {}).get('Audit_Plan_Reconsiling_to_non_compliance_WP') or '' }}"
+                                    placeholder="Add hyperlink to WP / exception if applicable" />
+                                </td>
+                              </tr>
+                            </tbody>
+                          </table>
+                      
+                          <div class="border rounded p-3 bg-white shadow-sm">
+                            <label>Reconsiling Comment</label>
+                            <textarea
+                              class="form-control"
+                              name="New Bank and Cash Balances comment"
+                              rows="3"
+                              placeholder="Describe the walkthrough performed">{{ auditee_data.get('cash', {}).get('Audit_Plan_Reconsiling_comments') or '' }}</textarea>
+                          </div>
+                      
+                          <div class="text-end mt-4">
+                            <button type="submit" class="btn btn-primary">Save | Reconsiling</button>
+                          </div>
+                        </div>
+                      </form>
+                      
+                    </div>
+
+                    <br />
+
+                    <h5
+                      class="text-primary d-flex justify-content-between align-items-center"
+                      role="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#idpTableCACED"
+                      aria-expanded="false"
+                      aria-controls="idpTableCACED"
+                      style="cursor: pointer">
+                      D). Process Flow: Saveguarding of cash and its equivalence
+                      <i class="fas fa-chevron-down ms-2" id="idpTableCACED"></i>
+                    </h5>
+                    <div class="border rounded p-3 bg-white shadow-sm">
+                      <div class="collapse" id="idpTableCACED">
+                        <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                          1. Document the process to reconcile bank and cash balances
+                        </p>
+                        <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                          2. Consideration should be given to whether the process can continue further or be completed
+                          without entering information into a computerised system or using information that was created
+                          by a computerised system. If information needs to be entered into a computerised system, the
+                          controls (relating to input, process flow and output) relating to the computerised system also
+                          needs to be documented.
+                        </p>
+                        <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                          3. Was a proper internal control system put in place to safeguard and maintain cash and
+                          equivalents, short term deposits and investments of the entity in order to prevent theft,
+                          losses, and misuse?
+                        </p>
+                        <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                          4.What steps were performed to ensure that the internal control system put in place to
+                          safeguard and maintain cash and equivalents, short term deposits and investments was adhered
+                          to?
+                        </p>
+                      </div>
+
+                      <br />
+                      <form method="POST" action="{{ url_for('Senior_Auditor_Dashboard_workflow_business_process', sub_category='Cash and cash equivalents', sub_sub_category='Safe-guarding') }}">
+                        <input type="hidden" name="Audit_Plan_Name" value="{{ senior_audit_record['Audit_Plan_Name'] }}" />
+                        <input type="hidden" name="audit_id" value="{{ audit_id }}" />
+                      
+                        <div>
+                          <table class="table table-bordered table-hover table-striped align-middle shadow-sm rounded" id="resourcesTable">
+                            <thead class="table-primary text-center">
+                              <tr>
+                                <th>Legislative Requirements</th>
+                                <th>Computerised System(s) used for this process</th>
+                                <th>Document the process/ response to compliance procedure</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              <tr>
+                                <td>
+                                  <textarea
+                                    class="form-control"
+                                    name="legislative_requirements_inventory"
+                                    rows="4"
+                                    placeholder="Document legislative requirements applicable to inventory recognition">{{ auditee_data.get('cash', {}).get('Audit_Plan_Saveguarding_of_cash_and_its_equivalence_Legislative_Requirements') or '' }}</textarea>
+                                </td>
+                                <td>
+                                  <textarea
+                                    class="form-control"
+                                    name="computerised_system_inventory"
+                                    rows="3"
+                                    placeholder="Document any computerised system(s) used for this process">{{ auditee_data.get('cash', {}).get('Audit_Plan_Saveguarding_of_cash_and_its_equivalence_Computerised_System') or '' }}</textarea>
+                                </td>
+                                <td>
+                                  <textarea
+                                    class="form-control"
+                                    name="process_response_inventory"
+                                    rows="5"
+                                    placeholder="Document the process/ response to compliance procedure">{{ auditee_data.get('cash', {}).get('Audit_Plan_Saveguarding_of_cash_and_its_equivalence_Document_the_process') or '' }}</textarea>
+                                </td>
+                              </tr>
+                            </tbody>
+                          </table>
+                      
+                          <table class="table table-bordered table-hover table-striped align-middle shadow-sm rounded" id="resourcesTable">
+                            <thead class="table-primary text-center">
+                              <tr>
+                                <th>Document the walkthrough performed</th>
+                                <th>Any non-compliance with legislation identified?</th>
+                                <th>Hyperlink to non-compliance WP / exception</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              <tr>
+                                <td>
+                                  <textarea
+                                    class="form-control"
+                                    name="walkthrough_inventory"
+                                    rows="3"
+                                    placeholder="Describe the walkthrough performed">{{ auditee_data.get('cash', {}).get('Audit_Plan_Saveguarding_of_cash_and_its_equivalence_Document_the_walkthrough_performed') or '' }}</textarea>
+                                </td>
+                                <td>
+                                  <select class="form-select" name="New Bank and Cash Balances Any non-compliance with legislation" required>
+                                    <option value="">---- Select ----</option>
+                                    <option value="Yes" {% if auditee_data.get('cash', {}).get('Audit_Plan_Saveguarding_of_cash_and_its_equivalence_Any_non_compliance') == 'Yes' %}selected{% endif %}>Yes</option>
+                                    <option value="No" {% if auditee_data.get('cash', {}).get('Audit_Plan_Saveguarding_of_cash_and_its_equivalence_Any_non_compliance') == 'No' %}selected{% endif %}>No</option>
+                                  </select>
+                                </td>
+                                <td>
+                                  <input
+                                    type="text"
+                                    class="form-control"
+                                    name="New Bank and Cash Balances Hyperlink to non-compliance WP"
+                                    value="{{ auditee_data.get('cash', {}).get('Audit_Plan_Saveguarding_of_cash_and_its_equivalence_to_non_compliance_WP') or '' }}"
+                                    placeholder="Add hyperlink to WP / exception if applicable" />
+                                </td>
+                              </tr>
+                            </tbody>
+                          </table>
+                      
+                          <div class="border rounded p-3 bg-white shadow-sm">
+                            <label>Safeguarding of Cash and Its Equivalence Comment</label>
+                            <textarea
+                              class="form-control"
+                              name="New Bank and Cash Balances comment"
+                              rows="3"
+                              placeholder="Describe the walkthrough performed">{{ auditee_data.get('cash', {}).get('Audit_Plan_Saveguarding_of_cash_and_its_equivalence_comments') or '' }}</textarea>
+                          </div>
+                      
+                          <div class="text-end mt-4">
+                            <button type="submit" class="btn btn-primary">
+                              Save | Safeguarding of Cash and Its Equivalence
+                            </button>
+                          </div>
+                        </div>
+                      </form>
+                      
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="tab-pane fade" id="cshorttermdeposits">
+                <h3 class="form-label fw-semibold text-uppercase text-primary">
+                  Business cycle: Business cycle: Short Term Deposits
+                </h3>
+                <br />
+                <div class="mb-5">
+                  <div class="mb-4 p-3 bg-light border rounded shadow-sm">
+                    <h5 class="mb-0 text-primary">
+                      <i class="fas fa-file-alt me-2"></i>
+                      Audit Plan:
+                      <span class="fw-semibold text-dark">{{ senior_audit_record['Audit_Plan_Name'] }}</span>
+                    </h5>
+                  </div>
+                </div>
+
+                <h5
+                  class="text-primary d-flex justify-content-between align-items-center"
+                  role="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#idpTableSTDA"
+                  aria-expanded="false"
+                  aria-controls="idpTableSTDA"
+                  style="cursor: pointer">
+                  A). Process Flow: New deposits
+                  <i class="fas fa-chevron-down ms-2" id="idpTableSTDA"></i>
+                </h5>
+
+                <div class="border rounded p-3 bg-white shadow-sm">
+                  <div class="collapse" id="idpTableSTDA">
+                    <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                      1. Document the process to initiate new deposits
+                    </p>
+
+                    <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                      2.Consideration should be given to whether the process can continue further or be completed
+                      without entering information into a computerised system or using information that was created by a
+                      computerised system. If information needs to be entered into a computerised system, the controls
+                      (relating to input, process flow and output) relating to the computerised system also needs to be
+                      documented.
+                    </p>
+                    <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                      3. The auditor should consider the following matters when documenting the process which can either
+                      be done on a system or manually: What controls are in place when the entity makes new deposits, to
+                      ensure compliance with policies, assign duties and responsibilities, etc. Who is delegated to
+                      authorise new deposits? Does the entity have controls to ensure a proper procurement process is
+                      followed to select the bank / institution with whom the deposit will be made?
+                    </p>
+                  </div>
+
+                  <br />
+                  <form method="POST" action="{{ url_for('Senior_Auditor_Dashboard_workflow_business_process', sub_category='Cash and cash equivalents', sub_sub_category='Short Term Deposit New Deposit') }}">
+                    <input type="hidden" name="Audit_Plan_Name" value="{{ senior_audit_record['Audit_Plan_Name'] }}" />
+                    <input type="hidden" name="audit_id" value="{{ audit_id }}" />
+                  
+                    <div>
+                      <!-- Legislative, System, Process -->
+                      <table class="table table-bordered table-hover table-striped align-middle shadow-sm rounded">
+                        <thead class="table-primary text-center">
+                          <tr>
+                            <th>Legislative Requirements</th>
+                            <th>Computerised System(s) used for this process</th>
+                            <th>Document the process/ response to compliance procedure</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>
+                              <textarea class="form-control" name="legislative_requirements_inventory" rows="4" placeholder="Document legislative requirements applicable to inventory recognition">{{ auditee_data.get('deposits', {}).get('Audit_Plan_New_deposits_Legislative_Requirements') or '' }}</textarea>
+                            </td>
+                            <td>
+                              <textarea class="form-control" name="computerised_system_inventory" rows="3" placeholder="Document any computerised system(s) used for this process">{{ auditee_data.get('deposits', {}).get('Audit_Plan_New_deposits_Computerised_System') or '' }}</textarea>
+                            </td>
+                            <td>
+                              <textarea class="form-control" name="process_response_inventory" rows="5" placeholder="Document the process/ response to compliance procedure">{{ auditee_data.get('deposits', {}).get('Audit_Plan_New_deposits_Document_the_process') or '' }}</textarea>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                  
+                      <!-- Walkthrough, Non-compliance, WP -->
+                      <table class="table table-bordered table-hover table-striped align-middle shadow-sm rounded">
+                        <thead class="table-primary text-center">
+                          <tr>
+                            <th>Document the walkthrough performed</th>
+                            <th>Any non-compliance with legislation identified?</th>
+                            <th>Hyperlink to non-compliance WP / exception</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>
+                              <textarea class="form-control" name="walkthrough_inventory" rows="3" placeholder="Describe the walkthrough performed">{{ auditee_data.get('deposits', {}).get('Audit_Plan_New_deposits_Document_the_walkthrough_performed') or '' }}</textarea>
+                            </td>
+                            <td>
+                              <select class="form-select" name="New Bank and Cash Balances Any non-compliance with legislation" required>
+                                <option value="">---- Select ----</option>
+                                <option value="Yes" {% if auditee_data.get('deposits', {}).get('Audit_Plan_New_deposits_Any_non_compliance') == 'Yes' %}selected{% endif %}>Yes</option>
+                                <option value="No" {% if auditee_data.get('deposits', {}).get('Audit_Plan_New_deposits_Any_non_compliance') == 'No' %}selected{% endif %}>No</option>
+                              </select>
+                            </td>
+                            <td>
+                              <input type="text" class="form-control" name="New Bank and Cash Balances Hyperlink to non-compliance WP" placeholder="Add hyperlink to WP / exception if applicable" value="{{ auditee_data.get('deposits', {}).get('Audit_Plan_New_deposits_Hyperlink_to_non_compliance_WP') or '' }}" />
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                  
+                      <!-- Comment -->
+                      <div class="border rounded p-3 bg-white shadow-sm">
+                        <label>New deposits Comment</label>
+                        <textarea class="form-control" name="New Bank and Cash Balances comment" rows="3" placeholder="Add comment for new deposits">{{ auditee_data.get('deposits', {}).get('Audit_Plan_New_deposits_comments') or '' }}</textarea>
+                      </div>
+                  
+                      <!-- Submit -->
+                      <div class="text-end mt-4">
+                        <button type="submit" class="btn btn-primary">Save | New deposits</button>
+                      </div>
+                    </div>
+                  </form>
+                  
+                  
+                  
+                </div>
+                <br />
+
+                <h5
+                  class="text-primary d-flex justify-content-between align-items-center"
+                  role="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#idpTableSTDB"
+                  aria-expanded="false"
+                  aria-controls="idpTableSTDB"
+                  style="cursor: pointer">
+                  B). Process Flow: Withdrawals
+                  <i class="fas fa-chevron-down ms-2" id="idpTableSTDB"></i>
+                </h5>
+                <div class="border rounded p-3 bg-white shadow-sm">
+                  <div class="collapse" id="idpTableSTDB">
+                    <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                      1.Document the process to withdraw all or a portion of deposits
+                    </p>
+
+                    <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                      2. Consideration should be given to whether the process can continue further or be completed
+                      without entering information into a computerised system or using information that was created by a
+                      computerised system. If information needs to be entered into a computerised system, the controls
+                      (relating to input, process flow and output) relating to the computerised system also needs to be
+                      documented.
+                    </p>
+                    <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                      3. The auditor should consider the following matters when documenting the process which can either
+                      be done on a system or manually: What controls are in place at the entity to ensure only
+                      authorised withdrawals are made from short term deposits?
+                    </p>
+                  </div>
+
+                  <br />
+                  <form method="POST" action="{{ url_for('Senior_Auditor_Dashboard_workflow_business_process', sub_category='Cash and cash equivalents', sub_sub_category='Short Term Deposit Withdrawals') }}">
+                    <input type="hidden" name="Audit_Plan_Name" value="{{ senior_audit_record['Audit_Plan_Name'] }}" />
+                    <input type="hidden" name="audit_id" value="{{ audit_id }}" />
+                  
+                    <div>
+                      <!-- Legislative, System, Process -->
+                      <table class="table table-bordered table-hover table-striped align-middle shadow-sm rounded" id="resourcesTable">
+                        <thead class="table-primary text-center">
+                          <tr>
+                            <th>Legislative Requirements</th>
+                            <th>Computerised System(s) used for this process</th>
+                            <th>Document the process/ response to compliance procedure</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>
+                              <textarea class="form-control" name="legislative_requirements_inventory" rows="4" placeholder="Document legislative requirements applicable to inventory recognition">{{ auditee_data.get('deposits', {}).get('Audit_Plan_Withdrawals_Legislative_Requirements') or '' }}</textarea>
+                            </td>
+                            <td>
+                              <textarea class="form-control" name="computerised_system_inventory" rows="3" placeholder="Document any computerised system(s) used for this process">{{ auditee_data.get('deposits', {}).get('Audit_Plan_Withdrawals_Computerised_System') or '' }}</textarea>
+                            </td>
+                            <td>
+                              <textarea class="form-control" name="process_response_inventory" rows="5" placeholder="Document the process/ response to compliance procedure">{{ auditee_data.get('deposits', {}).get('Audit_Plan_Withdrawals_Document_the_process') or '' }}</textarea>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                  
+                      <!-- Walkthrough, Non-compliance, WP -->
+                      <table class="table table-bordered table-hover table-striped align-middle shadow-sm rounded" id="resourcesTable">
+                        <thead class="table-primary text-center">
+                          <tr>
+                            <th>Document the walkthrough performed</th>
+                            <th>Any non-compliance with legislation identified?</th>
+                            <th>Hyperlink to non-compliance WP / exception</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>
+                              <textarea class="form-control" name="walkthrough_inventory" rows="3" placeholder="Describe the walkthrough performed">{{ auditee_data.get('deposits', {}).get('Audit_Plan_Withdrawals_Document_the_walkthrough_performed') or '' }}</textarea>
+                            </td>
+                            <td>
+                              <select class="form-select" name="New Bank and Cash Balances Any non-compliance with legislation" required>
+                                <option value="">---- Select ----</option>
+                                <option value="Yes" {% if auditee_data.get('deposits', {}).get('Audit_Plan_Withdrawals_Any_non_compliance') == 'Yes' %}selected{% endif %}>Yes</option>
+                                <option value="No" {% if auditee_data.get('deposits', {}).get('Audit_Plan_Withdrawals_Any_non_compliance') == 'No' %}selected{% endif %}>No</option>
+                              </select>
+                            </td>
+                            <td>
+                              <input type="text" class="form-control" name="New Bank and Cash Balances Hyperlink to non-compliance WP" placeholder="Add hyperlink to WP / exception if applicable" value="{{ auditee_data.get('deposits', {}).get('Audit_Plan_Withdrawals_to_non_compliance_WP') or '' }}" />
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                  
+                      <!-- Comment -->
+                      <div class="border rounded p-3 bg-white shadow-sm">
+                        <label>Withdrawals Comment</label>
+                        <textarea class="form-control" name="New Bank and Cash Balances comment" rows="3" placeholder="Add comment for withdrawals">{{ auditee_data.get('deposits', {}).get('Audit_Plan_Withdrawals_comments') or '' }}</textarea>
+                      </div>
+                  
+                      <!-- Submit -->
+                      <div class="text-end mt-4">
+                        <button type="submit" class="btn btn-primary">Save | Withdrawals</button>
+                      </div>
+                    </div>
+                  </form>
+                  
+                </div>
+                <br />
+
+                <h5
+                  class="text-primary d-flex justify-content-between align-items-center"
+                  role="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#idpTableSTDC"
+                  aria-expanded="false"
+                  aria-controls="idpTableSTDC"
+                  style="cursor: pointer">
+                  C). Process Flow: Recording
+                  <i class="fas fa-chevron-down ms-2" id="idpTableSTDC"></i>
+                </h5>
+                <div class="border rounded p-3 bg-white shadow-sm">
+                  <div class="collapse" id="idpTableSTDC">
+                    <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                      1. Document the process to record all movements on deposits
+                    </p>
+
+                    <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                      2.Consideration should be given to whether the process can continue further or be completed
+                      without entering information into a computerised system or using information that was created by a
+                      computerised system. If information needs to be entered into a computerised system, the controls
+                      (relating to input, process flow and output) relating to the computerised system also needs to be
+                      documented.
+                    </p>
+                    <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                      3. The auditor should consider the following matters when documenting the process which can either
+                      be done on a system or manually: What process is in place to account for movements in deposit; Are
+                      these transactions reviewed by an independent person before it is finalised on the accounting
+                      system?
+                    </p>
+                  </div>
+
+                  <br />
+                  <form method="POST" action="{{ url_for('Senior_Auditor_Dashboard_workflow_business_process', sub_category='Cash and cash equivalents', sub_sub_category='Short Term Deposit Recording') }}">
+                    <input type="hidden" name="Audit_Plan_Name" value="{{ senior_audit_record['Audit_Plan_Name'] }}" />
+                    <input type="hidden" name="audit_id" value="{{ audit_id }}" />
+                  
+                    <div>
+                      <!-- Legislative, System, Process -->
+                      <table class="table table-bordered table-hover table-striped align-middle shadow-sm rounded" id="resourcesTable">
+                        <thead class="table-primary text-center">
+                          <tr>
+                            <th>Legislative Requirements</th>
+                            <th>Computerised System(s) used for this process</th>
+                            <th>Document the process/ response to compliance procedure</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>
+                              <textarea class="form-control" name="legislative_requirements_inventory" rows="4" placeholder="Document legislative requirements applicable to inventory recognition">{{ auditee_data.get('deposits', {}).get('Audit_Plan_Recording_Legislative_Requirements') or '' }}</textarea>
+                            </td>
+                            <td>
+                              <textarea class="form-control" name="computerised_system_inventory" rows="3" placeholder="Document any computerised system(s) used for this process">{{ auditee_data.get('deposits', {}).get('Audit_Plan_Recording_Computerised_System') or '' }}</textarea>
+                            </td>
+                            <td>
+                              <textarea class="form-control" name="process_response_inventory" rows="5" placeholder="Document the process/ response to compliance procedure">{{ auditee_data.get('deposits', {}).get('Audit_Plan_Recording_Document_the_process') or '' }}</textarea>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                  
+                      <!-- Walkthrough, Non-compliance, WP -->
+                      <table class="table table-bordered table-hover table-striped align-middle shadow-sm rounded" id="resourcesTable">
+                        <thead class="table-primary text-center">
+                          <tr>
+                            <th>Document the walkthrough performed</th>
+                            <th>Any non-compliance with legislation identified?</th>
+                            <th>Hyperlink to non-compliance WP / exception</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>
+                              <textarea class="form-control" name="walkthrough_inventory" rows="3" placeholder="Describe the walkthrough performed">{{ auditee_data.get('deposits', {}).get('Audit_Plan_Recording_Document_the_walkthrough_performed') or '' }}</textarea>
+                            </td>
+                            <td>
+                              <select class="form-select" name="New Bank and Cash Balances Any non-compliance with legislation" required>
+                                <option value="">---- Select ----</option>
+                                <option value="Yes" {% if auditee_data.get('deposits', {}).get('Audit_Plan_Recording_Any_non_compliance') == 'Yes' %}selected{% endif %}>Yes</option>
+                                <option value="No" {% if auditee_data.get('deposits', {}).get('Audit_Plan_Recording_Any_non_compliance') == 'No' %}selected{% endif %}>No</option>
+                              </select>
+                            </td>
+                            <td>
+                              <input type="text" class="form-control" name="New Bank and Cash Balances Hyperlink to non-compliance WP" placeholder="Add hyperlink to WP / exception if applicable" value="{{ auditee_data.get('deposits', {}).get('Audit_Plan_Recording_to_non_compliance_WP') or '' }}" />
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                  
+                      <!-- Comment -->
+                      <div class="border rounded p-3 bg-white shadow-sm">
+                        <label>Recording Comment</label>
+                        <textarea class="form-control" name="New Bank and Cash Balances comment" rows="3" placeholder="Add comment for recording">{{ auditee_data.get('deposits', {}).get('Audit_Plan_Recording_comments') or '' }}</textarea>
+                      </div>
+                  
+                      <!-- Submit -->
+                      <div class="text-end mt-4">
+                        <button type="submit" class="btn btn-primary">Save | Recording</button>
+                      </div>
+                    </div>
+                  </form>
+                  
+                </div>
+                <br />
+
+                <h5
+                  class="text-primary d-flex justify-content-between align-items-center"
+                  role="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#idpTableSTDD"
+                  aria-expanded="false"
+                  aria-controls="idpTableSTDD"
+                  style="cursor: pointer">
+                  D). Process Flow: Reconciling
+                  <i class="fas fa-chevron-down ms-2" id="idpTableSTDD"></i>
+                </h5>
+                <div class="border rounded p-3 bg-white shadow-sm">
+                  <div class="collapse" id="idpTableSTDD">
+                    <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                      1. Document the process to reconcile deposits
+                    </p>
+
+                    <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                      2. Consideration should be given to whether the process can continue further or be completed
+                      without entering information into a computerised system or using information that was created by a
+                      computerised system. If information needs to be entered into a computerised system, the controls
+                      (relating to input, process flow and output) relating to the computerised system also needs to be
+                      documented.
+                    </p>
+                    <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                      3. The auditor should consider the following matters when documenting the process which can either
+                      be done on a system or manually: Are reconciliations performed between the statement from the bank
+                      / investment institution and the balance per general ledger for each deposit? How regularly are
+                      reconciliations performed and by whom? Are the reconciliations reviewed and approved by an
+                      independent senior person?
+                    </p>
+                  </div>
+
+                  <br />
+                  <form method="POST" action="{{ url_for('Senior_Auditor_Dashboard_workflow_business_process', sub_category='Cash and cash equivalents', sub_sub_category='Short Term Deposit Reconciling') }}">
+                    <input type="hidden" name="Audit_Plan_Name" value="{{ senior_audit_record['Audit_Plan_Name'] }}" />
+                    <input type="hidden" name="audit_id" value="{{ audit_id }}" />
+                  
+                    <div>
+                      <!-- Legislative, System, Process -->
+                      <table class="table table-bordered table-hover table-striped align-middle shadow-sm rounded" id="resourcesTable">
+                        <thead class="table-primary text-center">
+                          <tr>
+                            <th>Legislative Requirements</th>
+                            <th>Computerised System(s) used for this process</th>
+                            <th>Document the process/ response to compliance procedure</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>
+                              <textarea class="form-control" name="legislative_requirements_inventory" rows="4" placeholder="Document legislative requirements applicable to inventory recognition">{{ auditee_data.get('deposits', {}).get('Audit_Plan_Reconciling_Legislative_Requirements') or '' }}</textarea>
+                            </td>
+                            <td>
+                              <textarea class="form-control" name="computerised_system_inventory" rows="3" placeholder="Document any computerised system(s) used for this process">{{ auditee_data.get('deposits', {}).get('Audit_Plan_Reconciling_Computerised_System') or '' }}</textarea>
+                            </td>
+                            <td>
+                              <textarea class="form-control" name="process_response_inventory" rows="5" placeholder="Document the process/ response to compliance procedure">{{ auditee_data.get('deposits', {}).get('Audit_Plan_Reconciling_Document_the_process') or '' }}</textarea>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                  
+                      <!-- Walkthrough, Non-compliance, WP -->
+                      <table class="table table-bordered table-hover table-striped align-middle shadow-sm rounded" id="resourcesTable">
+                        <thead class="table-primary text-center">
+                          <tr>
+                            <th>Document the walkthrough performed</th>
+                            <th>Any non-compliance with legislation identified?</th>
+                            <th>Hyperlink to non-compliance WP / exception</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>
+                              <textarea class="form-control" name="walkthrough_inventory" rows="3" placeholder="Describe the walkthrough performed">{{ auditee_data.get('deposits', {}).get('Audit_Plan_Reconciling_Document_the_walkthrough_performed') or '' }}</textarea>
+                            </td>
+                            <td>
+                              <select class="form-select" name="New Bank and Cash Balances Any non-compliance with legislation" required>
+                                <option value="">---- Select ----</option>
+                                <option value="Yes" {% if auditee_data.get('deposits', {}).get('Audit_Plan_Reconcilinge_Any_non_compliance') == 'Yes' %}selected{% endif %}>Yes</option>
+                                <option value="No" {% if auditee_data.get('deposits', {}).get('Audit_Plan_Reconcilinge_Any_non_compliance') == 'No' %}selected{% endif %}>No</option>
+                              </select>
+                            </td>
+                            <td>
+                              <input type="text" class="form-control" name="New Bank and Cash Balances Hyperlink to non-compliance WP" placeholder="Add hyperlink to WP / exception if applicable" value="{{ auditee_data.get('deposits', {}).get('Audit_Plan_Reconciling_to_non_compliance_WP') or '' }}" />
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                  
+                      <!-- Comment -->
+                      <div class="border rounded p-3 bg-white shadow-sm">
+                        <label>Reconciling Comment</label>
+                        <textarea class="form-control" name="New Bank and Cash Balances comment" rows="3" placeholder="Add comment for reconciling">{{ auditee_data.get('deposits', {}).get('Audit_Plan_Reconciling_comments') or '' }}</textarea>
+                      </div>
+                  
+                      <!-- Submit -->
+                      <div class="text-end mt-4">
+                        <button type="submit" class="btn btn-primary">Save | Reconciling</button>
+                      </div>
+                    </div>
+                  </form>
+                  
+                </div>
+              </div>
+
+              <div class="tab-pane fade" id="investmentequivalnce">
+                <h3 class="form-label fw-semibold text-uppercase text-primary">
+                  Business cycle: Business cycle: Investments
+                </h3>
+                <br />
+
+                <h5
+                  class="text-primary d-flex justify-content-between align-items-center"
+                  role="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#idpTableIA"
+                  aria-expanded="false"
+                  aria-controls="idpTableIA"
+                  style="cursor: pointer">
+                  A). Process Flow: Management of investments
+                  <i class="fas fa-chevron-down ms-2" id="idpTableIA"></i>
+                </h5>
+
+                <div class="border rounded p-3 bg-white shadow-sm">
+                  <div class="collapse" id="idpTableIA">
+                    <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                      1. Describe the policy adopted by the auditee for management of investments
+                    </p>
+                    <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                      2. Municipalities and municipal entities: Report non-compliance if the municipality/ municipal
+                      entity has not adopted investment policy .
+                    </p>
+                    <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                      3. List the type of investments held by the municipality.
+                    </p>
+                  </div>
+
+                  <br />
+                  <form method="POST" action="{{ url_for('Senior_Auditor_Dashboard_workflow_business_process', sub_category='Cash and cash equivalents', sub_sub_category='Investments Management of Investments') }}">
+                    <input type="hidden" name="Audit_Plan_Name" value="{{ senior_audit_record.get('Audit_Plan_Name', '') }}" />
+                    <input type="hidden" name="audit_id" value="{{ audit_id or '' }}" />
+                  
+                    <div>
+                      <!-- Legislative, System, Process -->
+                      <table class="table table-bordered table-hover table-striped align-middle shadow-sm rounded" id="resourcesTable">
+                        <thead class="table-primary text-center">
+                          <tr>
+                            <th>Legislative Requirements</th>
+                            <th>Computerised System(s) used for this process</th>
+                            <th>Document the process/ response to compliance procedure</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>
+                              <textarea class="form-control" name="legislative_requirements_inventory" rows="4" placeholder="Document legislative requirements applicable to inventory recognition">{{ auditee_data.get('investment', {}).get('Audit_Plan_Management_of_investments_Legislative_Requirements', '') or '' }}</textarea>
+                            </td>
+                            <td>
+                              <textarea class="form-control" name="computerised_system_inventory" rows="3" placeholder="Document any computerised system(s) used for this process">{{ auditee_data.get('investment', {}).get('Audit_Plan_Management_of_investments_Computerised_System', '') or '' }}</textarea>
+                            </td>
+                            <td>
+                              <textarea class="form-control" name="process_response_inventory" rows="5" placeholder="Document the process/ response to compliance procedure">{{ auditee_data.get('investment', {}).get('Audit_Plan_Management_of_investments_Document_the_process', '') or '' }}</textarea>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                  
+                      <!-- Walkthrough, Non-compliance, WP -->
+                      <table class="table table-bordered table-hover table-striped align-middle shadow-sm rounded" id="resourcesTable">
+                        <thead class="table-primary text-center">
+                          <tr>
+                            <th>Document the walkthrough performed</th>
+                            <th>Any non-compliance with legislation identified?</th>
+                            <th>Hyperlink to non-compliance WP / exception</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>
+                              <textarea class="form-control" name="walkthrough_inventory" rows="3" placeholder="Describe the walkthrough performed">{{ auditee_data.get('investment', {}).get('Audit_Plan_Management_of_investments_Document_the_walkthrough_performed', '') or '' }}</textarea>
+                            </td>
+                            <td>
+                              <select class="form-select" name="New Bank and Cash Balances Any non-compliance with legislation" required>
+                                <option value="">---- Select ----</option>
+                                <option value="Yes" {% if auditee_data.get('investment', {}).get('Audit_Plan_Management_of_investments_Any_non_compliance', '') == 'Yes' %}selected{% endif %}>Yes</option>
+                                <option value="No" {% if auditee_data.get('investment', {}).get('Audit_Plan_Management_of_investments_Any_non_compliance', '') == 'No' %}selected{% endif %}>No</option>
+                              </select>
+                            </td>
+                            <td>
+                              <input type="text" class="form-control" name="New Bank and Cash Balances Hyperlink to non-compliance WP" placeholder="Add hyperlink to WP / exception if applicable" value="{{ auditee_data.get('investment', {}).get('Audit_Plan_Management_of_investments_Hyperlink_to_non_compliance_WP', '') or '' }}" />
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                  
+                      <!-- Comment -->
+                      <div class="border rounded p-3 bg-white shadow-sm">
+                        <label>Management of Investments Comment</label>
+                        <textarea class="form-control" name="New Bank and Cash Balances comment" rows="3" placeholder="Add comment for management of investments">{{ auditee_data.get('investment', {}).get('Audit_Plan_Management_of_investments_comments', '') or '' }}</textarea>
+                      </div>
+                  
+                      <!-- Submit -->
+                      <div class="text-end mt-4">
+                        <button type="submit" class="btn btn-primary">Save | Management of Investments</button>
+                      </div>
+                    </div>
+                  </form>
+                  
+                  
+                  
+                  
+                </div>
+
+                <br />
+
+                <h5
+                  class="text-primary d-flex justify-content-between align-items-center"
+                  role="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#idpTableIB"
+                  aria-expanded="false"
+                  aria-controls="idpTableIB"
+                  style="cursor: pointer">
+                  B). Process Flow: New investments
+                  <i class="fas fa-chevron-down ms-2" id="idpTableIB"></i>
+                </h5>
+                <div class="border rounded p-3 bg-white shadow-sm">
+                  <div class="collapse" id="idpTableIB">
+                    <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                      1. Document the process to initiate new investments
+                    </p>
+                    <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                      2. Consideration should be given to whether the process can continue further or be completed
+                      without entering information into a computerised system or using information that was created by a
+                      computerised system. If information needs to be entered into a computerised system, the controls
+                      (relating to input, process flow and output) relating to the computerised system also needs to be
+                      documented.
+                    </p>
+                    <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                      3. The auditor should consider the following matters when documenting the process which can either
+                      be done on a system or manually: What controls are in place when the entity makes new investments,
+                      to ensure compliance with legislated requirements, assign duties and responsibilities, etc. Who is
+                      delegated to authorise new investments? Are there controls in place to ensure a proper procurement
+                      process is followed to select the bank / institution with whom the investment will be made?
+                    </p>
+                  </div>
+
+                  <br />
+
+                  <form method="POST" action="{{ url_for('Senior_Auditor_Dashboard_workflow_business_process', sub_category='Cash and cash equivalents', sub_sub_category='Investments New Investments') }}">
+                    <input type="hidden" name="Audit_Plan_Name" value="{{ senior_audit_record.get('Audit_Plan_Name', '') }}" />
+                    <input type="hidden" name="audit_id" value="{{ audit_id or '' }}" />
+                  
+                    <div>
+                      <!-- Table 1 -->
+                      <table class="table table-bordered table-hover table-striped align-middle shadow-sm rounded">
+                        <thead class="table-primary text-center">
+                          <tr>
+                            <th>Legislative Requirements</th>
+                            <th>Computerised System(s) used for this process</th>
+                            <th>Document the process/ response to compliance procedure</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>
+                              <textarea class="form-control" name="Audit_Plan_New_investments_Legislative_Requirements" rows="4" placeholder="Document legislative requirements applicable to investments recognition">{{ auditee_data.get('investment', {}).get('Audit_Plan_New_investments_Legislative_Requirements', '') or '' }}</textarea>
+                            </td>
+                            <td>
+                              <textarea class="form-control" name="Audit_Plan_New_investments_Computerised_System" rows="3" placeholder="Document any computerised system(s) used for this process">{{ auditee_data.get('investment', {}).get('Audit_Plan_New_investments_Computerised_System', '') or '' }}</textarea>
+                            </td>
+                            <td>
+                              <textarea class="form-control" name="Audit_Plan_New_investments_Document_the_process" rows="5" placeholder="Document the process/ response to compliance procedure">{{ auditee_data.get('investment', {}).get('Audit_Plan_New_investments_Document_the_process', '') or '' }}</textarea>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                  
+                      <!-- Table 2 -->
+                      <table class="table table-bordered table-hover table-striped align-middle shadow-sm rounded">
+                        <thead class="table-primary text-center">
+                          <tr>
+                            <th>Document the walkthrough performed</th>
+                            <th>Any non-compliance with legislation identified?</th>
+                            <th>Hyperlink to non-compliance WP / exception</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>
+                              <textarea class="form-control" name="Audit_Plan_New_investments_Document_the_walkthrough_performed" rows="3" placeholder="Describe the walkthrough performed">{{ auditee_data.get('investment', {}).get('Audit_Plan_New_investments_Document_the_walkthrough_performed', '') or '' }}</textarea>
+                            </td>
+                            <td>
+                              <select class="form-select" name="Audit_Plan_New_investments_Any_non_compliance" required>
+                                <option value="">---- Select ----</option>
+                                <option value="Yes" {% if auditee_data.get('investment', {}).get('Audit_Plan_New_investments_Any_non_compliance') == 'Yes' %}selected{% endif %}>Yes</option>
+                                <option value="No" {% if auditee_data.get('investment', {}).get('Audit_Plan_New_investments_Any_non_compliance') == 'No' %}selected{% endif %}>No</option>
+                              </select>
+                            </td>
+                            <td>
+                              <input type="text" class="form-control" name="Audit_Plan_New_investments_to_non_compliance_WP" placeholder="Add hyperlink to WP / exception if applicable" value="{{ auditee_data.get('investment', {}).get('Audit_Plan_New_investments_to_non_compliance_WP', '') or '' }}" />
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                  
+                      <!-- Comments -->
+                      <div class="border rounded p-3 bg-white shadow-sm">
+                        <label>New investments Comment</label>
+                        <textarea class="form-control" name="Audit_Plan_New_investments_comments" rows="3" placeholder="Additional comments for new investments">{{ auditee_data.get('investment', {}).get('Audit_Plan_New_investments_comments', '') or '' }}</textarea>
+                      </div>
+                  
+                      <!-- Submit -->
+                      <div class="text-end mt-4">
+                        <button type="submit" class="btn btn-primary">Save | New investments</button>
+                      </div>
+                    </div>
+                  </form>
+                  
+                </div>
+
+                <br />
+
+                <h5
+                  class="text-primary d-flex justify-content-between align-items-center"
+                  role="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#idpTableIC"
+                  aria-expanded="false"
+                  aria-controls="idpTableIC"
+                  style="cursor: pointer">
+                  C). Process Flow: Withdrawals
+                  <i class="fas fa-chevron-down ms-2" id="idpTableIC"></i>
+                </h5>
+                <div class="border rounded p-3 bg-white shadow-sm">
+                  <div class="collapse" id="idpTableIC">
+                    <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                      1.Document the process to withdraw all or a portion of investments
+                    </p>
+                    <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                      2.Consideration should be given to whether the process can continue further or be completed
+                      without entering information into a computerised system or using information that was created by a
+                      computerised system. If information needs to be entered into a computerised system, the controls
+                      (relating to input, process flow and output) relating to the computerised system also needs to be
+                      documented.
+                    </p>
+                    <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                      3. The auditor should consider the following matters when documenting the process which can either
+                      be done on a system or manually: What controls are in place at the entity to ensure only
+                      authorised withdrawals / sales are made from investments?
+                    </p>
+                  </div>
+
+                  <br />
+
+                  <form method="POST" action="{{ url_for('Senior_Auditor_Dashboard_workflow_business_process', sub_category='Cash and cash equivalents', sub_sub_category='Investments Withdrawals') }}">
+                    <input type="hidden" name="Audit_Plan_Name" value="{{ senior_audit_record.get('Audit_Plan_Name', '') }}" />
+                    <input type="hidden" name="audit_id" value="{{ audit_id or '' }}" />
+                  
+                    <div>
+                      <!-- Legislative, System, Process -->
+                      <table class="table table-bordered table-hover table-striped align-middle shadow-sm rounded">
+                        <thead class="table-primary text-center">
+                          <tr>
+                            <th>Legislative Requirements</th>
+                            <th>Computerised System(s) used for this process</th>
+                            <th>Document the process/ response to compliance procedure</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>
+                              <textarea class="form-control" name="Audit_Plan_Withdrawals_Legislative_Requirements" rows="4" placeholder="Document legislative requirements applicable to withdrawals recognition">{{ auditee_data.get('investment', {}).get('Audit_Plan_Withdrawals_Legislative_Requirements', '') or '' }}</textarea>
+                            </td>
+                            <td>
+                              <textarea class="form-control" name="Audit_Plan_Withdrawals_Computerised_System" rows="3" placeholder="Document any computerised system(s) used for this process">{{ auditee_data.get('investment', {}).get('Audit_Plan_Withdrawals_Computerised_System', '') or '' }}</textarea>
+                            </td>
+                            <td>
+                              <textarea class="form-control" name="Audit_Plan_Withdrawals_Document_the_process" rows="5" placeholder="Document the process/ response to compliance procedure">{{ auditee_data.get('investment', {}).get('Audit_Plan_Withdrawals_Document_the_process', '') or '' }}</textarea>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                  
+                      <!-- Walkthrough, Non-compliance, WP -->
+                      <table class="table table-bordered table-hover table-striped align-middle shadow-sm rounded">
+                        <thead class="table-primary text-center">
+                          <tr>
+                            <th>Document the walkthrough performed</th>
+                            <th>Any non-compliance with legislation identified?</th>
+                            <th>Hyperlink to non-compliance WP / exception</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>
+                              <textarea class="form-control" name="Audit_Plan_Withdrawals_Document_the_walkthrough_performed" rows="3" placeholder="Describe the walkthrough performed">{{ auditee_data.get('investment', {}).get('Audit_Plan_Withdrawals_Document_the_walkthrough_performed', '') or '' }}</textarea>
+                            </td>
+                            <td>
+                              <select class="form-select" name="Audit_Plan_Withdrawals_Any_non_compliance" required>
+                                <option value="">---- Select ----</option>
+                                <option value="Yes" {% if auditee_data.get('investment', {}).get('Audit_Plan_Withdrawals_Any_non_compliance') == 'Yes' %}selected{% endif %}>Yes</option>
+                                <option value="No" {% if auditee_data.get('investment', {}).get('Audit_Plan_Withdrawals_Any_non_compliance') == 'No' %}selected{% endif %}>No</option>
+                              </select>
+                            </td>
+                            <td>
+                              <input type="text" class="form-control" name="Audit_Plan_Withdrawals_to_non_compliance_WP" placeholder="Add hyperlink to WP / exception if applicable" value="{{ auditee_data.get('investment', {}).get('Audit_Plan_Withdrawals_to_non_compliance_WP', '') or '' }}">
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                  
+                      <!-- Comments -->
+                      <div class="border rounded p-3 bg-white shadow-sm">
+                        <label>Withdrawals Comment</label>
+                        <textarea class="form-control" name="Audit_Plan_Withdrawals_comments" rows="3" placeholder="Additional comments related to withdrawals">{{ auditee_data.get('investment', {}).get('Audit_Plan_Withdrawals_comments', '') or '' }}</textarea>
+                      </div>
+                  
+                      <!-- Submit -->
+                      <div class="text-end mt-4">
+                        <button type="submit" class="btn btn-primary">Save | Withdrawals</button>
+                      </div>
+                    </div>
+                  </form>
+                  
+                  
+                  
+                  
+                </div>
+
+                <br />
+
+                <h5
+                  class="text-primary d-flex justify-content-between align-items-center"
+                  role="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#idpTableIDD1"
+                  aria-expanded="false"
+                  aria-controls="idpTableIDD1"
+                  style="cursor: pointer">
+                  D). Process Flow: Recording
+                  <i class="fas fa-chevron-down ms-2" id="idpTableIDD1"></i>
+                </h5>
+                <div class="border rounded p-3 bg-white shadow-sm">
+                  <div class="collapse" id="idpTableIDD1">
+                    <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                      1. Document the process to record any movements on investments
+                    </p>
+                    <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                      2. Consideration should be given to whether the process can continue further or be completed
+                      without entering information into a computerised system or using information that was created by a
+                      computerised system. If information needs to be entered into a computerised system, the controls
+                      (relating to input, process flow and output) relating to the computerised system also needs to be
+                      documented.
+                    </p>
+                    <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                      3. The auditor should consider the following matters when documenting the process which can either
+                      be done on a system or manually: What process is in place to account for movements in investments
+                      and are these transactions reviewed by an independent person before it is finalised on the
+                      accounting system?
+                    </p>
+                  </div>
+
+                  <br />
+                  <form method="POST" action="{{ url_for('Senior_Auditor_Dashboard_workflow_business_process', sub_category='Cash and cash equivalents', sub_sub_category='Investments Recordings') }}">
+                    <input type="hidden" name="Audit_Plan_Name" value="{{ senior_audit_record.get('Audit_Plan_Name', '') }}" />
+                    <input type="hidden" name="audit_id" value="{{ audit_id or '' }}" />
+                  
+                    <div>
+                      <!-- Legislative, System, Process -->
+                      <table class="table table-bordered table-hover table-striped align-middle shadow-sm rounded">
+                        <thead class="table-primary text-center">
+                          <tr>
+                            <th>Legislative Requirements</th>
+                            <th>Computerised System(s) used for this process</th>
+                            <th>Document the process/ response to compliance procedure</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>
+                              <textarea class="form-control" name="Audit_Plan_Recording_Legislative_Requirements" rows="4" placeholder="Document legislative requirements applicable to inventory recognition">{{ auditee_data.get('investment', {}).get('Audit_Plan_Recording_Legislative_Requirements', '') or '' }}</textarea>
+                            </td>
+                            <td>
+                              <textarea class="form-control" name="Audit_Plan_Recording_Computerised_System" rows="3" placeholder="Document any computerised system(s) used for this process">{{ auditee_data.get('investment', {}).get('Audit_Plan_Recording_Computerised_System', '') or '' }}</textarea>
+                            </td>
+                            <td>
+                              <textarea class="form-control" name="Audit_Plan_Recording_Document_the_process" rows="5" placeholder="Document the process/ response to compliance procedure">{{ auditee_data.get('investment', {}).get('Audit_Plan_Recording_Document_the_process', '') or '' }}</textarea>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                  
+                      <!-- Walkthrough, Non-compliance, WP -->
+                      <table class="table table-bordered table-hover table-striped align-middle shadow-sm rounded">
+                        <thead class="table-primary text-center">
+                          <tr>
+                            <th>Document the walkthrough performed</th>
+                            <th>Any non-compliance with legislation identified?</th>
+                            <th>Hyperlink to non-compliance WP / exception</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>
+                              <textarea class="form-control" name="Audit_Plan_Recording_Document_the_walkthrough_performed" rows="3" placeholder="Describe the walkthrough performed">{{ auditee_data.get('investment', {}).get('Audit_Plan_Recording_Document_the_walkthrough_performed', '') or '' }}</textarea>
+                            </td>
+                            <td>
+                              <select class="form-select" name="Audit_Plan_Recording_Any_non_compliance" required>
+                                <option value="">---- Select ----</option>
+                                <option value="Yes" {% if auditee_data.get('investment', {}).get('Audit_Plan_Recording_Any_non_compliance') == 'Yes' %}selected{% endif %}>Yes</option>
+                                <option value="No" {% if auditee_data.get('investment', {}).get('Audit_Plan_Recording_Any_non_compliance') == 'No' %}selected{% endif %}>No</option>
+                              </select>
+                            </td>
+                            <td>
+                              <input type="text" class="form-control" name="Audit_Plan_Recording_to_non_compliance_WP" placeholder="Add hyperlink to WP / exception if applicable" value="{{ auditee_data.get('investment', {}).get('Audit_Plan_Recording_to_non_compliance_WP', '') or '' }}">
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                  
+                      <!-- Comments -->
+                      <div class="border rounded p-3 bg-white shadow-sm">
+                        <label>Recording Comment</label>
+                        <textarea class="form-control" name="Audit_Plan_Recording_comments" rows="3" placeholder="Describe the walkthrough performed">{{ auditee_data.get('investment', {}).get('Audit_Plan_Recording_comments', '') or '' }}</textarea>
+                      </div>
+                  
+                      <!-- Submit -->
+                      <div class="text-end mt-4">
+                        <button type="submit" class="btn btn-primary">Save | Recording</button>
+                      </div>
+                    </div>
+                  </form>
+                  
+                </div>
+
+                <br />
+
+                <h5
+                  class="text-primary d-flex justify-content-between align-items-center"
+                  role="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#idpTableIE"
+                  aria-expanded="false"
+                  aria-controls="idpTableIE"
+                  style="cursor: pointer">
+                  E). Process Flow: Reconciling
+                  <i class="fas fa-chevron-down ms-2" id="idpTableIE"></i>
+                </h5>
+                <div class="border rounded p-3 bg-white shadow-sm">
+                  <div class="collapse" id="idpTableIE">
+                    <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                      1. Document the process to reconcile investments
+                    </p>
+                    <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                      2. Consideration should be given to whether the process can continue further or be completed
+                      without entering information into a computerised system or using information that was created by a
+                      computerised system. If information needs to be entered into a computerised system, the controls
+                      (relating to input, process flow and output) relating to the computerised system also needs to be
+                      documented.
+                    </p>
+                    <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                      3. The auditor should consider the following matters when documenting the process which can either
+                      be done on a system or manually: Are reconciliations performed between the statement /
+                      confirmation from the bank / investment institution and the balance per general ledger for each
+                      investment? How often are such reconciliations performed and by whom? Are the reconciliations
+                      reviewed and approved by an independent senior person?
+                    </p>
+                  </div>
+
+                  <br />
+
+                  <form method="POST" action="{{ url_for('Senior_Auditor_Dashboard_workflow_business_process', sub_category='Cash and cash equivalents', sub_sub_category='Investments Reconciling') }}">
+                    <input type="hidden" name="Audit_Plan_Name" value="{{ senior_audit_record.get('Audit_Plan_Name', '') }}" />
+                    <input type="hidden" name="audit_id" value="{{ audit_id or '' }}" />
+                  
+                    <div>
+                      <!-- Legislative, System, Process -->
+                      <table class="table table-bordered table-hover table-striped align-middle shadow-sm rounded">
+                        <thead class="table-primary text-center">
+                          <tr>
+                            <th>Legislative Requirements</th>
+                            <th>Computerised System(s) used for this process</th>
+                            <th>Document the process/ response to compliance procedure</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>
+                              <textarea class="form-control" name="Audit_Plan_Reconciling_Legislative_Requirements" rows="4" placeholder="Document legislative requirements applicable to reconciling recognition">{{ auditee_data.get('investment', {}).get('Audit_Plan_Reconciling_Legislative_Requirements', '') or '' }}</textarea>
+                            </td>
+                            <td>
+                              <textarea class="form-control" name="Audit_Plan_Reconciling_Computerised_System" rows="3" placeholder="Document any computerised system(s) used for this process">{{ auditee_data.get('investment', {}).get('Audit_Plan_Reconciling_Computerised_System', '') or '' }}</textarea>
+                            </td>
+                            <td>
+                              <textarea class="form-control" name="Audit_Plan_Reconciling_Document_the_process" rows="5" placeholder="Document the process/ response to compliance procedure">{{ auditee_data.get('investment', {}).get('Audit_Plan_Reconciling_Document_the_process', '') or '' }}</textarea>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                  
+                      <!-- Walkthrough, Non-compliance, WP -->
+                      <table class="table table-bordered table-hover table-striped align-middle shadow-sm rounded">
+                        <thead class="table-primary text-center">
+                          <tr>
+                            <th>Document the walkthrough performed</th>
+                            <th>Any non-compliance with legislation identified?</th>
+                            <th>Hyperlink to non-compliance WP / exception</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>
+                              <textarea class="form-control" name="Audit_Plan_Reconciling_Document_the_walkthrough_performed" rows="3" placeholder="Describe the walkthrough performed">{{ auditee_data.get('investment', {}).get('Audit_Plan_Reconciling_Document_the_walkthrough_performed', '') or '' }}</textarea>
+                            </td>
+                            <td>
+                              <select class="form-select" name="Audit_Plan_Reconciling_Any_non_compliance" required>
+                                <option value="">---- Select ----</option>
+                                <option value="Yes" {% if auditee_data.get('investment', {}).get('Audit_Plan_Reconciling_Any_non_compliance') == 'Yes' %}selected{% endif %}>Yes</option>
+                                <option value="No" {% if auditee_data.get('investment', {}).get('Audit_Plan_Reconciling_Any_non_compliance') == 'No' %}selected{% endif %}>No</option>
+                              </select>
+                            </td>
+                            <td>
+                              <input type="text" class="form-control" name="Audit_Plan_Reconciling_to_non_compliance_WP" placeholder="Add hyperlink to WP / exception if applicable" value="{{ auditee_data.get('investment', {}).get('Audit_Plan_Reconciling_to_non_compliance_WP', '') or '' }}">
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                  
+                      <!-- Comments -->
+                      <div class="border rounded p-3 bg-white shadow-sm">
+                        <label>Reconciling Comment</label>
+                        <textarea class="form-control" name="Audit_Plan_Reconciling_comments" rows="3" placeholder="Additional comments related to reconciling">{{ auditee_data.get('investment', {}).get('Audit_Plan_Reconciling_comments', '') or '' }}</textarea>
+                      </div>
+                  
+                      <!-- Submit -->
+                      <div class="text-end mt-4">
+                        <button type="submit" class="btn btn-primary">Save | Reconciling</button>
+                      </div>
+                    </div>
+                  </form>
+                  
+                </div>
+
+                <br />
+              </div>
+            </div>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Audit Planning Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet" />
+    <link href="{{ url_for('static', filename='CSS/styles.css') }}" rel="stylesheet" />
+  </head>
+
+  <body>
+    <!-- Sidebar -->
+    <div class="sidebar d-flex flex-column justify-content-between bg-dark text-white">
+      <!-- Top Navigation -->
+      <div>
+        <!-- Logo -->
+        <div class="text-center mb-4">
+          <img src="static/IMAGES/logo.JPG" alt="Logo" class="img-fluid" style="max-height: 50px" />
+        </div>
+
+        <!-- Main Navigation -->
+        <nav class="nav flex-column">
+          <a class="nav-link text-white" href="{{ url_for('Senior_Auditor_Dashboard') }}">
+            <i class="fas fa-home me-2"></i>
+            Home
+          </a>
+
+          <a class="nav-link text-white" href="{{ url_for('Senior_Auditor_Dashboard_view_all_uploaded_documents') }}">
+            <i class="fas fa-calendar-check me-2"></i>
+            View Uploaded Planning Templates
+          </a>
+          <a class="nav-link text-white active" href="{{ url_for('Senior_audit_Manager_Dashboard_execution') }}">
+            <i class="fas fa-calendar-check me-2"></i>
+            Execution
+          </a>
+          <a class="nav-link text-white" href="">
+            <i class="fas fa-calendar-check me-2"></i>
+            Reporting
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Navigation -->
+      <div>
+        <hr class="border-secondary" />
+
+        <!-- Settings and Admin Links -->
+        <nav class="nav flex-column px-1 mb-3">
+          <a
+            class="nav-link text-white position-relative"
+            href="{{ url_for('Senior_Auditor_Dashboard_Announcement') }}">
+            <i class="fas fa-bullhorn me-2"></i>
+            Announcements {% if unread_announcement_count > 0 %}
+            <span class="position-absolute top-0 end-0 translate-middle badge rounded-pill bg-danger">
+              {{ unread_announcement_count }}
+            </span>
+            {% endif %}
+          </a>
+          <a class="nav-link text-white" href="{{ url_for('Senior_Auditor_Dashboard_Settings') }}">
+            <i class="fas fa-cog me-2"></i>
+            Settings
+          </a>
+        </nav>
+
+        <!-- User Profile and Logout -->
+        <div class="sidebar-footer mt-auto px-3 py-4 border-top">
+          <div class="d-flex align-items-center mb-2">
+            <img
+              src="{{ user_profile['profile_picture'] or url_for('static', filename='IMAGES/default_profile.jpg') }}"
+              alt="User"
+              class="rounded-circle me-2 border border-light"
+              style="width: 40px; height: 40px; object-fit: cover" />
+            <div>
+              <div class="fw-semibold text-white">{{ user_profile['full_name'] }}</div>
+              <small class="text-muted">{{ user_profile['account_type'] }}</small>
+            </div>
+          </div>
+
+          <a
+            href="{{ url_for('logout') }}"
+            class="btn btn-outline-light w-100 d-flex align-items-center justify-content-center gap-2">
+            <i class="fas fa-sign-out-alt"></i>
+            Log Out
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+
+    <div class="main-content">
+      <!-- Page Header -->
+      <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap">
+        <div class="mb-4 page-header">
+          <h3 class="fw-bold mb-2">SENIOR AUDIT MANAGER DASHBOARD | EXECUTION WORKFLOW | UPLOAD DOCUMENTS</h3>
+          <p class="text-muted mb-0">Senior Audit Manager</p>
+        </div>
+      </div>
+
+      <div class="bg-white p-4 rounded shadow-sm mb-4">
+        <h6 class="fw-bold mb-3">
+          <div class="mb-3">
+            <a
+              href="{{ url_for('Senior_audit_Manager_Dashboard_execution_view_task_senior_audit_manager_and_carry_out' , audit_id=audit_id) }}"
+              class="btn btn-outline-primary">
+              <i class="fas fa-arrow-left me-2"></i>
+              Back
+            </a>
+
+            <div class="mb-3 d-flex justify-content-end">
+              <form>
+                <input type="hidden" name="mark_complete" value="yes" />
+                <input type="hidden" name="Audit_Plan_Name" value="" />
+                <input type="hidden" name="audit_id" value="" />
+                <input type="hidden" name="selected_sub_category" value="" />
+
+                <button type="submit" class="btn btn-success">
+                  <i class="fas fa-check-circle me-2"></i>
+                  Mark {{ selected_record['Execution_SUb_Folder_2'] }} as Complete
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <div>
+            {% with messages = get_flashed_messages(with_categories=true) %} {% if messages %}
+            <div class="mb-3">
+              {% for category, message in messages %}
+              <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+              </div>
+              {% endfor %}
+            </div>
+            {% endif %} {% endwith %}
+          </div>
+
+          <i class="fas fa-tasks me-2 text-info"></i>
+          Audit Planning Module
+        </h6>
+
+        {% if selected_record['Execution_Plan_Name'] == plan_name and selected_record['Execution_Main_Folder'] ==
+        main_folder and selected_record['Execution_SUb_Folder_1'] == sub_folder_1 and
+        selected_record['Execution_SUb_Folder_2'] == selected_record['Execution_SUb_Folder_2'] %}
+
+        <div>
+          <form method="POST" action="{{ url_for('upload_execution_document_helper') }}" enctype="multipart/form-data">
+            <input type="hidden" name="Execution_Plan_Name" value="{{ selected_record['Execution_Plan_Name'] }}" />
+            <input type="hidden" name="audit_id" value="{{ audit_id }}" />
+            <input type="hidden" name="main" value="{{ main_folder }}" />
+            <input type="hidden" name="sub1" value="{{ sub_folder_1 }}" />
+            <input type="hidden" name="sub2" value="{{ selected_record['Execution_SUb_Folder_2'] }}" />
+
+            <div class="mb-3">
+              <label class="form-label fw-semibold small">{{ selected_record['Execution_SUb_Folder_2'] }}</label>
+              <select class="form-select" name="sub_folder_3" required>
+                <option selected disabled>-- Select a template --</option>
+                {% for item in sub_folder_3_options %}
+                <option value="{{ item }}">{{ item }}</option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <!-- Inside your form, update this section -->
+            <div class="mb-3">
+              <input type="file" id="fileInput" name="file" required accept=".pdf,.xls,.xlsx,.csv,.doc,.docx" />
+              <input type="text" id="selectedFileName" class="form-control mt-2" readonly />
+            </div>
+
+            <div class="text-end">
+              <button type="submit" class="btn btn-primary">Save File Upload</button>
+            </div>
+          </form>
+
+          <!--Preview-->
+          <div class="mb-4">
+            <!-- Preview Uploaded Files Table -->
+            {% set uploaded_files = uploaded_documents | selectattr('Execution_Plan_Uploaded_Document') | list %}
+
+            <div class="mt-5">
+              {% if uploaded_files %}
+              <table class="table table-bordered table-hover mt-3">
+                <thead class="table-light">
+                  <tr>
+                    <th>Sub Folder 3</th>
+                    <th>Status</th>
+                    <th>Preview</th>
+                    <th>Comment</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for doc in uploaded_files %}
+                  <tr>
+                    <td>{{ doc['Execution_SUb_Folder_3'] }}</td>
+                    <td><span class="badge bg-success">Uploaded</span></td>
+                    <td>
+                      <a
+                        href="{{ url_for('preview_uploaded_document') }}?doc_id={{ doc['id'] }}"
+                        target="_blank"
+                        class="btn btn-outline-primary btn-sm">
+                        <i class="fas fa-eye"></i>
+                        View
+                      </a>
+                    </td>
+                    <td>{{ doc['Execution_Plan_Name_comment'] or '' }}</td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+              {% else %}
+              <div class="alert alert-info mt-3">No documents uploaded yet.</div>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Your working file name preview script -->
+<script>
+  document.getElementById("fileInput").addEventListener("change", function () {
+    const fileName = this.files[0] ? this.files[0].name : "No file selected";
+    document.getElementById("selectedFileName").value = fileName;
+  });
+</script>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

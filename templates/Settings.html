@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Audit Planning Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+  <link href="/CSS/styles.css" rel="stylesheet">
+ 
+</head>
+<body>
+
+ <!-- Sidebar -->
+<div class="sidebar d-flex flex-column justify-content-between bg-dark text-white" style="height: 100vh; width: 250px; padding: 20px;">
+  <!-- Top Navigation -->
+  <div>
+    <!-- Logo -->
+    <div class="text-center mb-4">
+      <img src="/IMAGES/logo.JPG" alt="Logo" class="img-fluid" style="max-height: 50px;">
+    </div>
+
+    <!-- Main Navigation -->
+    <nav class="nav flex-column">
+      <a class="nav-link text-white active" href="#"><i class="fas fa-home me-2"></i>Home</a>
+      <a class="nav-link text-white" href="#"><i class="fas fa-calendar-check me-2"></i>Audit Planning</a>
+      <a class="nav-link text-white" href="#"><i class="fas fa-clipboard-check me-2"></i>Execution</a>
+      <a class="nav-link text-white" href="#"><i class="fas fa-file-alt me-2"></i>Reporting</a>
+    </nav>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <div>
+    <hr class="border-secondary">
+
+    <!-- Settings and Admin Links -->
+    <nav class="nav flex-column px-1 mb-3">
+      <a class="nav-link text-white" href="#"><i class="fas fa-users me-2"></i>User Management</a>
+      <a class="nav-link text-white position-relative" href="#">
+        <i class="fas fa-bullhorn me-2"></i>Announcements
+        <span class="position-absolute top-0 end-0 translate-middle badge rounded-pill bg-danger">3</span>
+      </a>
+      <a class="nav-link text-white" href="#"><i class="fas fa-cog me-2"></i>Settings</a>
+    </nav>
+
+    <!-- User Profile -->
+    <div class="d-flex align-items-center">
+      <img src="/IMAGES/profile pic.JPG" alt="User" class="rounded-circle me-2" width="40" height="40">
+      <div>
+        <div class="fw-semibold">Andile Mncube</div>
+        <a href="#" class="text-light text-decoration-none small">
+          <i class="fas fa-sign-out-alt me-1"></i>Log Out
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <!-- Page Header -->
+    <div class="mb-4 page-header">
+      <h3 class="fw-bold">Settings</h3>
+      <p class="text-muted mb-0">Manage your profile and application preferences.</p>
+    </div>
+  
+    <!-- Profile Settings -->
+    <div class="bg-white p-4 rounded shadow-sm mb-4">
+      <h6 class="fw-bold mb-3">Profile Settings</h6>
+      <form>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label small fw-semibold">Full Name</label>
+            <input type="text" class="form-control" placeholder="Andile Mncube">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-semibold">Email Address</label>
+            <input type="email" class="form-control" placeholder="andile@auditpulse.com">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-semibold">Change Password</label>
+            <input type="password" class="form-control" placeholder="New password">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-semibold">Confirm Password</label>
+            <input type="password" class="form-control" placeholder="Repeat password">
+          </div>
+        </div>
+        <div class="d-flex justify-content-end gap-2 mt-4">
+          <button type="reset" class="btn btn-outline-secondary">Cancel</button>
+          <button type="submit" class="btn btn-info text-white">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  
+    <!-- Notification Preferences -->
+    <div class="bg-white p-4 rounded shadow-sm mb-4">
+      <h6 class="fw-bold mb-3">Notification Preferences</h6>
+      <form>
+        <div class="form-check form-switch mb-2">
+          <input class="form-check-input" type="checkbox" id="emailUpdates" checked>
+          <label class="form-check-label" for="emailUpdates">Receive email updates</label>
+        </div>
+        <div class="form-check form-switch mb-2">
+          <input class="form-check-input" type="checkbox" id="systemAlerts">
+          <label class="form-check-label" for="systemAlerts">Receive system alerts</label>
+        </div>
+        <div class="form-check form-switch mb-2">
+          <input class="form-check-input" type="checkbox" id="smsNotifications">
+          <label class="form-check-label" for="smsNotifications">Enable SMS notifications</label>
+        </div>
+      </form>
+    </div>
+  
+    <!-- System Preferences -->
+    <div class="bg-white p-4 rounded shadow-sm">
+      <h6 class="fw-bold mb-3">System Preferences</h6>
+      <form class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label small fw-semibold">Theme</label>
+          <select class="form-select">
+            <option selected>Light</option>
+            <option>Dark</option>
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label small fw-semibold">Language</label>
+          <select class="form-select">
+            <option selected>English</option>
+            <option>Zulu</option>
+            <option>Xhosa</option>
+            <option>French</option>
+          </select>
+        </div>
+      </form>
+    </div>
+  </div>
+  
+  
+  
+  
+  
+  
+
+</body>
+</html>

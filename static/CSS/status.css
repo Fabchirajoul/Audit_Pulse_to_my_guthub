@@ -1,0 +1,24 @@
+.overlay-blocker {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(44, 44, 44, 0.8);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: auto;
+  }
+
+  .spinner-container {
+    text-align: center;
+    color: white;
+  }
+
+  .status-text {
+    margin-top: 1rem;
+    font-size: 1.2rem;
+    font-weight: bold;
+  }

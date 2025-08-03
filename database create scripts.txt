@@ -1,0 +1,57 @@
+CREATE TABLE [dbo].[Audit_Planning_Audit_Action_Plan_Upload](
+	[id] [int] IDENTITY(1,1) NOT NULL,
+	[initiate_at] [datetime] NULL,
+	[Audit_Plan_Name_carried_out_by] [nvarchar](255) NOT NULL,
+	[Audit_Plan_Name] [nvarchar](255) NULL,
+	[Audit_Plan_Category] [nvarchar](255) NULL,
+	[Audit_Plan_Sub_Category] [nvarchar](255) NULL,
+	[Audit_Planning_Audit_Action_Plan_Upload_Document_Title] [nvarchar](4000) NULL,
+	[Audit_Planning_Audit_Action_Plan_Upload_Document_Upload] [varbinary](max) NULL,
+	[Audit_Planning_Audit_Action_Plan_Upload_original_filename] [nvarchar](4000) NULL,
+	[Audit_Plan_Reviewed_by_senior_auditor] [nvarchar](4000) NULL,
+	[Audit_Plan_Reviewed_by_audit_manager] [nvarchar](4000) NULL,
+	[Audit_Plan_Sub_Category_Status] [text] NULL,
+	[Audit_Plan_Sub_Category_Send_to_audit_Manager] [text] NULL,
+	[Audit_Plan_Sub_Category_Send_to_audit_CAE] [text] NULL,
+	[Audit_Plan_Sub_Category_Reviewed_by_Audit_Manager] [nvarchar] DEFAULT 'No'
+)
+
+
+
+CREATE TABLE [AuditPlanningDatabase].[dbo].[Audit_Planning_Annual_Internal_Audit_Plan] (
+    [id] INT IDENTITY(1,1) PRIMARY KEY,
+    [initiate_at] DATETIME NULL,
+    [Audit_Plan_Name_carried_out_by] NVARCHAR(4000) NULL,
+    [Audit_Plan_Name] NVARCHAR(4000) NULL,
+    [Audit_Plan_Category] NVARCHAR(4000) NULL,
+    [Audit_Plan_Sub_Category] NVARCHAR(4000) NULL,
+
+    [Audit_Plan_Annual_Internal_Audit_Plan_Municipality_Name] NVARCHAR(4000) NULL,
+    [Audit_Plan_Annual_Internal_Audit_Plan_Financial_Year] NVARCHAR(4000) NULL,
+    [Audit_Plan_Annual_Internal_Audit_Plan_Proposed_Audit_Projects] NVARCHAR(4000) NULL,
+
+    [Audit_Plan_Annual_Internal_Audit_Plan_Name] NVARCHAR(4000) NULL,
+    [Audit_Plan_Annual_Internal_Audit_Plan_Role] NVARCHAR(4000) NULL,
+    [Audit_Plan_Annual_Internal_Audit_Plan_Experience] NVARCHAR(4000) NULL,
+
+    [Audit_Plan_Annual_Internal_Audit_Plan_Reporting_and_Communication] NVARCHAR(4000) NULL,
+    [Audit_Plan_Annual_Internal_Audit_Plan_Monitoring_and_Review] NVARCHAR(4000) NULL,
+
+    [Audit_Plan_Annual_Internal_Audit_Plan_Prepared_by_Chief_Audit_Executive] NVARCHAR(4000) NULL,
+    [Audit_Plan_Annual_Internal_Audit_Plan_Prepared_by_Chief_Audit_Executive_date] DATE NULL,
+
+    [Audit_Plan_Annual_Internal_Audit_Plan_Reviewed_and_Recommended] NVARCHAR(4000) NULL,
+    [Audit_Plan_Annual_Internal_Audit_Plan_Reviewed_and_Recommended_date] DATE NULL,
+
+    [Audit_Plan_Annual_Internal_Audit_Plan_Approved_by_Audit_Committee_Chair] NVARCHAR(4000) NULL,
+    [Audit_Plan_Annual_Internal_Audit_Plan_Approved_by_Audit_Committee_Chair_date] DATE NULL,
+
+    [Audit_Plan_Reviewed_by_senior_auditor] NVARCHAR(4000) NULL,
+    [Audit_Plan_Reviewed_by_audit_manager] NVARCHAR(4000) NULL,
+    [Audit_Plan_Sub_Category_Status] NVARCHAR(4000) NULL,
+    [Audit_Plan_Sub_Category_Send_to_audit_Manager] NVARCHAR(4000) NULL,
+    [Audit_Plan_Sub_Category_Send_to_audit_CAE] NVARCHAR(4000) NULL,
+    [Audit_Plan_Sub_Category_Reviewed_by_Audit_Manager] NVARCHAR(4000) NULL
+);
+
+

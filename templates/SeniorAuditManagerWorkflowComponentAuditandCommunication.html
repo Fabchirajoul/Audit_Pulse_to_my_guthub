@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Audit Planning Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet" />
+    <link href="{{ url_for('static', filename='CSS/styles.css') }}" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="/static/JS/minutes.js"></script>
+    <script src="/static/JS/assessment_and_response.js"></script>
+    <script src="/static/JS/file_validation_drag_and_drop.js"></script>
+  </head>
+
+  <body>
+    <!-- Sidebar -->
+    <div class="sidebar d-flex flex-column justify-content-between bg-dark text-white">
+      <!-- Top Navigation -->
+      <div>
+        <!-- Logo -->
+        <div class="text-center mb-4">
+          <img src="static/IMAGES/logo.JPG" alt="Logo" class="img-fluid" style="max-height: 50px" />
+        </div>
+
+        <!-- Main Navigation -->
+        <nav class="nav flex-column">
+          <a class="nav-link text-white active" href="{{ url_for('Senior_Auditor_Dashboard') }}">
+            <i class="fas fa-home me-2"></i>
+            Home
+          </a>
+
+          <a class="nav-link text-white" href="Senior_Auditor_Dashboard_view_all_uploaded_documents">
+            <i class="fas fa-calendar-check me-2"></i>
+            View Uploaded Planning Templates
+          </a>
+           <a class="nav-link text-white" href="{{ url_for('Senior_audit_Manager_Dashboard_execution') }}">
+            <i class="fas fa-calendar-check me-2"></i>
+            Execution
+          </a>
+          <a class="nav-link text-white" href="">
+            <i class="fas fa-calendar-check me-2"></i>
+            Reporting
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Navigation -->
+      <div>
+        <hr class="border-secondary" />
+
+        <!-- Settings and Admin Links -->
+        <nav class="nav flex-column px-1 mb-3">
+          <a
+            class="nav-link text-white position-relative"
+            href="{{ url_for('Senior_Auditor_Dashboard_Announcement') }}">
+            <i class="fas fa-bullhorn me-2"></i>
+            Announcements {% if unread_announcement_count > 0 %}
+            <span class="position-absolute top-0 end-0 translate-middle badge rounded-pill bg-danger">
+              {{ unread_announcement_count }}
+            </span>
+            {% endif %}
+          </a>
+          <a class="nav-link text-white" href="{{ url_for('Senior_Auditor_Dashboard_Settings') }}">
+            <i class="fas fa-cog me-2"></i>
+            Settings
+          </a>
+        </nav>
+
+        <!-- User Profile and Logout -->
+        <div class="sidebar-footer mt-auto px-3 py-4 border-top">
+          <div class="d-flex align-items-center mb-2">
+            <img
+              src="{{ user_profile['profile_picture'] or url_for('static', filename='IMAGES/default_profile.jpg') }}"
+              alt="User"
+              class="rounded-circle me-2 border border-light"
+              style="width: 40px; height: 40px; object-fit: cover" />
+            <div>
+              <div class="fw-semibold text-white">{{ user_profile['full_name'] }}</div>
+              <small class="text-muted">{{ user_profile['account_type'] }}</small>
+            </div>
+          </div>
+
+          <a
+            href="{{ url_for('logout') }}"
+            class="btn btn-outline-light w-100 d-flex align-items-center justify-content-center gap-2">
+            <i class="fas fa-sign-out-alt"></i>
+            Log Out
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <!-- Page Header -->
+      <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap">
+        <div class="mb-4 page-header">
+          <h3 class="fw-bold mb-2">SENIOR AUDIT MANAGER DASHBOARD | WORKFLOW | component audit and communication</h3>
+          <p class="text-muted mb-0">Senior Audit Manager</p>
+        </div>
+      </div>
+
+      <!-- Tabs for Audit Manager Workflow Steps 5–8 -->
+      <div class="bg-white p-4 rounded shadow-sm mb-4">
+        <div class="mb-3">
+          <a
+            href="{{ url_for('Senior_Auditor_Dashboard_workflow', audit_id=audit_id) }}"
+            class="btn btn-outline-primary">
+            <i class="fas fa-arrow-left me-2"></i>
+            Back
+          </a>
+        </div>
+
+        <h6 class="fw-bold mb-4">
+          <i class="fas fa-briefcase me-2 text-primary"></i>
+          Senior Auditor Workflow
+        </h6>
+
+        <div class="tab-content" id="seniorTabsContent">
+          <ul class="nav nav-tabs mb-3" id="seniorTabs" role="tablist">
+            <li class="nav-item">
+              <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#test">Conduct Tests</button>
+            </li>
+
+            <li class="nav-item">
+              <button class="nav-link" data-bs-toggle="tab" data-bs-target="#progress">Update Progress</button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link" data-bs-toggle="tab" data-bs-target="#exceptions">Raise Exceptions</button>
+            </li>
+          </ul>
+          <!-- Audit Scope -->
+
+          <!-- Conduct Tests -->
+
+          <div class="tab-pane fade show active" id="test">
+            <!--Audit Team-->
+
+            {% if selected_sub_category == 'Audit Team' %}
+            <div>
+              <form
+                method="post"
+                action="{{ url_for('Senior_Auditor_Dashboard_workflow_component_audit_and_communication', audit_id=audit_id, sub_category='Audit Team') }}"
+                enctype="multipart/form-data">
+                <!-- Hidden Inputs -->
+                <input type="hidden" name="Audit_Plan_Name" value="{{ senior_audit_record['Audit_Plan_Name'] }}" />
+                <input type="hidden" name="audit_id" value="{{ audit_id }}" />
+
+                <div class="mb-5">
+                  <div class="mb-4 p-3 bg-light border rounded shadow-sm">
+                    <h5 class="mb-0 text-primary">
+                      <i class="fas fa-file-alt me-2"></i>
+                      Audit Plan:
+                      <span class="fw-semibold text-dark">{{ senior_audit_record['Audit_Plan_Name'] }}</span>
+                    </h5>
+                  </div>
+
+                  <h4 class="fw-bold text-primary">Audit Team</h4>
+
+                  <div class="mb-3">
+                    <label class="form-label fw-semibold small">Document Title</label>
+                    <input
+                      type="text"
+                      name="minute_titlet"
+                      class="form-control"
+                      placeholder="e.g. Fraud reports and whistle blowing reports"
+                      required />
+                  </div>
+
+                  <div
+                    id="uploadDropZone"
+                    class="border rounded d-flex justify-content-center align-items-center flex-column text-muted py-5 mb-3"
+                    style="border-style: dashed; height: 200px; cursor: pointer; position: relative">
+                    <i class="fas fa-upload fa-2x mb-2 text-secondary"></i>
+                    <small>
+                      Drag & drop audit files here
+                      <br />
+                      or click to browse
+                    </small>
+                    <input
+                      type="file"
+                      id="fileInput"
+                      name="file"
+                      accept=".pdf, .xls, .xlsx, .csv"
+                      style="
+                        position: absolute;
+                        width: 100%;
+                        height: 100%;
+                        top: 0;
+                        left: 0;
+                        opacity: 0;
+                        cursor: pointer;
+                      " />
+                  </div>
+
+                  <!-- File name preview -->
+                  <div class="mb-3">
+                    <label class="form-label fw-semibold small">Selected File</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="selectedFileName"
+                      readonly
+                      placeholder="No file selected" />
+                  </div>
+
+                  <div class="text-end">
+                    <button type="submit" class="btn btn-primary">
+                      <i class="fas fa-save me-2"></i>
+                      Save File Upload
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+            {% endif %}
+            <!--Engagement Letters-->
+
+            {% if selected_sub_category == 'Engagement Letters' %}
+            <div>
+              <form
+                method="post"
+                action="{{ url_for('Senior_Auditor_Dashboard_workflow_component_audit_and_communication', audit_id=audit_id, sub_category='Engagement Letters') }}"
+                enctype="multipart/form-data">
+                <!-- Hidden Inputs -->
+                <input type="hidden" name="Audit_Plan_Name" value="{{ senior_audit_record['Audit_Plan_Name'] }}" />
+                <input type="hidden" name="audit_id" value="{{ audit_id }}" />
+
+                <div class="mb-5">
+                  <div class="mb-4 p-3 bg-light border rounded shadow-sm">
+                    <h5 class="mb-0 text-primary">
+                      <i class="fas fa-file-alt me-2"></i>
+                      Audit Plan:
+                      <span class="fw-semibold text-dark">{{ senior_audit_record['Audit_Plan_Name'] }}</span>
+                    </h5>
+                  </div>
+
+                  <h4 class="fw-bold text-primary">Engagement Letters</h4>
+
+                  <div class="mb-3">
+                    <label class="form-label fw-semibold small">Document Title</label>
+                    <input
+                      type="text"
+                      name="minute_titlet"
+                      class="form-control"
+                      placeholder="e.g. Fraud reports and whistle blowing reports"
+                      required />
+                  </div>
+
+                  <div
+                    id="uploadDropZone"
+                    class="border rounded d-flex justify-content-center align-items-center flex-column text-muted py-5 mb-3"
+                    style="border-style: dashed; height: 200px; cursor: pointer; position: relative">
+                    <i class="fas fa-upload fa-2x mb-2 text-secondary"></i>
+                    <small>
+                      Drag & drop audit files here
+                      <br />
+                      or click to browse
+                    </small>
+                    <input
+                      type="file"
+                      id="fileInput"
+                      name="file"
+                      accept=".pdf, .xls, .xlsx, .csv"
+                      style="
+                        position: absolute;
+                        width: 100%;
+                        height: 100%;
+                        top: 0;
+                        left: 0;
+                        opacity: 0;
+                        cursor: pointer;
+                      " />
+                  </div>
+
+                  <!-- File name preview -->
+                  <div class="mb-3">
+                    <label class="form-label fw-semibold small">Selected File</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="selectedFileName"
+                      readonly
+                      placeholder="No file selected" />
+                  </div>
+
+                  <div class="text-end">
+                    <button type="submit" class="btn btn-primary">
+                      <i class="fas fa-save me-2"></i>
+                      Save File Upload
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+
+            {% endif %}
+            <!--Minutes of Meetings-->
+            {% if selected_sub_category == 'Minutes of Meetings' %}
+            <div>
+              <form
+                method="post"
+                action="{{ url_for('Senior_Auditor_Dashboard_workflow_component_audit_and_communication', audit_id=audit_id, sub_category='Minutes of Meetings') }}"
+                enctype="multipart/form-data">
+                <!-- Hidden Inputs -->
+                <input type="hidden" name="Audit_Plan_Name" value="{{ senior_audit_record['Audit_Plan_Name'] }}" />
+                <input type="hidden" name="audit_id" value="{{ audit_id }}" />
+
+                <div class="mb-5">
+                  <div class="mb-4 p-3 bg-light border rounded shadow-sm">
+                    <h5 class="mb-0 text-primary">
+                      <i class="fas fa-file-alt me-2"></i>
+                      Audit Plan:
+                      <span class="fw-semibold text-dark">{{ senior_audit_record['Audit_Plan_Name'] }}</span>
+                    </h5>
+                  </div>
+
+                  <h4 class="fw-bold text-primary">Minutes of Meetings</h4>
+
+                  <div class="mb-3">
+                    <label class="form-label fw-semibold small">Document Title</label>
+                    <input
+                      type="text"
+                      name="minute_titlet"
+                      class="form-control"
+                      placeholder="e.g. Fraud reports and whistle blowing reports"
+                      required />
+                  </div>
+
+                  <div
+                    id="uploadDropZone"
+                    class="border rounded d-flex justify-content-center align-items-center flex-column text-muted py-5 mb-3"
+                    style="border-style: dashed; height: 200px; cursor: pointer; position: relative">
+                    <i class="fas fa-upload fa-2x mb-2 text-secondary"></i>
+                    <small>
+                      Drag & drop audit files here
+                      <br />
+                      or click to browse
+                    </small>
+                    <input
+                      type="file"
+                      id="fileInput"
+                      name="file"
+                      accept=".pdf, .xls, .xlsx, .csv"
+                      style="
+                        position: absolute;
+                        width: 100%;
+                        height: 100%;
+                        top: 0;
+                        left: 0;
+                        opacity: 0;
+                        cursor: pointer;
+                      " />
+                  </div>
+
+                  <!-- File name preview -->
+                  <div class="mb-3">
+                    <label class="form-label fw-semibold small">Selected File</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="selectedFileName"
+                      readonly
+                      placeholder="No file selected" />
+                  </div>
+
+                  <div class="text-end">
+                    <button type="submit" class="btn btn-primary">
+                      <i class="fas fa-save me-2"></i>
+                      Save File Upload
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+
+            {% endif %}
+          </div>
+
+          <!-- Upload Evidence -->
+
+          <!-- Review Work -->
+
+          <!-- Update Progress -->
+          <div class="tab-pane fade" id="progress">
+            <form>
+              <label class="form-label fw-semibold small">Progress Update</label>
+              <input type="range" class="form-range" min="0" max="100" step="10" />
+              <p class="small text-muted mt-1">Adjust the slider to reflect overall task progress.</p>
+              <div class="text-end mt-3">
+                <button class="btn btn-primary">
+                  <i class="fas fa-save me-1"></i>
+                  Save Update
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Raise Exceptions -->
+          <div class="tab-pane fade" id="exceptions">
+            <form>
+              <label class="form-label fw-semibold small">Exception Summary</label>
+              <input type="text" class="form-control mb-2" placeholder="e.g., Irregular supplier payment" />
+              <textarea class="form-control" rows="3" placeholder="Describe the nature of the exception..."></textarea>
+              <div class="text-end mt-3">
+                <button class="btn btn-primary">
+                  <i class="fas fa-save me-1"></i>
+                  Save Exception
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Draft Findings -->
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

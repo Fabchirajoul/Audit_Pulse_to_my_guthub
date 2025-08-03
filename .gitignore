@@ -1,0 +1,7 @@
+myvenv
+_pycahce_/
+
+*_pycahce_
+*myvenv
+Audit-Pulse/myvenv
+.venv

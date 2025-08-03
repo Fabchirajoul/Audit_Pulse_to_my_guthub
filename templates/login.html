@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Audit Pulse Login</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="static/CSS/styles.css" rel="stylesheet" />
+  </head>
+
+  <body>
+    <div class="main-wrapper">
+      <div class="login-container">
+        <!-- Left Side Image Panel -->
+        <div class="left-panel"></div>
+
+        <!-- Right Side Login Form -->
+        <div class="right-panel position-relative">
+          <div>
+            {% with messages = get_flashed_messages(with_categories=true) %} {% if messages %}
+            <div class="mb-3">
+              {% for category, message in messages %}
+              <div
+                class="alert alert-{{ 'danger' if category == 'error' else category }} alert-dismissible fade show"
+                role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+              </div>
+              {% endfor %}
+            </div>
+            {% endif %} {% endwith %}
+          </div>
+          <div class="text-center mb-4">
+            <img src="static/IMAGES/logo.JPG" alt="Audit Pulse Logo" class="logo img-fluid" />
+            <h5>Welcome Back</h5>
+          </div>
+          <div class="form-wrapper">
+            <h6 class="text-center fw-bold mb-3">Log In</h6>
+            <form method="POST" action="{{ url_for('login') }}">
+              <div class="mb-3">
+                <label class="form-label fw-semibold">Username/Email</label>
+                <input type="email" name="email" class="form-control shadow-sm" placeholder="Username/Email" required />
+              </div>
+              <div class="mb-3">
+                <label class="form-label fw-semibold">Password</label>
+                <input
+                  type="password"
+                  name="password"
+                  class="form-control shadow-sm"
+                  placeholder="Enter Password"
+                  required />
+              </div>
+              <div class="text-center small mb-3">
+                Forgot Password?
+                <a href="#" class="fw-bold text-primary text-decoration-none">RESET NOW</a>
+              </div>
+              <button type="submit" class="btn btn-dark w-100 py-2">SIGN IN</button>
+            </form>
+          </div>
+          <div class="footer w-100 text-center mt-4">&copy; 2025 Audit Pulse. All rights reserved.</div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

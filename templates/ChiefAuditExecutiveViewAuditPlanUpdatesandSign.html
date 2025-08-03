@@ -1,0 +1,1623 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Audit Planning Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet" />
+    <link href="{{ url_for('static', filename='CSS/styles.css') }}" rel="stylesheet" />
+  </head>
+
+  <body>
+    <!-- Sidebar -->
+    <div class="sidebar d-flex flex-column justify-content-between bg-dark text-white">
+      <!-- Top Navigation -->
+      <div>
+        <!-- Logo -->
+        <div class="text-center mb-4">
+          <img src="static/IMAGES/logo.JPG" alt="Logo" class="img-fluid" style="max-height: 50px" />
+        </div>
+
+        <!-- Main Navigation -->
+        <nav class="nav flex-column">
+          <a class="nav-link text-white active" href="{{ url_for('Chief_Executive_Officer_Dashboard') }}">
+            <i class="fas fa-home me-2"></i>
+            Home
+          </a>
+
+          <a
+            class="nav-link text-white"
+            href="{{ url_for('ChiefAuditExecutive_Dashboard_view_all_uploaded_documents') }}">
+            <i class="fas fa-calendar-check me-2"></i>
+            View Uploaded Planning Documents
+          </a>
+
+         
+          <a class="nav-link text-white" href="{{url_for('ChiefAuditExecutive_execution')}}">
+            <i class="fas fa-clipboard-check me-2"></i>
+            Execution
+          </a>
+            <a class="nav-link text-white" href="">
+            <i class="fas fa-file-alt me-2"></i>
+            Reporting
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Navigation -->
+      <div>
+        <hr class="border-secondary" />
+
+        <!-- Settings and Admin Links -->
+        <nav class="nav flex-column px-1 mb-3">
+          <a class="nav-link text-white" href="{{ url_for('Chief_Executive_Officer_Dashboard_user_Management') }}">
+            <i class="fas fa-users me-2"></i>
+            User Management
+          </a>
+          <a
+            class="nav-link text-white position-relative"
+            href="{{ url_for('Chief_Executive_Officer_Dashboard_Announcement') }}">
+            <i class="fas fa-bullhorn me-2"></i>
+            Announcements {% if unread_announcement_count > 0 %}
+            <span class="position-absolute top-0 end-0 translate-middle badge rounded-pill bg-danger">
+              {{ unread_announcement_count }}
+            </span>
+            {% endif %}
+          </a>
+          <a class="nav-link text-white" href="{{ url_for('Chief_Executive_Officer_Dashboard_Settings') }}">
+            <i class="fas fa-cog me-2"></i>
+            Settings
+          </a>
+        </nav>
+
+        <!-- User Profile and Logout -->
+        <div class="sidebar-footer mt-auto px-3 py-4 border-top">
+          <div class="d-flex align-items-center mb-2">
+            <img
+              src="{{ user_profile['profile_picture'] or url_for('static', filename='IMAGES/default_profile.jpg') }}"
+              alt="User"
+              class="rounded-circle me-2 border border-light"
+              style="width: 40px; height: 40px; object-fit: cover" />
+            <div>
+              <div class="fw-semibold text-white">{{ user_profile['full_name'] }}</div>
+              <small class="text-muted">{{ user_profile['account_type'] }}</small>
+            </div>
+          </div>
+
+          <a
+            href="{{ url_for('logout') }}"
+            class="btn btn-outline-light w-100 d-flex align-items-center justify-content-center gap-2">
+            <i class="fas fa-sign-out-alt"></i>
+            Log Out
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <!-- Page Header -->
+      <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap">
+        <div class="mb-4 page-header">
+          <h3 class="fw-bold">CAE DASHBOARD</h3>
+          <p class="text-muted mb-0">Chief Audit Executive</p>
+        </div>
+      </div>
+
+      <div class="bg-white p-4 rounded shadow-sm mb-4">
+        <div class="mb-3">
+          <a href="{{ url_for('Chief_Executive_Officer_Dashboard_view_updated_audit_plans_carried', audit_plan_name=audit_plan_name, main_category=main_category, sub_category=sub_category) }}" class="btn btn-outline-primary">
+            <i class="fas fa-arrow-left me-2"></i>
+            Back
+          </a>
+        </div>
+        
+
+        <div>
+          {% with messages = get_flashed_messages(with_categories=true) %} {% if messages %} {% for category, message
+          in messages %}
+          <div class="alert alert-{{ category }} alert-dismissible fade show mt-3" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+          {% endfor %} {% endif %} {% endwith %}
+        </div>
+
+        <!-- A) Miniutes and Meeting-->
+
+        <!-- 1. Strategic Documents-->
+        {% if main_category == 'Minutes and Reports' and sub_category == 'Strategic Documents' %}
+        <div class="section-with-watermark mb-4 p-3 bg-light border rounded shadow-sm">
+             <!-- Section Header: Title + Action Buttons -->
+             <div class="d-flex justify-content-between align-items-center mb-3 border-bottom pb-2">
+              <h5 class="mb-0 text-primary d-flex align-items-center">
+                <i class="fas fa-file-alt me-2"></i>
+                Audit Plan:
+                <span class="fw-semibold text-dark ms-1">{{ audit_plan_name }}</span>
+              </h5>
+          
+              <div class="btn-group">
+               
+                
+                
+              </div>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <div class="mb-4 p-3 bg-light border rounded shadow-sm">
+              <h5 class="mb-0 text-primary">
+                <i class="fas fa-file-alt me-2"></i>
+                Audit Plan:
+                <span class="fw-semibold text-dark"></span>
+              </h5>
+            </div>
+            <h5 class="fw-bold text-primary mb-3">
+              <i class="fas fa-folder-open me-2"></i>
+              Strategic Documents
+            </h5>
+
+            <table class="table table-bordered">
+              <thead class="table-light">
+                <tr>
+                  <th>Document Title</th>
+                  <th>Updated at </th>
+                  <th>Verified ? </th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for record in records_to_sign %}
+                  <tr>
+                    <td>{{ record['Audit_Planning_Strategic_Documents_Upload_Document_Title'] }}</td>
+                    <td>{{ record['initiate_at'] }}</td>
+                    <td>{{ record['Audit_Plan_Sub_Category_Send_to_audit_Manager'] }}</td>
+                    <td>
+                      <a class="btn btn-sm btn-outline-primary" target="_blank"
+                         href="{{ url_for('static', filename=record['Audit_Planning_Strategic_Documents_Document_Upload']) }}">
+                        <i class="fas fa-eye me-1"></i>
+                        View
+                      </a>
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!--2. Committee Meeting Minutes-->
+        {% elif main_category == 'Minutes and Reports' and sub_category == 'Committee Meeting Minutes' %}
+        <div class="section-with-watermark mb-4 p-3 bg-light border rounded shadow-sm">
+          <div class="mb-4">
+              <!-- Section Header: Title + Action Buttons -->
+              <div class="d-flex justify-content-between align-items-center mb-3 border-bottom pb-2">
+                <h5 class="mb-0 text-primary d-flex align-items-center">
+                  <i class="fas fa-file-alt me-2"></i>
+                  Audit Plan:
+                  <span class="fw-semibold text-dark ms-1">{{ audit_plan_name }}</span>
+                </h5>
+            
+                <div class="btn-group">
+                
+                  
+                </div>
+              </div>
+            <h5 class="fw-bold text-primary mb-3">
+              <i class="fas fa-folder-open me-2"></i>
+              Committee Meeting Minutes
+            </h5>
+
+            <table class="table table-bordered">
+              <thead class="table-light">
+                <tr>
+                  <th>Document Title</th>
+                  <th>Updated at </th>
+                  <th>Verified ? </th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for record in records_to_sign %}
+                  <tr>
+                    <td>{{ record['Audit_Planning_Committee_Meeting_Minutes_Upload_Document_Title'] }}</td>
+                    <td>{{ record['initiate_at'] }}</td>
+                    <td>{{ record['Audit_Plan_Sub_Category_Send_to_audit_Manager'] }}</td>
+                    <td>
+                      <a class="btn btn-sm btn-outline-primary" target="_blank"
+                         href="{{ url_for('static', filename=record['Audit_Planning_Committee_Meeting_Minutes_Document_Upload']) }}">
+                        <i class="fas fa-eye me-1"></i>
+                        View
+                      </a>
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+              
+              
+              
+            </table>
+          </div>
+        </div>
+
+        <!--3. Fraud Reports and Whistle Blowing-->
+        {% elif main_category == 'Minutes and Reports' and sub_category == 'Fraud Reports and Whistle Blowing' %}
+        <div class="section-with-watermark mb-4 p-3 bg-light border rounded shadow-sm">
+          <div class="mb-4">
+              <!-- Section Header: Title + Action Buttons -->
+              <div class="d-flex justify-content-between align-items-center mb-3 border-bottom pb-2">
+                <h5 class="mb-0 text-primary d-flex align-items-center">
+                  <i class="fas fa-file-alt me-2"></i>
+                  Audit Plan:
+                  <span class="fw-semibold text-dark ms-1">{{ audit_plan_name }}</span>
+                </h5>
+            
+                <div class="btn-group">
+                  
+                  
+                </div>
+              </div>
+            <h5 class="fw-bold text-primary mb-3">
+              <i class="fas fa-folder-open me-2"></i>
+              Fraud Reports and Whistle Blowing
+            </h5>
+
+            <table class="table table-bordered">
+              <thead class="table-light">
+                <tr>
+                  <th>Document Title</th>
+                  <th>Updated at </th>
+                  <th>Verified ? </th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for record in records_to_sign %}
+                  <tr>
+                    <td>{{ record['Audit_Planning_Fraud_Reports_and_Whistle_Blowing_Upload_Document_Title'] }}</td>
+                    <td>{{ record['initiate_at'] }}</td>
+                    <td>{{ record['Audit_Plan_Sub_Category_Send_to_audit_Manager'] }}</td>
+                    <td>
+                      <a class="btn btn-sm btn-outline-primary" target="_blank"
+                         href="{{ url_for('static', filename=record['Audit_Planning_Fraud_Reports_and_Whistle_Blowing_Document_Upload']) }}">
+                        <i class="fas fa-eye me-1"></i>
+                        View
+                      </a>
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            
+              
+              
+              
+              
+              
+            </table>
+          </div>
+        </div>
+
+        <!--4. Policies-->
+        {% elif main_category == 'Minutes and Reports' and sub_category == 'Policies' %}
+        <div class="section-with-watermark mb-4 p-3 bg-light border rounded shadow-sm">
+          <div class="mb-4">
+               <!-- Section Header: Title + Action Buttons -->
+               <div class="d-flex justify-content-between align-items-center mb-3 border-bottom pb-2">
+                <h5 class="mb-0 text-primary d-flex align-items-center">
+                  <i class="fas fa-file-alt me-2"></i>
+                  Audit Plan:
+                  <span class="fw-semibold text-dark ms-1">{{ audit_plan_name }}</span>
+                </h5>
+            
+                <div class="btn-group">
+                 
+                 
+                </div>
+              </div>
+            <h5 class="fw-bold text-primary mb-3">
+              <i class="fas fa-folder-open me-2"></i>
+              Policies
+            </h5>
+
+            <table class="table table-bordered">
+              <thead class="table-light">
+                <tr>
+                  <th>Document Title</th>
+                  <th>Updated at </th>
+                  <th>Verified ? </th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for record in records_to_sign %}
+                  <tr>
+                    <td>{{ record['Audit_Planning_Policies_Upload_Document_Title'] }}</td>
+                    <td>{{ record['initiate_at'] }}</td>
+                    <td>{{ record['Audit_Plan_Sub_Category_Send_to_audit_Manager'] }}</td>
+                    <td>
+                      <a class="btn btn-sm btn-outline-primary" target="_blank"
+                         href="{{ url_for('static', filename=record['Audit_Planning_Policies_Document_Upload']) }}">
+                        <i class="fas fa-eye me-1"></i>
+                        View
+                      </a>
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!--5. Prior Year Annual Financial Statements-->
+        {% elif main_category == 'Minutes and Reports' and sub_category == 'Prior Year Annual Financial Statements' %}
+        <div class="section-with-watermark mb-4 p-3 bg-light border rounded shadow-sm">
+          <div class="mb-4">
+              <!-- Section Header: Title + Action Buttons -->
+              <div class="d-flex justify-content-between align-items-center mb-3 border-bottom pb-2">
+                <h5 class="mb-0 text-primary d-flex align-items-center">
+                  <i class="fas fa-file-alt me-2"></i>
+                  Audit Plan:
+                  <span class="fw-semibold text-dark ms-1">{{ audit_plan_name }}</span>
+                </h5>
+            
+                <div class="btn-group">
+                 
+                  
+                </div>
+              </div>
+            <h5 class="fw-bold text-primary mb-3">
+              <i class="fas fa-folder-open me-2"></i>
+              Prior Year Annual Financial Statements
+            </h5>
+
+            <table class="table table-bordered">
+              <thead class="table-light">
+                <tr>
+                  <th>Document Title</th>
+                  <th>Updated at </th>
+                  <th>Verified ? </th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for record in records_to_sign %}
+                  <tr>
+                    <td>{{ record['Audit_Planning_Prior_Year_Annual_Financial_Statements_Upload_Document_Title'] }}</td>
+                    <td>{{ record['initiate_at'] }}</td>
+                    <td>{{ record['Audit_Plan_Sub_Category_Send_to_audit_Manager'] }}</td>
+                    <td>
+                      <a class="btn btn-sm btn-outline-primary" target="_blank"
+                         href="{{ url_for('static', filename=record['Audit_Planning_Prior_Year_Annual_Financial_Statements_Document_Upload']) }}">
+                        <i class="fas fa-eye me-1"></i>
+                        View
+                      </a>
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- B) Component Audit Planning and Communication-->
+
+        <!--1. Audit Team-->
+        {% elif main_category == 'Component Audit Planning and Communication' and sub_category == 'Audit Team' %}
+        <div class="section-with-watermark mb-4 p-3 bg-light border rounded shadow-sm">
+          <div class="mb-4">
+              <!-- Section Header: Title + Action Buttons -->
+              <div class="d-flex justify-content-between align-items-center mb-3 border-bottom pb-2">
+                <h5 class="mb-0 text-primary d-flex align-items-center">
+                  <i class="fas fa-file-alt me-2"></i>
+                  Audit Plan:
+                  <span class="fw-semibold text-dark ms-1">{{ audit_plan_name }}</span>
+                </h5>
+            
+                <div class="btn-group">
+                 
+                 
+                </div>
+              </div>
+            <h5 class="fw-bold text-primary mb-3">
+              <i class="fas fa-folder-open me-2"></i>
+              Audit Team
+            </h5>
+
+            <table class="table table-bordered">
+              <thead class="table-light">
+                <tr>
+                  <th>Document Title</th>
+                  <th>Updated at </th>
+                  <th>Verified ? </th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for record in records_to_sign %}
+                  <tr>
+                    <td>{{ record['Audit_Planning_Component_Audit_Planning_and_Communication_Upload_Document_Title'] }}</td>
+                    <td>{{ record['initiate_at'] }}</td>
+                    <td>{{ record['Audit_Plan_Sub_Category_Send_to_audit_Manager'] }}</td>
+                    <td>
+                      <a class="btn btn-sm btn-outline-primary" target="_blank"
+                         href="{{ url_for('static', filename=record['Audit_Planning_Component_Audit_Planning_and_Communication_Document_Upload']) }}">
+                        <i class="fas fa-eye me-1"></i>
+                        View
+                      </a>
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!--2. Engagement Letters-->
+        {% elif main_category == 'Component Audit Planning and Communication' and sub_category == 'Engagement Letters'
+        %}
+        <div class="section-with-watermark mb-4 p-3 bg-light border rounded shadow-sm">
+          <div class="mb-4">
+              <!-- Section Header: Title + Action Buttons -->
+              <div class="d-flex justify-content-between align-items-center mb-3 border-bottom pb-2">
+                <h5 class="mb-0 text-primary d-flex align-items-center">
+                  <i class="fas fa-file-alt me-2"></i>
+                  Audit Plan:
+                  <span class="fw-semibold text-dark ms-1">{{ audit_plan_name }}</span>
+                </h5>
+
+                <div class="btn-group">
+                
+                 
+                </div>
+              </div>
+            <h5 class="fw-bold text-primary mb-3">
+              <i class="fas fa-folder-open me-2"></i>
+              Engagement Letters
+            </h5>
+
+            <table class="table table-bordered">
+              <thead class="table-light">
+                <tr>
+                  <th>Document Title</th>
+                  <th>Updated at </th>
+                  <th>Verified ? </th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for record in records_to_sign %}
+                  <tr>
+                    <td>{{ record['Audit_Planning_Component_Audit_Planning_and_Communication_Upload_Document_Title'] }}</td>
+                    <td>{{ record['initiate_at'] }}</td>
+                    <td>{{ record['Audit_Plan_Sub_Category_Send_to_audit_Manager'] }}</td>
+                    <td>
+                      <a class="btn btn-sm btn-outline-primary" target="_blank"
+                         href="{{ url_for('static', filename=record['Audit_Planning_Component_Audit_Planning_and_Communication_Document_Upload']) }}">
+                        <i class="fas fa-eye me-1"></i>
+                        View
+                      </a>
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+
+        <!--3. Minutes of Meetings-->
+        {% elif main_category == 'Component Audit Planning and Communication' and sub_category == 'Minutes of Meetings'
+        %}
+        <div class="section-with-watermark mb-4 p-3 bg-light border rounded shadow-sm">
+          <div class="mb-4">
+              <!-- Section Header: Title + Action Buttons -->
+              <div class="d-flex justify-content-between align-items-center mb-3 border-bottom pb-2">
+                <h5 class="mb-0 text-primary d-flex align-items-center">
+                  <i class="fas fa-file-alt me-2"></i>
+                  Audit Plan:
+                  <span class="fw-semibold text-dark ms-1">{{ audit_plan_name }}</span>
+                </h5>
+
+                <div class="btn-group">
+                
+                  
+                </div>
+              </div>
+            <h5 class="fw-bold text-primary mb-3">
+              <i class="fas fa-folder-open me-2"></i>
+              Engagement Letters
+            </h5>
+           
+            <table class="table table-bordered">
+              <thead class="table-light">
+                <tr>
+                  <th>Document Title</th>
+                  <th>Updated at </th>
+                  <th>Verified ? </th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for record in records_to_sign %}
+                  <tr>
+                    <td>{{ record['Audit_Planning_Component_Audit_Planning_and_Communication_Upload_Document_Title'] }}</td>
+                    <td>{{ record['initiate_at'] }}</td>
+                    <td>{{ record['Audit_Plan_Sub_Category_Send_to_audit_Manager'] }}</td>
+                    <td>
+                      <a class="btn btn-sm btn-outline-primary" target="_blank"
+                         href="{{ url_for('static', filename=record['Audit_Planning_Component_Audit_Planning_and_Communication_Document_Upload']) }}">
+                        <i class="fas fa-eye me-1"></i>
+                        View
+                      </a>
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+           
+
+        <!-- C) Risk-Based Audit Planning-->
+
+        <!--1. Annual Internal Audit Plan-->
+        {% elif main_category == 'Risk-Based Audit Planning' and sub_category == 'Annual Internal Audit Plan' %}
+        <div class="section-with-watermark mb-4 p-3 bg-light border rounded shadow-sm" id="AnnualInternalAuditPlanning">
+          <div class="mb-4">
+                <!-- Section Header: Title + Action Buttons -->
+                <div class="d-flex justify-content-between align-items-center mb-3 border-bottom pb-2">
+                  <h5 class="mb-0 text-primary d-flex align-items-center">
+                    <i class="fas fa-file-alt me-2"></i>
+                    Audit Plan:
+                    <span class="fw-semibold text-dark ms-1">{{ audit_plan_name }}</span>
+                  </h5>
+
+                  <div class="btn-group">
+                    <a href="#" target="_blank">
+                      <button class="btn btn-outline-secondary btn-sm" data-section="OveralUnderstandingofMunicipality">
+                        <i class="fas fa-print me-1"></i>
+                        Print
+                      </button>
+                    </a>
+                    
+                   
+                  </div>
+                </div>
+          {% for record in records_to_sign %}
+            <h5 class="fw-bold text-primary mb-3">
+              <i class="fas fa-folder-open me-2"></i>
+              Annual Internal Audit Plan
+            </h5>
+
+            <div class="mb-5">
+              
+
+              <!-- Municipality and Financial Year -->
+              <div class="mb-4 row">
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold">Municipality Name</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    placeholder="Enter Municipality Name"
+                    name="municipality_name"
+                    value="{{ record['Audit_Plan_Annual_Internal_Audit_Plan_Municipality_Name'] }}"
+                    readonly />
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold">Financial Year</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    placeholder="Enter Municipality Name"
+                    name="municipality_name"
+                    value="{{ record['Audit_Plan_Annual_Internal_Audit_Plan_Financial_Year'] }}"
+                    readonly />
+                </div>
+
+
+               
+              </div>
+
+              <!-- Introduction Section -->
+              <div class="mb-4">
+             
+                <label class="form-label fw-semibold text-uppercase text-primary"> 1. Introduction</label>
+               
+                <p class="text-justify">
+                  This Internal Audit Plan outlines the proposed internal audit activities for the financial year
+                  <strong id="introYearText" class="ms-2 me-2 text-primary">{{ record['Audit_Plan_Annual_Internal_Audit_Plan_Financial_Year'] }}</strong>
+                  . It is based on a risk-based approach, taking into consideration the municipality’s strategic
+                  objectives, key risks, previous audit outcomes, and legislative requirements.
+                </p>
+                <input type="hidden" name="financial_year_intro" id="financial_year_intro" />
+              </div>
+
+              <!-- 2. Objectives -->
+              <div class="mb-4">
+               
+                <label class="form-label fw-semibold text-uppercase text-primary"> 2. Objectives of the Internal Audit Plan</label>
+               
+                <ul class="list-group list-group-flush border rounded">
+                  <li class="list-group-item">To assess the adequacy and effectiveness of internal controls</li>
+                  <li class="list-group-item">To evaluate compliance with applicable laws, policies, and procedures</li>
+                  <li class="list-group-item">To provide opportunities for improving governance processes</li>
+                  <li class="list-group-item">To identify opportunities for cost mitigation and savings</li>
+                  <li class="list-group-item">To support management and Council in achieving strategic goals</li>
+                </ul>
+              </div>
+
+              <!-- 3. Risk Assessment Methodology -->
+              <div class="mb-4">
+              
+                <label class="form-label fw-semibold text-uppercase text-primary">3. Risk Assessment Methodology</label>
+                <ul class="list-group list-group-flush border rounded">
+                  <li class="list-group-item">Risk Plan developed following risk-based approach</li>
+                  <li class="list-group-item">Review of strategic and operational risks from the risk register</li>
+                  <li class="list-group-item">Consultation with senior management and Audit Committee</li>
+                  <li class="list-group-item">Use of analysis of prior findings (internal and AGSA)</li>
+                  <li class="list-group-item">Consideration of emerging risks and service delivery priorities</li>
+                </ul>
+              </div>
+
+              <!-- 4. Proposed Audit Projects -->
+              <div class="mb-4">
+                <label class="form-label fw-semibold text-uppercase text-primary">4.  Proposed Audit Projects</label>
+                <div class="border rounded p-3 bg-white shadow-sm">
+                  <p class="mb-0 text-justify text-dark" style="line-height: 1.6;">
+                    {{ record['Audit_Plan_Annual_Internal_Audit_Plan_Proposed_Audit_Projects'] }}
+                  </p>
+                </div>
+              </div>
+              
+
+              <!-- 5. Resources and Capacity -->
+              <div class="mb-4">
+                <label  class="form-label fw-semibold text-uppercase text-primary">5. Resources and Capacity</label>
+                <table class="table table-bordered table-hover table-striped align-middle shadow-sm rounded" id="resourcesTable">
+                  <thead class="table-primary text-center">
+                    <tr>
+                      <th class="text-uppercase">Name</th>
+                      <th class="text-uppercase">Role</th>
+                      <th class="text-uppercase">Experience</th>
+                    </tr>
+                  </thead>
+                  <tbody class="bg-white">
+                    {% for resource in record.resources %}
+                    <tr>
+                      <td>{{ resource.name }}</td>
+                      <td>{{ resource.role }}</td>
+                      <td>{{ resource.experience }}</td>
+                    </tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+                
+              </div>
+
+              <!-- 6. Reporting and Communication -->
+              
+
+              <div class="mb-4">
+                <label class="form-label fw-semibold text-uppercase text-primary">4. Reporting and Communication</label>
+                <div class="border rounded p-3 bg-white shadow-sm">
+                  <p class="mb-0 text-justify text-dark" style="line-height: 1.6;">
+                    {{ record['Audit_Plan_Annual_Internal_Audit_Plan_Reporting_and_Communication'] }}
+                  </p>
+                </div>
+              </div>
+
+              <!-- 7. Monitoring and Review -->
+              <div class="mb-4">
+                <label class="form-label fw-semibold text-uppercase text-primary">7. Monitoring and Review</label>
+                <div class="border rounded p-3 bg-white shadow-sm">
+                  <p class="mb-0 text-justify text-dark" style="line-height: 1.6;">
+                    {{ record['Audit_Plan_Annual_Internal_Audit_Plan_Monitoring_and_Review'] }}
+                  </p>
+                </div>
+              </div>
+
+
+              
+
+              {% endfor %}
+
+              <div class="mb-4">
+                <label class="form-label fw-semibold text-uppercase text-primary">8. Approval</label>
+                <div class="row g-3">
+                  <div class="col-md-4">
+                    <label class="form-label">Prepared by (Chief Audit Executive)</label>
+                    <input type="text" class="form-control" name="prepared_by" placeholder="For CAE only" readonly/>
+                    <input type="date" class="form-control mt-2" name="prepared_date" readonly/>
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label fw-semibold text-uppercase text-primary">Reviewed and Recommended</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      name="reviewed_by"
+                      placeholder="Not yet reviewed (For Audit Manager)"
+                      required
+                       />
+                    <input type="date" class="form-control mt-2" name="reviewed_date" required />
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label fw-semibold text-uppercase text-primary">Approved by (Audit Committee Chair)</label>
+                    <input type="text" class="form-control" name="approved_by" placeholder="For Audit Committee Chair only" readonly/>
+                    <input type="date" class="form-control mt-2" name="approved_date" readonly/>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+                <!--2. Audit Action Plan (Upload)-->
+                {% elif main_category == 'Risk-Based Audit Planning' and sub_category == 'Audit Action Plan (Upload)' %}
+                <div class="section-with-watermark mb-4 p-3 bg-light border rounded shadow-sm">
+                  <div class="mb-4">
+                    <!-- Section Header: Title + Action Buttons -->
+                    <div class="d-flex justify-content-between align-items-center mb-3 border-bottom pb-2">
+                      <h5 class="mb-0 text-primary d-flex align-items-center">
+                        <i class="fas fa-file-alt me-2"></i>
+                        Audit Plan:
+                        <span class="fw-semibold text-dark ms-1">{{ audit_plan_name }}</span>
+                      </h5>
+                  
+                      <div class="btn-group">
+                      
+                        
+                      </div>
+                    </div>
+                    <h5 class="fw-bold text-primary mb-3">
+                      <i class="fas fa-folder-open me-2"></i>
+                      Audit Action Plan (Upload)
+                    </h5>
+
+                    <table class="table table-bordered">
+                      <thead class="table-light">
+                        <tr>
+                          <th>Document Title</th>
+                          <th>Updated at </th>
+                          <th>Verified ? </th>
+                          <th>Action</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {% for record in records_to_sign %}
+                          <tr>
+                            <td>{{ record['Audit_Planning_Audit_Action_Plan_Upload_Document_Title'] }}</td>
+                            <td>{{ record['initiate_at'] }}</td>
+                            <td>{{ record['Audit_Plan_Sub_Category_Send_to_audit_Manager'] }}</td>
+                            <td>
+                              <a class="btn btn-sm btn-outline-primary" target="_blank"
+                                 href="{{ url_for('static', filename=record['Audit_Planning_Audit_Action_Plan_Upload_Document_Upload']) }}">
+                                <i class="fas fa-eye me-1"></i>
+                                View
+                              </a>
+                            </td>
+                          </tr>
+                        {% endfor %}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+        <!--3. Overall Understanding of the Municipality and Its Environment-->
+        {% elif main_category == 'Risk-Based Audit Planning' and sub_category == 'Overall Understanding of the Municipality and Its Environment' %}
+
+        <div class="section-with-watermark mb-4 p-3 bg-light border rounded shadow-sm" id="OveralUnderstandingofMunicipality">
+          <div class="section-with-watermark mb-4 p-3 bg-light border rounded shadow-sm">
+         
+            <!-- Section Header: Title + Action Buttons -->
+            <div class="d-flex justify-content-between align-items-center mb-3 border-bottom pb-2">
+              <h5 class="mb-0 text-primary d-flex align-items-center">
+                <i class="fas fa-file-alt me-2"></i>
+                Audit Plan:
+                <span class="fw-semibold text-dark ms-1">{{ audit_plan_name }}</span>
+              </h5>
+
+              <div class="btn-group">
+                <a href="#" target="_blank">
+                  <button class="btn btn-outline-secondary btn-sm" data-section="OveralUnderstandingofMunicipality">
+                    <i class="fas fa-print me-1"></i>
+                    Print
+                  </button>
+                </a>
+               
+              </div>
+            </div>
+
+            {% for record in records_to_sign %}
+            <h4 class="fw-bold text-primary">Overall Understanding of the Municipality and Its Environment</h4>
+            <p class="text-justify"></p>
+            
+            <label class="form-label fw-semibold text-uppercase text-primary">Objective</label>
+            <div class="border rounded p-3 bg-white shadow-sm">
+              <p class="mb-0 text-justify text-dark" style="line-height: 1.6;">
+                To identify key risks.
+              </p>
+            </div>
+            
+            <br>
+            <!-- A. STRATEGIC AND LEGAL DOCUMENTS -->
+
+            <div>
+              <div class="mb-5">
+              
+                <label class="form-label fw-semibold text-uppercase text-primary">A. Review of Strategic and Legal Documents</label>
+                <table class="table table-bordered table-hover table-striped align-middle shadow-sm rounded" id="resourcesTable">
+                  <thead class="table-primary text-center">
+                    <tr>
+                      <th>Documents</th>
+                      <th>Comments</th>
+                      <th>Risk Identified</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {% for row in record.resources %}
+                      {% if row.document or row.comment or row.risk_identified %}
+                        <tr>
+                          <td>{{ row.document }}</td>
+                          <td>{{ row.comment }}</td>
+                          <td>{{ row.risk_identified }}</td>
+                        </tr>
+                      {% endif %}
+                    {% endfor %}
+                  </tbody>
+                  
+                  
+                  
+                </table>
+              </div>
+
+                      <!-- B. Review of Committee Meeting Minutes -->
+                      <div class="mb-5">
+                        <label class="form-label fw-semibold text-uppercase text-primary">B. Review of Committee Meeting Minutes</label>
+                        <table class="table table-bordered table-hover table-striped align-middle shadow-sm rounded">
+                          <thead class="table-primary text-center">
+                            <tr>
+                              <th>Committee</th>
+                              <th>Date of Meeting</th>
+                              <th>Risk Identified</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {% for record in records_to_sign %}
+                              {% for row in record.resources %}
+                                {% if row.committee_name or row.committee_risk %}
+                                  <tr>
+                                    <td>{{ row.committee_name }}</td>
+                                    <td>{{ row.committee_date }}</td>
+                                    <td>{{ row.committee_risk }}</td>
+                                  </tr>
+                                {% endif %}
+                              {% endfor %}
+                            {% endfor %}
+                          </tbody>
+                        </table>
+                      </div>
+
+
+
+
+              </div>
+              
+
+             <!-- C. PRIOR YEAR MANAGEMENT REPORTS -->
+                    <div class="mb-5">
+                      <label class="form-label fw-semibold text-uppercase text-primary">C. Review Prior Year Management Reports and Auditors Report</label>
+                      <table class="table table-bordered table-hover table-striped align-middle shadow-sm rounded">
+                        <thead class="table-primary text-center">
+                          <tr>
+                            <th>Report</th>
+                            <th>Date of Report</th>
+                            <th>Risk Identified</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {% for record in records_to_sign %}
+                            {% for row in record.resources %}
+                              {% if row.prior_report or row.report_risk_identified %}
+                                <tr>
+                                  <td>{{ row.prior_report }}</td>
+                                  <td>{{ row.report_date }}</td>
+                                  <td>{{ row.report_risk_identified }}</td>
+                                </tr>
+                              {% endif %}
+                            {% endfor %}
+                          {% endfor %}
+                        </tbody>
+                      </table>
+                    </div>
+
+              
+
+              <!-- D. UNDERSTANDING MANAGEMENT -->
+              <div class="mb-5">
+                <h5 class="form-label fw-semibold text-uppercase text-primary">D. Understanding Management</h5>
+                <table class="table table-bordered table-hover table-striped align-middle shadow-sm rounded" id="resourcesTable">
+                  <thead class="table-primary text-center">
+                    <tr>
+                      <th>Name</th>
+                      <th>Position</th>
+                      <th>Key Points</th>
+                      <th>Interest Declared</th>
+                      <th>Interest Details</th>
+                      <th>Knowledge of Fraud</th>
+                      <th>Fraud Details</th>
+                      <th>Risk Identified</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {% for record in records_to_sign %}
+                      {% for row in record.resources %}
+                        {% if row.management_name or row.management_position or row.management_key_points %}
+                          <tr>
+                            <td>{{ row.management_name }}</td>
+                            <td>{{ row.management_position }}</td>
+                            <td>{{ row.management_key_points }}</td>
+                            <td>{{ row.management_interest_declared }}</td>
+                            <td>{{ row.management_interest_details }}</td>
+                            <td>{{ row.management_knowledge_of_fraud }}</td>
+                            <td>{{ row.management_fraud_details }}</td>
+                            <td>{{ row.management_risk_identified }}</td>
+                          </tr>
+                        {% endif %}
+                      {% endfor %}
+                    {% endfor %}
+                  </tbody>
+                  
+                  
+                  
+                </table>
+              </div>
+
+              <!-- E. REVIEW LOCAL NEWS -->
+              <div class="mb-5">
+                <label class="form-label fw-semibold text-uppercase text-primary">E. Review Local News</label>
+                <table class="table table-bordered table-hover table-striped align-middle shadow-sm rounded">
+                  <thead class="table-primary text-center">
+                    <tr>
+                      <th>Platform</th>
+                      <th>Summary</th>
+                      <th>Risk Identified</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {% for record in records_to_sign %}
+                      {% for row in record.resources %}
+                        {% if row.news_platform or row.local_news_summary or row.news_risk_identified %}
+                          <tr>
+                            <td>{{ row.news_platform }}</td>
+                            <td>{{ row.local_news_summary }}</td>
+                            <td>{{ row.news_risk_identified }}</td>
+                          </tr>
+                        {% endif %}
+                      {% endfor %}
+                    {% endfor %}
+                  </tbody>
+                  
+                </table>
+              </div>
+              
+
+             <!-- F. DEPARTMENTAL POLICIES -->
+                      <div class="mb-5">
+                        <label class="form-label fw-semibold text-uppercase text-primary">F. Review Departmental Policies</label>
+                        <table class="table table-bordered table-hover table-striped align-middle shadow-sm rounded">
+                          <thead class="table-primary text-center">
+                            <tr>
+                              <th>Policy Name</th>
+                          
+                              <th>Comments</th>
+                              <th>Risk Identified</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {% for record in records_to_sign %}
+                              {% for row in record.resources %}
+                                {% if row.departmental_policies_policy_name or row.departmental_policies_comments or row.policies_risk_identified %}
+                                  <tr>
+                                    <td>{{ row.departmental_policies_policy_name }}</td>
+                                
+                                    <td>{{ row.departmental_policies_comments }}</td>
+                                    <td>{{ row.policies_risk_identified }}</td>
+                                  </tr>
+                                {% endif %}
+                              {% endfor %}
+                            {% endfor %}
+                          </tbody>
+                        </table>
+                      </div>
+
+              
+              {% endfor %}
+              <div class="mb-4">
+                <label class="form-label fw-semibold text-uppercase text-primary">8. Approval</label>
+                <div class="row g-3">
+                  <!-- Prepared by (CAE) -->
+                  <div class="col-md-4">
+                    <label class="form-label">Prepared by (Chief Audit Executive)</label>
+                    <div class="input-group">
+                      <input type="text" class="form-control bg-light text-muted" name="prepared_by" placeholder="For CAE only" readonly style="cursor: not-allowed;">
+                      <span class="input-group-text bg-light text-muted"><i class="fas fa-lock"></i></span>
+                    </div>
+                    <div class="input-group mt-2">
+                      <input type="date" class="form-control bg-light text-muted" name="prepared_date" readonly style="cursor: not-allowed;">
+                      <span class="input-group-text bg-light text-muted"><i class="fas fa-lock"></i></span>
+                    </div>
+                  </div>
+                
+                  <!-- Reviewed by (Audit Manager) -->
+                  <div class="col-md-4">
+                    <label class="form-label fw-semibold text-uppercase text-primary">Reviewed and Recommended</label>
+                    <input type="text" class="form-control" name="reviewed_by" placeholder="Not yet reviewed (For Audit Manager)" required />
+                    <input type="date" class="form-control mt-2" name="reviewed_date" required />
+                  </div>
+                
+                  <!-- Approved by (Audit Committee Chair) -->
+                  <div class="col-md-4">
+                    <label class="form-label fw-semibold text-uppercase text-primary">Approved by (Audit Committee Chair)</label>
+                    <div class="input-group">
+                      <input type="text" class="form-control bg-light text-muted" name="approved_by" placeholder="For Audit Committee Chair only" readonly style="cursor: not-allowed;">
+                      <span class="input-group-text bg-light text-muted"><i class="fas fa-lock"></i></span>
+                    </div>
+                    <div class="input-group mt-2">
+                      <input type="date" class="form-control bg-light text-muted" name="approved_date" readonly style="cursor: not-allowed;">
+                      <span class="input-group-text bg-light text-muted"><i class="fas fa-lock"></i></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!--4. Risk Assessment (Risk Register)-->
+        {% elif main_category == 'Risk-Based Audit Planning' and sub_category == 'Risk Assessment (Risk Register)' %}
+
+        <div class="section-with-watermark mb-4 p-3 bg-light border rounded shadow-sm" id="RiskAssessmentRegister">
+          <div class="mb-5">
+              <!-- Section Header: Title + Action Buttons -->
+              <div class="d-flex justify-content-between align-items-center mb-3 border-bottom pb-2">
+                <h5 class="mb-0 text-primary d-flex align-items-center">
+                  <i class="fas fa-file-alt me-2"></i>
+                  Audit Plan:
+                  <span class="fw-semibold text-dark ms-1">{{ audit_plan_name }}</span>
+                </h5>
+            
+                <div class="btn-group">
+                  <button class="btn btn-outline-secondary btn-sm" data-section="RiskAssessmentRegister">
+                    <i class="fas fa-print me-1"></i> Print
+                  </button>
+                 
+                </div>
+              </div>
+              
+              {% for record in records_to_sign %}
+            <h4 class="fw-bold text-primary">Risk Assessment (Risk Register)</h4>
+            <p class="text-justify"></p>
+            <h3 class="form-label fw-semibold text-uppercase text-primary">Objective</h3>
+            To keep track of what could go wrong, how bad it could be and what the municipality is doing about it.
+
+            <table class="table table-bordered align-middle">
+              <thead class="table-primary text-center">
+                <tr>
+                  <th>Risk Factor</th>
+                  <th>AFS</th>
+                  <th>AOPO</th>
+                  <th>Compliance</th>
+                  <th>Assertions</th>
+                  <th>Root Cause</th>
+                  <th>Impact &nbsp;&nbsp;</th>
+                  <th>Likelihood</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                {% for resource in record.resources %}
+                <tr>
+                  <td>{{ resource.Risk_Register_Factor }}</td>
+                  <td>{{ resource.AFS }}</td>
+                  <td>{{ resource.AOPO }}</td>
+                  <td>{{ resource.Compliance }}</td>
+                  <td>{{ resource.Assertions }}</td>
+                  <td>{{ resource.Root_Cause }}</td>
+                  <td>{{ resource.Impact }}</td>
+                  <td>{{ resource.Likelihood }}</td>
+                
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+
+            <table class="table table-bordered align-middle">
+              <thead class="table-primary text-center">
+                <tr>
+                  <th>Risk Outcome</th>
+                  <th>Risk Rating</th>
+                  <th>Existing Controls</th>
+                  <th>Control Effectiveness</th>
+                  <th>Risk Owner</th>
+                  <th>Mitigating Actions</th>
+                  <th>Target Date</th>
+                  <th>Conclusion (Audit/Not)</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for resource in record.resources %}
+                <tr>
+                  <td>{{ resource.Risk_Outcome }}</td>
+                  <td>{{ resource.Risk_Rating}}</td>
+                  <td>{{ resource.Existing_Controls}}</td>
+                  <td>{{ resource.Control_Effectiveness }}</td>
+                  <td>{{ resource.Risk_Owner}}</td>
+                  <td>{{ resource.Mitigating_Actions}}</td>
+                  <td>{{ resource.Target_Date}}</td>
+                  <td>{{ resource.Register_Conclusion}}</td>
+                
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+
+            <div class="mb-4">
+              <label class="form-label fw-semibold text-uppercase text-primary">Comment</label>
+              <div class="border rounded p-3 bg-white shadow-sm">
+                <p class="mb-0 text-justify text-dark" style="line-height: 1.6;">
+                
+                  {{ record['{{ record.original_comment }}'] }}
+                </p>
+              </div>
+            </div>
+
+        
+
+            {% endfor %}
+            <div class="mb-4">
+              <label class="form-label fw-semibold text-uppercase text-primary">8. Approval</label>
+              <div class="row g-3">
+                <!-- Prepared by (CAE) -->
+                <div class="col-md-4">
+                  <label class="form-label">Prepared by (Chief Audit Executive)</label>
+                  <div class="input-group">
+                    <input type="text" class="form-control bg-light text-muted" name="prepared_by" placeholder="For CAE only" readonly style="cursor: not-allowed;">
+                    <span class="input-group-text bg-light text-muted"><i class="fas fa-lock"></i></span>
+                  </div>
+                  <div class="input-group mt-2">
+                    <input type="date" class="form-control bg-light text-muted" name="prepared_date" readonly style="cursor: not-allowed;">
+                    <span class="input-group-text bg-light text-muted"><i class="fas fa-lock"></i></span>
+                  </div>
+                </div>
+              
+                <!-- Reviewed by (Audit Manager) -->
+                <div class="col-md-4">
+                  <label class="form-label fw-semibold text-uppercase text-primary">Reviewed and Recommended</label>
+                  <input type="text" class="form-control" name="reviewed_by" placeholder="Not yet reviewed (For Audit Manager)" required />
+                  <input type="date" class="form-control mt-2" name="reviewed_date" required />
+                </div>
+              
+                <!-- Approved by (Audit Committee Chair) -->
+                <div class="col-md-4">
+                  <label class="form-label fw-semibold text-uppercase text-primary">Approved by (Audit Committee Chair)</label>
+                  <div class="input-group">
+                    <input type="text" class="form-control bg-light text-muted" name="approved_by" placeholder="For Audit Committee Chair only" readonly style="cursor: not-allowed;">
+                    <span class="input-group-text bg-light text-muted"><i class="fas fa-lock"></i></span>
+                  </div>
+                  <div class="input-group mt-2">
+                    <input type="date" class="form-control bg-light text-muted" name="approved_date" readonly style="cursor: not-allowed;">
+                    <span class="input-group-text bg-light text-muted"><i class="fas fa-lock"></i></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!--D Risk Assessment and Response-->
+        {% elif main_category == 'Risk Assessment and Response' and main_category == 'Risk Assessment and Response' %}
+        <div class="section-with-watermark mb-4 p-3 bg-light border rounded shadow-sm" id="RiskAssessmentandResponse">
+          <div class="mb-4">
+                <!-- Section Header: Title + Action Buttons -->
+                <div class="d-flex justify-content-between align-items-center mb-3 border-bottom pb-2">
+                  <h5 class="mb-0 text-primary d-flex align-items-center">
+                    <i class="fas fa-file-alt me-2"></i>
+                    Audit Plan:
+                    <span class="fw-semibold text-dark ms-1">{{ audit_plan_name }}</span>
+                  </h5>
+              
+                  <div class="btn-group">
+                  <a href="#" target="_blank">
+                    <button class="btn btn-outline-secondary btn-sm" data-section="RiskAssessmentandResponse">
+                      <i class="fas fa-print me-1"></i> Print
+                    </button>
+                  </a>
+                 
+                  </div>
+                </div>
+               
+                
+           
+
+              {% for record in records_to_sign %}
+
+              <div class="mb-4">
+                <label class="form-label fw-semibold text-uppercase text-primary">Risk Assessment and Response</label>
+                <div class="border rounded p-3 bg-white shadow-sm">
+                  <p class="mb-0 text-justify text-dark" style="line-height: 1.6;">
+                  
+                    {{ record.APRA_and_Response }}
+                  </p>
+                </div>
+              </div>
+
+
+             
+            
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label small fw-semibold">Auditee: {{ record.Auditee }}</label>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small fw-semibold">Period-end: {{ record.Period_End }}</label>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small fw-semibold">Date: {{ record.Planning_Date }}</label>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small fw-semibold">W/P reference: {{ record.Planning_Comment }}</label>
+                </div>
+              </div>
+            
+              <!-- Risk assessment table -->
+              <div class="mb-4">
+                <label class="form-label fw-semibold text-uppercase text-primary">Risk assessment per assertion</label>
+                <table class="table table-bordered table-hover table-striped align-middle shadow-sm rounded" id="resourcesTable">
+                  <thead class="table-primary text-center">
+                    <tr>
+                      <th>Assertion</th>
+                      <th>Risk factors identified</th>
+                      <th>Consideration?</th>
+                      <th>Reason</th>
+                      <th>Magnitude</th>
+                      <th>Likelihood</th>
+                      <th>Combined</th>
+                      <th>Overall assessment</th>
+                      <th>Reasons</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {% for resource in record.resources %}
+                    <tr>
+                      <td>{{ resource.APAA }}</td>
+                      <td>{{ resource.APARFI }}</td>
+                      <td>{{ resource.APAConsideration }}</td>
+                      <td>{{ resource.APAReason }}</td>
+                      <td>{{ resource.APAMagnitiude }}</td>
+                      <td>{{ resource.APALikelihood }}</td>
+                      <td>{{ resource.APACombined }}</td>
+                      <td>{{ resource.APAOAssessment }}</td>
+                      <td>{{ resource.APAAssessionReason }}</td>
+                    </tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+            
+                <div class="mb-3">
+                  <label class="form-label fw-semibold text-uppercase text-primary">Comment</label>
+
+
+                  <div class="border rounded p-3 bg-white shadow-sm">
+                    <p class="mb-0 text-justify text-dark" style="line-height: 1.6;">
+                    
+                      {{ record.Planning_Comment }}
+                    </p>
+                  </div>
+                </div>
+              </div>
+          
+            
+            <!-- B) Evaluation of internal controls -->
+
+            <div class="mb-4">
+              <label class="form-label fw-semibold text-uppercase text-primary">
+                Evaluation of internal controls - standard and significant risks only
+              </label>
+              <table class="table table-bordered table-hover table-striped align-middle shadow-sm rounded" id="resourcesTable">
+                <thead class="table-primary text-center">
+                  <tr>
+                    <td colspan="2" style="text-align: center"><a href="">Guidance Note 4</a></td>
+                    <td colspan="2" style="text-align: center"><a href="">Guidance Note 5</a></td>
+                    <td colspan="2" style="text-align: center"><a href="">Guidance Note 6</a></td>
+                    <td colspan="1" style="text-align: center"><a href="">Guidance Note 7</a></td>
+                    <td colspan="1" style="text-align: center"><a href="">Guidance Note 8</a></td>
+                  </tr>
+                  <tr>
+                    <th>Direct</th>
+                    <th>Indirect</th>
+                    <th>Control Appropriate ?</th>
+                    <th>Why</th>
+                    <th>Implemented Control</th>
+                    <th>Record of workdone</th>
+                    <th>control deficiencies</th>
+
+                    <th>Conclude</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  {% for resource in record.resources %}
+                  <tr>
+                    <td>{{ resource.evalaution_direct }}</td>
+                    <td>{{ resource.evaluation_indirect }}</td>
+                    <td>{{ resource.evalaution_control_appropriate}}</td>
+                    <td>{{ resource.evalaution_assertion_why}}</td>
+                    <td>{{ resource.evaluation_implemented_control}}</td>
+                    <td>{{ resource.evaluation_Record_of_workdone }}</td>
+                    <td>{{ resource.evaluation_control_deficiencies  }}</td>
+                    <td>{{ resource.evaluation_Overall_Conclude}}</td>
+                 
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+
+              <div class="mb-3">
+                <label class="form-label fw-semibold text-uppercase text-primary">Comment</label>
+
+
+                <div class="border rounded p-3 bg-white shadow-sm">
+                  <p class="mb-0 text-justify text-dark" style="line-height: 1.6;">
+                  
+                    {{ record.Planning_Comment }}
+                  </p>
+                </div>
+              </div>
+
+
+
+
+            </div>
+
+            <!-- C) Detailed audit plan -->
+
+            <div class="mb-4">
+              <label class="form-label fw-semibold text-uppercase text-primary">Detailed audit plan</label>
+              <table class="table table-bordered table-hover table-striped align-middle shadow-sm rounded" id="resourcesTable">
+                <thead class="table-primary text-center">
+                  <tr>
+                    <td colspan="5" style="text-align: center"><a href="">Guidance Note 9</a></td>
+                    <td colspan="1" style="text-align: center"><a href="">Guidance Note 10</a></td>
+                    <td colspan="3" style="text-align: center"><a href="">Guidance Note 11</a></td>
+                  </tr>
+
+                  <tr>
+                    <th>Required</th>
+                    <th>ToC</th>
+                    <th>SAP</th>
+                    <th>SToD</th>
+                    <th>Unknown</th>
+                    <th>Timing</th>
+                    <th>ToC Link</th>
+                    <th>SAP Link</th>
+                    <th>SToD Link</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  {% for resource in record.resources %}
+                  <tr>
+                    <td>{{ resource.Detail_plan_Required}}</td>
+                    <td>{{ resource.Detail_plan_ToC}}</td>
+                    <td>{{ resource.Detail_plan_SAP}}</td>
+                    <td>{{ resource.Detail_plan_SToD}}</td>
+                    <td>{{ resource.Detail_plan_Unknown}}</td>
+                    <td>{{ resource.Detail_plan_Timing }}</td>
+                    <td>{{ resource.Detail_ToC_Link  }}</td>
+                    <td>{{ resource.Detail_SAP_Link}}</td>
+                    <td>{{ resource.Detail_SToD_Link}}</td>
+                 
+                  </tr>
+                  {% endfor %}
+
+                </tbody>
+              </table>
+              <div class="mb-3">
+                <label class="form-label fw-semibold">Comment</label>
+                <textarea
+                  class="form-control"
+                  name="detail comment"
+                  rows="2"
+                  required
+                  placeholder="Comment for Detailed audit plan"></textarea>
+              </div>
+            </div>
+
+            <!-- D) Revised risk assessment and detailed audit plan -->
+
+            <div class="mb-4">
+              <label class="form-label fw-semibold text-uppercase text-primary">Revised risk assessment and detailed audit plan</label>
+              <table class="table table-bordered table-hover table-striped align-middle shadow-sm rounded" id="resourcesTable">
+                <thead class="table-primary text-center">
+                  <tr>
+                    <td colspan="16" style="text-align: center"><a href="">Guidance Note 12</a></td>
+                  </tr>
+
+                  <tr>
+                    <td colspan="7" class="text-center">Step 12</td>
+                  </tr>
+                  <tr>
+                    <th>Reason for revision</th>
+                    <th>Require Audit ?</th>
+                    <th>Why</th>
+                    <th>Magnitude</th>
+                    <th>Likelihood</th>
+                    <th>Combined</th>
+                    <th>Overall assessment</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for resource in record.resources %}
+                  <tr>
+                    <td>{{ resource.Revised_Reason_for_revision}}</td>
+                    <td>{{ resource.Revised_Require_Audit}}</td>
+                   
+                    <td>{{ resource.Revised_Why }}</td>
+                    <td>{{ resource.Revised_Magnitude}}</td>
+                    <td>{{ resource.Revised_Magnitude}}</td>
+                    <td>{{ resource.Revised_Combined}}</td>
+                    <td>{{ resource.Revised_Overall_assessment }}</td>
+                 
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+
+              <table class="table table-bordered table-hover table-striped align-middle shadow-sm rounded" id="resourcesTable">
+                <thead class="table-primary text-center">
+                  <tr>
+                    <td colspan="16" style="text-align: center"><a href="">Guidance Note 12</a></td>
+                  </tr>
+                  <tr>
+                    <td></td>
+                    <td colspan="8" class="text-center">Hyperlink</td>
+                  </tr>
+                  <tr>
+                    <th>Required</th>
+                    <th>TOC</th>
+                    <th>SAP</th>
+                    <th>SToD</th>
+                    
+                    <th>Timing</th>
+                    <th>TOC</th>
+                    <th>SAP</th>
+                    <th>SToD</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for resource in record.resources %}
+                  <tr>
+                    <td>{{ resource.Revised_assessment_Required}}</td>
+                    <td>{{ resource.Revised_assessment_TOC}}</td>
+                    <td>{{ resource.Revised_assessment_SAP }}</td>
+                    <td>{{ resource.Revised_assessment_SToD}}</td>
+                    <td>{{ resource.Revised_assessment_Timing}}</td>
+                    <td>{{ resource.Revised_TOC_Link }}</td>
+                    <td>{{ resource.Revised_SAP_Link  }}</td>
+                    <td>{{ resource.Revised_SToD_Link }}</td>
+                 
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+
+              <div class="mb-3">
+                <label class="form-label fw-semibold">Comment</label>
+                <textarea
+                  class="form-control"
+                  name="comment"
+                  rows="2"
+                  placeholder="Comment for revised section"></textarea>
+              </div>
+              {% endfor %}
+              <!---->
+            </div>
+            <div class="mb-4">
+              <label class="form-label fw-semibold text-uppercase text-primary">8. Approval</label>
+              <div class="row g-3">
+                <!-- Prepared by (CAE) -->
+                <div class="col-md-4">
+                  <label class="form-label">Prepared by (Chief Audit Executive)</label>
+                  <div class="input-group">
+                    <input type="text" class="form-control bg-light text-muted" name="prepared_by" placeholder="For CAE only" readonly style="cursor: not-allowed;">
+                    <span class="input-group-text bg-light text-muted"><i class="fas fa-lock"></i></span>
+                  </div>
+                  <div class="input-group mt-2">
+                    <input type="date" class="form-control bg-light text-muted" name="prepared_date" readonly style="cursor: not-allowed;">
+                    <span class="input-group-text bg-light text-muted"><i class="fas fa-lock"></i></span>
+                  </div>
+                </div>
+              
+                <!-- Reviewed by (Audit Manager) -->
+                <div class="col-md-4">
+                  <label class="form-label fw-semibold text-uppercase text-primary">Reviewed and Recommended</label>
+                  <input type="text" class="form-control" name="reviewed_by" placeholder="Not yet reviewed (For Audit Manager)" required />
+                  <input type="date" class="form-control mt-2" name="reviewed_date" required />
+                </div>
+              
+                <!-- Approved by (Audit Committee Chair) -->
+                <div class="col-md-4">
+                  <label class="form-label fw-semibold text-uppercase text-primary">Approved by (Audit Committee Chair)</label>
+                  <div class="input-group">
+                    <input type="text" class="form-control bg-light text-muted" name="approved_by" placeholder="For Audit Committee Chair only" readonly style="cursor: not-allowed;">
+                    <span class="input-group-text bg-light text-muted"><i class="fas fa-lock"></i></span>
+                  </div>
+                  <div class="input-group mt-2">
+                    <input type="date" class="form-control bg-light text-muted" name="approved_date" readonly style="cursor: not-allowed;">
+                    <span class="input-group-text bg-light text-muted"><i class="fas fa-lock"></i></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!--Business Process-->
+        {% elif main_category == 'Business Process' and main_category == 'Business Process' %}
+        <div class="section-with-watermark mb-4 p-3 bg-light border rounded shadow-sm" id="BusinessProcess">
+          <div class="mb-4">
+              <!-- Section Header: Title + Action Buttons -->
+              <div class="d-flex justify-content-between align-items-center mb-3 border-bottom pb-2">
+                <h5 class="mb-0 text-primary d-flex align-items-center">
+                  <i class="fas fa-file-alt me-2"></i>
+                  Audit Plan:
+                  <span class="fw-semibold text-dark ms-1">{{ audit_plan_name }}</span>
+                </h5>
+            
+                <div class="btn-group">
+                  <a href="#" target="_blank">
+                    <button class="btn btn-outline-secondary btn-sm" data-section="BusinessProcess">
+                      <i class="fas fa-print me-1"></i> Print
+                    </button>
+                  </a>
+                 
+                </div>
+              </div>
+            <h5 class="fw-bold text-primary mb-3">
+              <i class="fas fa-folder-open me-2"></i>
+              Business Process
+            </h5>
+
+            <div class="mb-4">
+              <label class="form-label fw-semibold">8. Approval</label>
+              <div class="row g-3">
+                <div class="col-md-4">
+                  <label class="form-label">Prepared by (Chief Audit Executive)</label>
+                  <input type="text" class="form-control" name="prepared_by" />
+                  <input type="date" class="form-control mt-2" name="prepared_date" />
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label">Reviewed and Recommended</label>
+                  <input type="text" class="form-control" name="reviewed_by" placeholder="Not yet reviewed" readonly />
+                  <input type="date" class="form-control mt-2" name="reviewed_date" readonly />
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label">Approved by (Audit Committee Chair)</label>
+                  <input type="text" class="form-control" name="approved_by" />
+                  <input type="date" class="form-control mt-2" name="approved_date" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {% endif %}
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Audit Planning Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet" />
+    <link href="{{ url_for('static', filename='CSS/styles.css') }}" rel="stylesheet" />
+  </head>
+
+  <body>
+    <!-- Sidebar -->
+    <div class="sidebar d-flex flex-column justify-content-between bg-dark text-white">
+      <!-- Top Navigation -->
+      <div>
+        <!-- Logo -->
+        <div class="text-center mb-4">
+          <img src="static/IMAGES/logo.JPG" alt="Logo" class="img-fluid" style="max-height: 50px" />
+        </div>
+
+        <!-- Main Navigation -->
+        <nav class="nav flex-column">
+          <a class="nav-link text-white active" href="{{ url_for('Chief_Executive_Officer_Dashboard') }}">
+            <i class="fas fa-home me-2"></i>
+            Home
+          </a>
+
+          <a
+            class="nav-link text-white"
+            href="{{ url_for('ChiefAuditExecutive_Dashboard_view_all_uploaded_documents') }}">
+            <i class="fas fa-calendar-check me-2"></i>
+            View Uploaded Planning Documents
+          </a>
+           <a class="nav-link text-white" href="{{url_for('ChiefAuditExecutive_execution')}}">
+            <i class="fas fa-clipboard-check me-2"></i>
+            Execution
+          </a>
+
+         
+            <a class="nav-link text-white" href="">
+            <i class="fas fa-file-alt me-2"></i>
+            Reporting
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Navigation -->
+      <div>
+        <hr class="border-secondary" />
+
+        <!-- Settings and Admin Links -->
+        <nav class="nav flex-column px-1 mb-3">
+          <a class="nav-link text-white" href="{{ url_for('Chief_Executive_Officer_Dashboard_user_Management') }}">
+            <i class="fas fa-users me-2"></i>
+            User Management
+          </a>
+          <a
+            class="nav-link text-white position-relative"
+            href="{{ url_for('Chief_Executive_Officer_Dashboard_Announcement') }}">
+            <i class="fas fa-bullhorn me-2"></i>
+            Announcements {% if unread_announcement_count > 0 %}
+            <span class="position-absolute top-0 end-0 translate-middle badge rounded-pill bg-danger">
+              {{ unread_announcement_count }}
+            </span>
+            {% endif %}
+          </a>
+          <a class="nav-link text-white" href="{{ url_for('Chief_Executive_Officer_Dashboard_Settings') }}">
+            <i class="fas fa-cog me-2"></i>
+            Settings
+          </a>
+        </nav>
+
+        <!-- User Profile and Logout -->
+        <div class="sidebar-footer mt-auto px-3 py-4 border-top">
+          <div class="d-flex align-items-center mb-2">
+            <img
+              src="{{ user_profile['profile_picture'] or url_for('static', filename='IMAGES/default_profile.jpg') }}"
+              alt="User"
+              class="rounded-circle me-2 border border-light"
+              style="width: 40px; height: 40px; object-fit: cover" />
+            <div>
+              <div class="fw-semibold text-white">{{ user_profile['full_name'] }}</div>
+              <small class="text-muted">{{ user_profile['account_type'] }}</small>
+            </div>
+          </div>
+
+          <a
+            href="{{ url_for('logout') }}"
+            class="btn btn-outline-light w-100 d-flex align-items-center justify-content-center gap-2">
+            <i class="fas fa-sign-out-alt"></i>
+            Log Out
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content px-4 py-4">
+      <!-- Page Header -->
+
+      <div class="mb-4 page-header">
+        <h3 class="fw-bold">CAE DASHBOARD | Minutes and Reports</h3>
+        <p class="text-muted mb-0">Recent Documents</p>
+      </div>
+
+      <!-- Document Cards Grid -->
+      <div class="row g-4">
+        <!-- Card: Committee Meeting Minutes -->
+        <div class="col-md-6 col-lg-4">
+          <div class="border rounded p-3 h-100">
+            <h6 class="fw-bold">Committee Meeting Minutes</h6>
+            <p class="text-muted small mb-1">Audit committee, risk committee, Exco etc</p>
+            <div class="d-flex gap-2 mb-2">
+              <button class="btn btn-sm btn-outline-dark">
+                <i class="fas fa-download me-1"></i>
+                Download
+              </button>
+              <button class="btn btn-sm btn-outline-secondary">
+                <i class="fas fa-eye me-1"></i>
+                View
+              </button>
+            </div>
+            <p class="text-muted small mb-1">Audit committee, risk committee, Exco etc</p>
+            <div class="d-flex gap-2">
+              <button class="btn btn-sm btn-outline-dark">
+                <i class="fas fa-download me-1"></i>
+                Download
+              </button>
+              <button class="btn btn-sm btn-outline-secondary">
+                <i class="fas fa-eye me-1"></i>
+                View
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card: Prior Year AF Statements -->
+        <div class="col-md-6 col-lg-4">
+          <div class="border rounded p-3 h-100">
+            <h6 class="fw-bold">Prior Year AF Statements</h6>
+            <p class="text-muted small mb-1">2024/25 Financial Statement</p>
+            <div class="d-flex gap-2 mb-2">
+              <button class="btn btn-sm btn-outline-dark">
+                <i class="fas fa-download me-1"></i>
+                Download
+              </button>
+              <button class="btn btn-sm btn-outline-secondary">
+                <i class="fas fa-eye me-1"></i>
+                View
+              </button>
+            </div>
+            <p class="text-muted small mb-1">2023/24 Financial Statement</p>
+            <div class="d-flex gap-2">
+              <button class="btn btn-sm btn-outline-dark">
+                <i class="fas fa-download me-1"></i>
+                Download
+              </button>
+              <button class="btn btn-sm btn-outline-secondary">
+                <i class="fas fa-eye me-1"></i>
+                View
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card: Fraud Reports & Whistle Blowing -->
+        <div class="col-md-6 col-lg-4">
+          <div class="border rounded p-3 h-100">
+            <h6 class="fw-bold">Fraud Reports & Whistle Blowing</h6>
+            <p class="text-muted small mb-1">Over-spend on Municipal events</p>
+            <div class="d-flex gap-2 mb-2">
+              <button class="btn btn-sm btn-outline-dark">
+                <i class="fas fa-download me-1"></i>
+                Download
+              </button>
+              <button class="btn btn-sm btn-outline-secondary">
+                <i class="fas fa-eye me-1"></i>
+                View
+              </button>
+            </div>
+            <p class="text-muted small mb-1">Miss-use of Municipal Funds</p>
+            <div class="d-flex gap-2">
+              <button class="btn btn-sm btn-outline-dark">
+                <i class="fas fa-download me-1"></i>
+                Download
+              </button>
+              <button class="btn btn-sm btn-outline-secondary">
+                <i class="fas fa-eye me-1"></i>
+                View
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card: Strategic Documents -->
+        <div class="col-md-6 col-lg-4">
+          <div class="border rounded p-3 h-100">
+            <h6 class="fw-bold">Strategic Documents</h6>
+            <p class="text-muted small mb-1">Medium-term budget policy statement (MTBPS)</p>
+            <div class="d-flex gap-2 mb-2">
+              <button class="btn btn-sm btn-outline-dark">
+                <i class="fas fa-download me-1"></i>
+                Download
+              </button>
+              <button class="btn btn-sm btn-outline-secondary">
+                <i class="fas fa-eye me-1"></i>
+                View
+              </button>
+            </div>
+            <p class="text-muted small mb-1">Medium-term expenditure framework (MTEF)</p>
+            <div class="d-flex gap-2">
+              <button class="btn btn-sm btn-outline-dark">
+                <i class="fas fa-download me-1"></i>
+                Download
+              </button>
+              <button class="btn btn-sm btn-outline-secondary">
+                <i class="fas fa-eye me-1"></i>
+                View
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card: Policies -->
+        <div class="col-md-6 col-lg-4">
+          <div class="border rounded p-3 h-100">
+            <h6 class="fw-bold">Policies</h6>
+            <p class="text-muted small mb-1">Governance, operations, and service delivery</p>
+            <div class="d-flex gap-2 mb-2">
+              <button class="btn btn-sm btn-outline-dark">
+                <i class="fas fa-download me-1"></i>
+                Download
+              </button>
+              <button class="btn btn-sm btn-outline-secondary">
+                <i class="fas fa-eye me-1"></i>
+                View
+              </button>
+            </div>
+            <p class="text-muted small mb-1">Financial Management Policies</p>
+            <div class="d-flex gap-2">
+              <button class="btn btn-sm btn-outline-dark">
+                <i class="fas fa-download me-1"></i>
+                Download
+              </button>
+              <button class="btn btn-sm btn-outline-secondary">
+                <i class="fas fa-eye me-1"></i>
+                View
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

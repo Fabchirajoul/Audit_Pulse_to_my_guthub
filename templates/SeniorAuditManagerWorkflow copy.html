@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Audit Planning Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet" />
+    <link href="{{ url_for('static', filename='CSS/styles.css') }}" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+     <script src="/static/JS/minutes.js"></script>
+     <script src="/static/JS/assessment_and_response.js"></script>
+  </head>
+
+  <body>
+    <!-- Sidebar -->
+    <div class="sidebar d-flex flex-column justify-content-between bg-dark text-white">
+      <!-- Top Navigation -->
+      <div>
+        <!-- Logo -->
+        <div class="text-center mb-4">
+          <img src="static/IMAGES/logo.JPG" alt="Logo" class="img-fluid" style="max-height: 50px" />
+        </div>
+
+        <!-- Main Navigation -->
+        <nav class="nav flex-column">
+          <a class="nav-link text-white active" href="{{ url_for('Senior_Auditor_Dashboard') }}">
+            <i class="fas fa-home me-2"></i>
+            Home
+          </a>
+
+          <a class="nav-link text-white" href="">
+            <i class="fas fa-calendar-check me-2"></i>
+            View Uploaded Planning Templates
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Navigation -->
+      <div>
+        <hr class="border-secondary" />
+
+        <!-- Settings and Admin Links -->
+        <nav class="nav flex-column px-1 mb-3">
+          <a
+            class="nav-link text-white position-relative"
+            href="{{ url_for('Senior_Auditor_Dashboard_Announcement') }}">
+            <i class="fas fa-bullhorn me-2"></i>
+            Announcements {% if unread_announcement_count > 0 %}
+            <span class="position-absolute top-0 end-0 translate-middle badge rounded-pill bg-danger">
+              {{ unread_announcement_count }}
+            </span>
+            {% endif %}
+          </a>
+          <a class="nav-link text-white" href="{{ url_for('Senior_Auditor_Dashboard_Settings') }}">
+            <i class="fas fa-cog me-2"></i>
+            Settings
+          </a>
+        </nav>
+
+        <!-- User Profile and Logout -->
+        <div class="sidebar-footer mt-auto px-3 py-4 border-top">
+          <div class="d-flex align-items-center mb-2">
+            <img
+              src="{{ user_profile['profile_picture'] or url_for('static', filename='IMAGES/default_profile.jpg') }}"
+              alt="User"
+              class="rounded-circle me-2 border border-light"
+              style="width: 40px; height: 40px; object-fit: cover" />
+            <div>
+              <div class="fw-semibold text-white">{{ user_profile['full_name'] }}</div>
+              <small class="text-muted">{{ user_profile['account_type'] }}</small>
+            </div>
+          </div>
+
+          <a
+            href="{{ url_for('logout') }}"
+            class="btn btn-outline-light w-100 d-flex align-items-center justify-content-center gap-2">
+            <i class="fas fa-sign-out-alt"></i>
+            Log Out
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <!-- Page Header -->
+      <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap">
+        <div class="mb-4 page-header">
+          <h3 class="fw-bold mb-2">SENIOR AUDIT MANAGER DASHBOARD | WORKFLOW</h3>
+          <p class="text-muted mb-0">Senior Audit Manager</p>
+        </div>
+      </div>
+
+      <!-- Tabs for Audit Manager Workflow Steps 5–8 -->
+      <div class="bg-white p-4 rounded shadow-sm mb-4">
+        <div class="mb-3">
+          <a href="{{ url_for('Senior_Auditor_Dashboard') }}" class="btn btn-outline-primary">
+            <i class="fas fa-arrow-left me-2"></i>
+            Back
+          </a>
+        </div>
+
+        <h6 class="fw-bold mb-4">
+          <i class="fas fa-briefcase me-2 text-primary"></i>
+          Senior Auditor Workflow
+        </h6>
+
+        <!-- Tab Navigation -->
+        <ul class="nav nav-tabs mb-3" id="seniorTabs" role="tablist">
+          <li class="nav-item">
+            <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#scope">Audit Scope</button>
+          </li>
+
+          <li class="nav-item">
+            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#test">Conduct Tests</button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#evidence">Upload Evidence</button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#review">Review Work</button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#progress">Update Progress</button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#exceptions">Raise Exceptions</button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#findings">Draft Findings</button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#businessprocess">Business Process</button>
+          </li>
+        </ul>
+
+        <!-- Tab Content -->
+        <div class="tab-content" id="seniorTabsContent">
+          <!-- Audit Scope -->
+          <div class="tab-pane fade show active" id="scope">
+            <form>
+              <label class="form-label fw-semibold small">Audit Scope Document</label>
+              <textarea class="form-control" rows="4" placeholder="Summarize or paste scope..."></textarea>
+            </form>
+          </div>
+
+          <!-- Conduct Tests -->
+
+          <div class="tab-pane fade" id="test">
+            <!--This form will is for the Risk-Based Audit Planning-->
+
+            <!--This conduct is for the minutes and meeting report-->
+            <form id="conductTestsForm">
+              <div class="mb-4">
+                <label class="form-label fw-semibold">A. Review of Strategic and Legal Documents</label>
+                <div id="sectionA"></div>
+              </div>
+
+              <div class="mb-4">
+                <label class="form-label fw-semibold">B. Review of Committee Meeting Minutes</label>
+                <div id="sectionB"></div>
+              </div>
+
+              <div class="mb-4">
+                <label class="form-label fw-semibold">C. Review Prior Year Management and Auditor's Reports</label>
+                <div id="sectionC"></div>
+              </div>
+
+              <div class="mb-4">
+                <label class="form-label fw-semibold">D. Understanding Management</label>
+                <div id="sectionD"></div>
+              </div>
+
+              <div class="mb-4">
+                <label class="form-label fw-semibold">E. Review Local News from Media</label>
+                <div id="sectionE"></div>
+              </div>
+
+              <div class="mb-4">
+                <label class="form-label fw-semibold">F. Review Departmental Policies</label>
+                <div id="sectionF"></div>
+              </div>
+
+              <div class="text-end mt-4">
+                <button class="btn btn-primary" type="submit">
+                  <i class="fas fa-save me-1"></i>
+                  Save Conduct Test Details
+                </button>
+              </div>
+            </form>
+
+            <!--This form will is for the  Component Audit Planning and Communication-->
+
+            <!--This form will is for the Business Processes-->
+
+            <!-- FINAL CONSOLIDATED BUSINESS PROCESS FORM -->
+            <div class="mb-5">
+              <h4 class="fw-bold text-primary">Business Process Documentation Form</h4>
+
+              <!-- COVER SECTION -->
+              <div class="row g-3 border p-3 rounded mb-4">
+                <h5 class="text-secondary">1. Cover Page Information</h5>
+                <div class="col-md-6">
+                  <label class="form-label">Auditee</label>
+                  <input type="text" class="form-control" name="auditee" />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Period-End</label>
+                  <input type="text" class="form-control" name="period_end" />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Date</label>
+                  <input type="date" class="form-control" name="date" />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">W/P Reference</label>
+                  <input type="text" class="form-control" name="wp_reference" />
+                </div>
+                <div class="col-md-12">
+                  <label class="form-label">Purpose</label>
+                  <textarea class="form-control" name="purpose"></textarea>
+                </div>
+                <div class="col-md-12">
+                  <label class="form-label">Objective</label>
+                  <textarea class="form-control" name="objective"></textarea>
+                </div>
+              </div>
+
+              <!-- REVENUE SECTION -->
+              <div class="row g-3 border p-3 rounded mb-4">
+                <h5 class="text-secondary">2. Revenue</h5>
+                <div class="col-md-6">
+                  <label class="form-label">Revenue Streams</label>
+                  <textarea class="form-control" name="revenue_streams"></textarea>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Tariff Policies</label>
+                  <textarea class="form-control" name="tariff_policy"></textarea>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Legislative Requirements</label>
+                  <textarea class="form-control" name="revenue_legislation"></textarea>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">System(s) Used</label>
+                  <input type="text" class="form-control" name="revenue_systems" />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Walkthrough Performed</label>
+                  <textarea class="form-control" name="revenue_walkthrough"></textarea>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Non-compliance Identified?</label>
+                  <input type="text" class="form-control" name="revenue_noncompliance" />
+                </div>
+              </div>
+
+              <!-- RECEIVABLES SECTION -->
+              <div class="row g-3 border p-3 rounded mb-4">
+                <h5 class="text-secondary">3. Receivables</h5>
+                <div class="col-md-6">
+                  <label class="form-label">Credit Control & Debt Collection</label>
+                  <textarea class="form-control" name="receivables_credit_control"></textarea>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Master Data Control</label>
+                  <textarea class="form-control" name="receivables_master_data"></textarea>
+                </div>
+                <div class="col-md-12">
+                  <label class="form-label">Recording of Receivables</label>
+                  <textarea class="form-control" name="receivables_recording"></textarea>
+                </div>
+              </div>
+
+              <!-- RECEIPTS SECTION -->
+              <div class="row g-3 border p-3 rounded mb-4">
+                <h5 class="text-secondary">4. Receipts</h5>
+                <div class="col-md-6">
+                  <label class="form-label">Cash Receipt Process</label>
+                  <textarea class="form-control" name="cash_receipt_process"></textarea>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Electronic Payment Process</label>
+                  <textarea class="form-control" name="electronic_payment_process"></textarea>
+                </div>
+              </div>
+
+              <!-- CORRECTION OF ERRORS SECTION -->
+              <div class="row g-3 border p-3 rounded mb-4">
+                <h5 class="text-secondary">5. Correction of Errors</h5>
+                <div class="col-md-6">
+                  <label class="form-label">Error Detection</label>
+                  <textarea class="form-control" name="error_detection"></textarea>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Error Correction</label>
+                  <textarea class="form-control" name="error_correction"></textarea>
+                </div>
+              </div>
+
+              <!-- RISK & CONTROL SECTION -->
+              <div class="row g-3 border p-3 rounded mb-4">
+                <h5 class="text-secondary">6. Risk & Control Identification</h5>
+                <div class="col-md-12">
+                  <label class="form-label">Risk Factors Identified</label>
+                  <textarea class="form-control" name="risk_factors"></textarea>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Assertions Affected</label>
+                  <input type="text" class="form-control" name="assertions_affected" />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Key Controls</label>
+                  <textarea class="form-control" name="key_controls"></textarea>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Are Controls Automated?</label>
+                  <input type="text" class="form-control" name="controls_automated" />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Reference to Risk Register</label>
+                  <input type="text" class="form-control" name="risk_register_reference" />
+                </div>
+                <div class="col-md-12">
+                  <label class="form-label">AFS Item / Subject Matter</label>
+                  <input type="text" class="form-control" name="afs_item" />
+                </div>
+              </div>
+
+              <div class="text-end">
+                <button type="submit" class="btn btn-success">
+                  <i class="fas fa-save me-2"></i>
+                  Save All Business Process Details
+                </button>
+              </div>
+            </div>
+
+            <!--This form will is for the Risk Assessment and Response-->
+
+            <h4 class="fw-bold text-primary">Risk Assessment and Response Form</h4>
+
+            <!-- COVER SECTION -->
+            <div class="row g-3 border p-3 rounded mb-4">
+              <h5 class="text-secondary">1. Cover Page</h5>
+              <div class="col-md-6">
+                <label class="form-label">Auditee</label>
+                <input type="text" class="form-control" name="auditee" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Period-End</label>
+                <input type="text" class="form-control" name="period_end" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Date</label>
+                <input type="date" class="form-control" name="date" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">W/P Reference</label>
+                <input type="text" class="form-control" name="wp_reference" />
+              </div>
+              <div class="col-md-12">
+                <label class="form-label">Purpose</label>
+                <textarea class="form-control" name="purpose"></textarea>
+              </div>
+              <div class="col-md-12">
+                <label class="form-label">Objective</label>
+                <textarea class="form-control" name="objective"></textarea>
+              </div>
+            </div>
+
+            <!-- RISK ASSESSMENT SECTION -->
+            <div class="row g-3 border p-3 rounded mb-4">
+              <h5 class="text-secondary">2. Risk Assessment</h5>
+              <div class="col-md-6">
+                <label class="form-label">Financial Statement Item</label>
+                <input type="text" class="form-control" name="fsi" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Performance Materiality (Amount)</label>
+                <input type="number" step="0.01" class="form-control" name="materiality" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Assertion</label>
+                <input type="text" class="form-control" name="assertion" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Risk Factors per Assertion</label>
+                <textarea class="form-control" name="risk_factors_assertion"></textarea>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Requires Special Audit Consideration?</label>
+                <select class="form-select" name="special_consideration">
+                  <option value="">-- Select --</option>
+                  <option>Yes</option>
+                  <option>No</option>
+                </select>
+              </div>
+              <div class="col-md-3">
+                <label class="form-label">Magnitude</label>
+                <select class="form-select" name="magnitude">
+                  <option>High</option>
+                  <option>Medium</option>
+                  <option>Low</option>
+                </select>
+              </div>
+              <div class="col-md-3">
+                <label class="form-label">Likelihood</label>
+                <select class="form-select" name="likelihood">
+                  <option>High</option>
+                  <option>Medium</option>
+                  <option>Low</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Overall Risk Assessment</label>
+                <input type="text" class="form-control" name="overall_risk" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Reason for Overall Assessment</label>
+                <textarea class="form-control" name="reason_overall"></textarea>
+              </div>
+            </div>
+
+            <!-- CONTROL EVALUATION SECTION -->
+            <div class="row g-3 border p-3 rounded mb-4">
+              <h5 class="text-secondary">3. Control Evaluation</h5>
+              <div class="col-md-12">
+                <label class="form-label">Internal Controls (Direct & Indirect)</label>
+                <textarea class="form-control" name="internal_controls"></textarea>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Control Design Assessment</label>
+                <input type="text" class="form-control" name="control_design" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Control Implementation Evidence</label>
+                <input type="text" class="form-control" name="control_evidence" />
+              </div>
+            </div>
+
+            <!-- AUDIT RESPONSE SECTION -->
+            <div class="row g-3 border p-3 rounded mb-4">
+              <h5 class="text-secondary">4. Audit Response</h5>
+              <div class="col-md-6">
+                <label class="form-label">Nature of Evidence Required</label>
+                <input type="text" class="form-control" name="evidence_nature" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Extent of Testing</label>
+                <input type="text" class="form-control" name="evidence_extent" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Timing</label>
+                <select class="form-select" name="timing">
+                  <option>Interim</option>
+                  <option>Year-End</option>
+                  <option>Continuous</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Hyperlink to Supporting WP</label>
+                <input type="url" class="form-control" name="wp_link" />
+              </div>
+            </div>
+
+            <!-- 12-STEP RISK ASSESSMENT SECTION -->
+            <div class="border p-3 rounded mb-4">
+              <h5 class="text-secondary">5. Step-by-Step Risk Assessment Process (Dynamic)</h5>
+              <div id="riskAssessmentStepRows"></div>
+              <div class="text-end mt-2">
+                <button type="button" class="btn btn-success btn-sm me-2" onclick="addRiskRow()">Add Step Row</button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="deleteRiskRow()">Delete Step Row</button>
+              </div>
+            </div>
+
+            <!-- SUBMIT BUTTON -->
+            <div class="text-end">
+              <button type="submit" class="btn btn-success">
+                <i class="fas fa-save me-2"></i>
+                Save Risk Assessment Details
+              </button>
+            </div>
+
+         
+     
+          </div>
+
+          <!-- Upload Evidence -->
+          <div class="tab-pane fade" id="evidence">
+            <form>
+              <div class="mb-3">
+                <label class="form-label fw-semibold small">Select Audit Category</label>
+                {% set raw_categories = senior_audit_record.get('Audit_Plan_Category') %} {% set categories =
+                raw_categories.split('||') if raw_categories else [] %}
+                <select class="form-select" name="selected_category" required>
+                  <option disabled selected>-- Select a Category --</option>
+                  {% for cat in categories %} {% set clean_cat = cat.strip() %} {% if clean_cat %}
+                  <option value="{{ clean_cat }}">{{ clean_cat }}</option>
+                  {% endif %} {% endfor %}
+                </select>
+              </div>
+
+              <label class="form-label fw-semibold small">Upload Supporting Evidence</label>
+              <input type="file" class="form-control mb-2" />
+              <input type="text" class="form-control" placeholder="Label e.g., Payroll Summary Q1" />
+
+              <div class="text-end mt-3">
+                <button class="btn btn-primary">
+                  <i class="fas fa-save me-1"></i>
+                  Save Evidence
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Review Work -->
+          <div class="tab-pane fade" id="review">
+            <form>
+              <label class="form-label fw-semibold small">Junior Auditor Work Review</label>
+              <textarea class="form-control" rows="4" placeholder="Provide review comments here..."></textarea>
+              <div class="text-end mt-3">
+                <button class="btn btn-primary">
+                  <i class="fas fa-save me-1"></i>
+                  Save Review
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Update Progress -->
+          <div class="tab-pane fade" id="progress">
+            <form>
+              <label class="form-label fw-semibold small">Progress Update</label>
+              <input type="range" class="form-range" min="0" max="100" step="10" />
+              <p class="small text-muted mt-1">Adjust the slider to reflect overall task progress.</p>
+              <div class="text-end mt-3">
+                <button class="btn btn-primary">
+                  <i class="fas fa-save me-1"></i>
+                  Save Update
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Raise Exceptions -->
+          <div class="tab-pane fade" id="exceptions">
+            <form>
+              <label class="form-label fw-semibold small">Exception Summary</label>
+              <input type="text" class="form-control mb-2" placeholder="e.g., Irregular supplier payment" />
+              <textarea class="form-control" rows="3" placeholder="Describe the nature of the exception..."></textarea>
+              <div class="text-end mt-3">
+                <button class="btn btn-primary">
+                  <i class="fas fa-save me-1"></i>
+                  Save Exception
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Draft Findings -->
+          <div class="tab-pane fade" id="findings">
+            <form>
+              <label class="form-label fw-semibold small">Findings Matrix (Draft)</label>
+              <textarea
+                class="form-control"
+                rows="5"
+                placeholder="Enter your draft findings with category, impact, etc."></textarea>
+              <div class="text-end mt-3">
+                <button class="btn btn-primary">
+                  <i class="fas fa-save me-1"></i>
+                  Save Draft
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Audit Workflow Submission Preview -->
+        <div class="bg-white p-4 shadow-sm rounded mt-4 w-100">
+          <h6 class="fw-bold mb-4 text-primary">
+            <i class="fas fa-clipboard-check me-2 text-success"></i>
+            Audit Workflow Submission Preview
+          </h6>
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold text-primary">
+              <i class="fas fa-file-alt me-1"></i>
+              Audit Scope
+            </label>
+            <div class="form-control bg-light" id="preview-scope">No content submitted yet.</div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold text-primary">
+              <i class="fas fa-vial me-1"></i>
+              Conducted Tests
+            </label>
+            <div class="form-control bg-light" id="preview-test">No test results yet.</div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold text-primary">
+              <i class="fas fa-upload me-1"></i>
+              Uploaded Evidence
+            </label>
+
+            <div class="bg-light border rounded p-3">
+              <div class="mb-2">
+                <strong class="text-muted small">Audit Category:</strong>
+                <div id="preview-evidence-category">None selected</div>
+              </div>
+
+              <div class="mb-2">
+                <strong class="text-muted small">Document Title:</strong>
+                <div id="preview-evidence-title">No title provided</div>
+              </div>
+
+              <div>
+                <strong class="text-muted small">Attached File:</strong>
+                <div id="preview-evidence-file">No file uploaded</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold text-primary">
+              <i class="fas fa-comments me-1"></i>
+              Review Comments
+            </label>
+            <div class="form-control bg-light" id="preview-review">No review comments submitted.</div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold text-primary">
+              <i class="fas fa-tasks me-1"></i>
+              Progress Update
+            </label>
+            <div class="form-control bg-light" id="preview-progress">Progress not yet updated.</div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold text-primary">
+              <i class="fas fa-exclamation-triangle me-1"></i>
+              Exceptions
+            </label>
+            <div class="form-control bg-light" id="preview-exceptions">No exceptions raised.</div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold text-primary">
+              <i class="fas fa-edit me-1"></i>
+              Draft Findings
+            </label>
+            <div class="form-control bg-light" id="preview-findings">No findings drafted yet.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+ 
+
+  </body>
+</html>

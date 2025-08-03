@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Audit Planning Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet" />
+    <link href="{{ url_for('static', filename='CSS/styles.css') }}" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+  </head>
+
+  <body>
+    <!-- Sidebar -->
+    <div class="sidebar d-flex flex-column justify-content-between bg-dark text-white">
+      <!-- Top Navigation -->
+      <div>
+        <!-- Logo -->
+        <div class="text-center mb-4">
+          <img src="static/IMAGES/logo.JPG" alt="Logo" class="img-fluid" style="max-height: 50px" />
+        </div>
+
+        <!-- Main Navigation -->
+        <nav class="nav flex-column">
+          <a class="nav-link text-white active" href="{{ url_for('Audit_Manager_Dashboard') }}">
+            <i class="fas fa-home me-2"></i>
+            Home
+          </a>
+
+          <a class="nav-link text-white" href="{{ url_for('Audit_Manager_Dashboard_Review_team_updates') }}">
+            <i class="fas fa-calendar-check me-2"></i>
+            Team Updates
+          </a>
+
+          <a class="nav-link text-white" href="{{ url_for('Audit_Manager_Dashboard_audit_test_plans') }}">
+            <i class="fas fa-calendar-check me-2"></i>
+            Audit Test Plans
+          </a>
+
+          <a class="nav-link text-white" href="{{ url_for('Audit_Manager_Dashboard_planning_documents') }}">
+            <i class="fas fa-calendar-check me-2"></i>
+            Upload Planning Documents
+          </a>
+
+          <a class="nav-link text-white" href="{{ url_for('Audit_Manager_Dashboard_view_all_uploaded_documents') }}">
+            <i class="fas fa-calendar-check me-2"></i>
+            View Uploaded Planning Documents
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Navigation -->
+      <div>
+        <hr class="border-secondary" />
+
+        <!-- Settings and Admin Links -->
+        <nav class="nav flex-column px-1 mb-3">
+          <a class="nav-link text-white position-relative" href="{{ url_for('Audit_Manager_Dashboard_Announcement') }}">
+            <i class="fas fa-bullhorn me-2"></i>
+            Announcements {% if unread_announcement_count > 0 %}
+            <span class="position-absolute top-0 end-0 translate-middle badge rounded-pill bg-danger">
+              {{ unread_announcement_count }}
+            </span>
+            {% endif %}
+          </a>
+          <a class="nav-link text-white" href="{{ url_for('Audit_Manager_Dashboard_Settings') }}">
+            <i class="fas fa-cog me-2"></i>
+            Settings
+          </a>
+        </nav>
+
+        <!-- User Profile and Logout -->
+        <div class="sidebar-footer mt-auto px-3 py-4 border-top">
+          <div class="d-flex align-items-center mb-2">
+            <img
+              src="{{ user_profile['profile_picture'] or url_for('static', filename='IMAGES/default_profile.jpg') }}"
+              alt="User"
+              class="rounded-circle me-2 border border-light"
+              style="width: 40px; height: 40px; object-fit: cover" />
+            <div>
+              <div class="fw-semibold text-white">{{ user_profile['full_name'] }}</div>
+              <small class="text-muted">{{ user_profile['account_type'] }}</small>
+            </div>
+          </div>
+
+          <a
+            href="{{ url_for('logout') }}"
+            class="btn btn-outline-light w-100 d-flex align-items-center justify-content-center gap-2">
+            <i class="fas fa-sign-out-alt"></i>
+            Log Out
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <!-- Page Header -->
+      <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap">
+        <div class="mb-4 page-header">
+          <h3 class="fw-bold mb-2">AUDIT MANAGER DASHBOARD | REVIEW ASSIGNED TASK AUDIT</h3>
+          <p class="text-muted mb-0">Audit Manager</p>
+        </div>
+      </div>
+
+      <div class="bg-white p-4 rounded shadow-sm mb-4">
+        <h6 class="fw-bold mb-3">
+          <i class="fas fa-tasks me-2 text-info"></i>
+          Audit Planning Module
+        </h6>
+        <form method="POST" action="{{ url_for('submit_audit_plan_update') }}">
+          <div class="row">
+            <div class="mb-3 col-md-6">
+              <label class="form-label fw-semibold">Audit Plan Name</label>
+              <input
+                type="text"
+                class="form-control"
+                name="Audit_Plan_Name"
+                value="{{ audit_record.Audit_Plan_Name if audit_record else '' }}"
+                readonly />
+            </div>
+            <div class="mb-3 col-md-6">
+              <label class="form-label fw-semibold">Due Date</label>
+              <input
+                type="date"
+                class="form-control"
+                name="Audit_Plan_Due_date"
+                value="{{ audit_record.Audit_Plan_Due_date if audit_record else '' }}" />
+            </div>
+          </div>
+
+          <div class="mb-3 col-md-12">
+            <label class="form-label fw-semibold">Scope of Work</label>
+            <textarea class="form-control" name="Audit_Plan_Scope_of_Work" rows="4" style="resize: vertical">
+              {{ (audit_record.Audit_Plan_Scope_of_Work | trim) if audit_record else '' }}</textarea
+            >
+          </div>
+
+          <div class="mb-3 col-md-12">
+            <label class="form-label fw-semibold">Objectives</label>
+            <textarea class="form-control" name="Audit_Plan_Objectives" rows="4" style="resize: vertical">
+              {{ (audit_record.Audit_Plan_Objectives | trim) if audit_record else '' }}</textarea
+            >
+          </div>
+
+          {% for category, subcategories in sub_categories_by_category.items() %} {% set cat_index = loop.index0 %}
+          <input type="hidden" name="Audit_Plan_Category[]" value="{{ category }}" />
+
+          <div class="border rounded p-3 mb-4">
+            <h5 class="text-primary">{{ category }}</h5>
+
+            {% for sub_category in subcategories %} {% set sub_index = loop.index0 %}
+            <input type="hidden" name="sub_category_names_{{ cat_index }}[]" value="{{ sub_category }}" />
+
+            <div class="border bg-light p-3 mb-3 rounded">
+              <p class="fw-semibold">Sub Category: {{ sub_category }}</p>
+              <div class="row">
+                <!-- Senior Auditors -->
+                <div class="mb-3 col-md-6">
+                  <label class="form-label small fw-semibold">Senior Auditors</label>
+                  <select class="form-select multi-select" name="senior_{{ sub_index }}_{{ cat_index }}[]" multiple>
+                    {% for auditor in senior_auditors %}
+                    <option
+                      value="{{ auditor.email }}"
+                      {%
+                      if
+                      audit_record
+                      and
+                      audit_record.senior_auditors
+                      and
+                      auditor.email
+                      in
+                      audit_record.senior_auditors
+                      %}selected{%
+                      endif
+                      %}>
+                      {{ auditor.full_name if auditor.full_name else auditor['full_name'] if 'full_name' in auditor else
+                      auditor['fullname'] if 'fullname' in auditor else auditor.email }}
+                    </option>
+                    {% endfor %}
+                  </select>
+                </div>
+
+                <!-- Junior Auditors -->
+                <div class="mb-3 col-md-6">
+                  <label class="form-label small fw-semibold">Junior Auditors</label>
+                  <select class="form-select multi-select" name="junior_{{ sub_index }}_{{ cat_index }}[]" multiple>
+                    {% for auditor in junior_auditors %}
+                    <option
+                      value="{{ auditor.email }}"
+                      {%
+                      if
+                      audit_record
+                      and
+                      audit_record.junior_auditors
+                      and
+                      auditor.email
+                      in
+                      audit_record.junior_auditors
+                      %}selected{%
+                      endif
+                      %}>
+                      {{ auditor.full_name if auditor.full_name else auditor['full_name'] if 'full_name' in auditor else
+                      auditor['fullname'] if 'fullname' in auditor else auditor.email }}
+                    </option>
+                    {% endfor %}
+                  </select>
+                </div>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+          {% endfor %}
+
+          <div class="text-end">
+            <button type="submit" class="btn btn-success">Update Audit Plan</button>
+          </div>
+        </form>
+      </div>
+
+      <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+      <script>
+        document.addEventListener("DOMContentLoaded", function () {
+          $(".multi-select").select2({
+            placeholder: "Select auditors",
+            allowClear: true,
+            width: "100%",
+          });
+        });
+      </script>
+    </div>
+
+    <!-- jQuery + Select2 Scripts -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        $(".multi-select").select2({
+          placeholder: function () {
+            return $(this).data("placeholder");
+          },
+          allowClear: true,
+          width: "100%",
+        });
+      });
+    </script>
+  </body>
+</html>

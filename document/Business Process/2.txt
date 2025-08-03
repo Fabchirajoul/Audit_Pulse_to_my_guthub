@@ -1,0 +1,1953 @@
+ {% if selected_sub_category == 'Inventory and capital assets' %}
+
+            <div class="tab-content" id="seniorTabsContent">
+
+            <div class="mb-3 d-flex justify-content-end">
+              <form method="POST" action="{{ url_for('Senior_Auditor_Dashboard_workflow_business_process') }}">
+                <input type="hidden" name="mark_complete" value="yes" />
+                <input type="hidden" name="Audit_Plan_Name" value="{{ senior_audit_record.get('Audit_Plan_Name', '') }}" />
+                <input type="hidden" name="audit_id" value="{{ audit_id }}" />
+                <input type="hidden" name="selected_sub_category" value="{{ selected_sub_category }}" />
+            
+                <button type="submit" class="btn btn-success">
+                  <i class="fas fa-check-circle me-2"></i>
+                  Mark Inventory and capital assets as Complete
+                </button>
+              </form>
+            </div>
+
+            <ul class="nav nav-tabs mb-3" id="seniorTabs" role="tablist">
+
+              <li class="nav-item">
+                <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#auditeeInventoryandcapitalasset" type="button">
+                  Auditee
+                </button>
+              </li>
+
+
+              <li class="nav-item">
+                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#capitaltest" type="button">
+                  Capital Test
+                </button>
+              </li>
+
+              <li class="nav-item">
+                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#testinventory" type="button">
+                  Inventory
+                </button>
+              </li>
+
+              <li class="nav-item">
+                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#correctiontesterrors" type="button">
+                  Correction Test Errors
+                </button>
+              </li>
+            </ul>
+
+            <div class="tab-content" id="seniorTabsContent">
+              <div class="tab-pane fade show active" id="auditeeInventoryandcapitalasset">
+                <div class="mb-5">
+                  <h3 class="form-label fw-semibold text-uppercase text-primary">
+                    Business cycle: Business cycle: Inventory and Capital Assets
+                  </h3>
+
+                  <div class="mb-4 p-3 bg-light border rounded shadow-sm">
+                    <h5 class="mb-0 text-primary">
+                      <i class="fas fa-file-alt me-2"></i>
+                      Audit Plan:
+                      <span class="fw-semibold text-dark">{{ senior_audit_record['Audit_Plan_Name'] }}</span>
+                    </h5>
+                  </div>
+
+                  <form method="POST" action="{{ url_for('Senior_Auditor_Dashboard_workflow_business_process' , sub_category='Inventory and capital assets' , sub_sub_category='auditee') }}">
+
+                    <input type="hidden" name="sub_sub_category" value="New Bank and Cash Balances" />
+
+                    <input type="hidden" name="Audit_Plan_Name" value="{{ senior_audit_record['Audit_Plan_Name'] }}" />
+                    <input type="hidden" name="audit_id" value="{{ audit_id }}" />
+                  
+                    <div class="row g-3">
+                      <div class="col-md-6">
+                        <label class="form-label small fw-semibold">Auditee:</label>
+                        <input
+                          type="text"
+                          name="Auditee"
+                          class="form-control"
+                          value="{{ auditee_data_inventory.get('capital_test', {}).get('Audit_Plan_Auditee', '') }}"
+                          placeholder="Enter Auditee Name"
+                          required />
+                      </div>
+                  
+                      <div class="col-md-6">
+                        <label class="form-label small fw-semibold">Period-end:</label>
+                        <input
+                          type="text"
+                          name="Period_end"
+                          class="form-control"
+                          value="{{ auditee_data_inventory.get('capital_test', {}).get('Audit_Plan_Period_End', '') }}"
+                          placeholder="Enter Period End"
+                          required />
+                      </div>
+                  
+                      <div class="col-md-6">
+                        <label class="form-label small fw-semibold">Date:</label>
+                        <input
+                          type="date"
+                          name="Date"
+                          class="form-control"
+                          value="{{ auditee_data_inventory.get('capital_test', {}).get('Audit_Plan_date', '') }}"
+                          required />
+                      </div>
+                  
+                      <div class="col-md-6">
+                        <label class="form-label small fw-semibold">W/P reference:</label>
+                        <input
+                          type="text"
+                          name="WP_reference"
+                          class="form-control"
+                          value="{{ auditee_data_inventory.get('capital_test', {}).get('Audit_Plan_WP_Reference', '') }}"
+                          placeholder="Enter W/P Reference"
+                          required />
+                      </div>
+                    </div>
+                  
+                    <div class="mt-4 d-flex justify-content-end">
+                      <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save me-2"></i>
+                        Save | Auditee
+                      </button>
+                    </div>
+                  </form>
+                  
+                </div>
+              </div>
+
+              <div class="tab-pane fade" id="capitaltest">
+                <h3 class="form-label fw-semibold text-uppercase text-primary">
+                  Business cycle: Business cycle: Capital Assets
+                </h3>
+                <br />
+                <div class="mb-5">
+                  <div class="mb-4 p-3 bg-light border rounded shadow-sm">
+                    <h5 class="mb-0 text-primary">
+                      <i class="fas fa-file-alt me-2"></i>
+                      Audit Plan:
+                      <span class="fw-semibold text-dark">{{ senior_audit_record['Audit_Plan_Name'] }}</span>
+                    </h5>
+                  </div>
+
+                  
+                </div>
+                <div class="mb-4">
+                  <div class="mb-4">
+                    <label class="form-label text-uppercase text-primary">
+                      Matters to prompt the auditor in documenting the Inventory recognition
+                    </label>
+                   
+
+                    <h5
+                    class="text-primary d-flex justify-content-between align-items-center"
+                    role="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#idpTableCTA"
+                    aria-expanded="false"
+                    aria-controls="idpTableCTA"
+                    style="cursor: pointer">
+                    A). Process Flow: Asset management
+                    <i class="fas fa-chevron-down ms-2" id="idpTableCTA"></i>
+                    </h5>
+
+                    <div class="border rounded p-3 bg-white shadow-sm">
+                      <div  class="collapse" id="idpTableCTA">
+                        <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                          1. Document the process to manage the assets at the auditee
+                        </p>
+                        <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                          2. Consideration should be given to whether the process can continue further or be completed
+                          without entering information into a computerised system or using information that was created
+                          by a computerised system. If information needs to be entered into a computerised system, the
+                          controls (relating to input, process flow and output) relating to the computerised system also
+                          needs to be documented.
+                        </p>
+                        <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                          3. Describe the process of recording purchased and manufactured capital assets. What controls
+                          are in place over the tagging of capital assets received and the recording thereof in the
+                          asset register? Are the duties of receiving, recording and writing off of assets separated and
+                          who is authorised to make such changes? Describe the system in place to safeguard assets from
+                          theft, losses, wastage and misuse. Does the entity maintain a fixed assets register and what
+                          type of information is recorded therein? How often is the FAR updated? Describe the processes
+                          that are in place when the entity receives assets from another entity or when assets move
+                          between units/locations within the entity. If assets are located at multiple locations, what
+                          controls are in place by management to manage assets at locations.
+                        </p>
+
+                      </div>
+                      <br />
+                      <form method="POST" action="{{ url_for('Senior_Auditor_Dashboard_workflow_business_process', sub_category='Inventory and capital assets', sub_sub_category='Asset management') }}">
+                        <input type="hidden" name="Audit_Plan_Name" value="{{ senior_audit_record['Audit_Plan_Name'] }}" />
+                        <input type="hidden" name="audit_id" value="{{ audit_id }}" />
+                      
+                        <div>
+                          <!-- First table -->
+                          <table class="table table-bordered table-hover table-striped align-middle shadow-sm rounded" id="resourcesTable">
+                            <thead class="table-primary text-center">
+                              <tr>
+                                <th>Legislative Requirements</th>
+                                <th>Computerised System(s) used for this process</th>
+                                <th>Document the process/ response to compliance procedure</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              <tr>
+                                <td>
+                                  <textarea class="form-control" name="legislative_requirements_inventory" rows="4"
+                                    placeholder="Document legislative requirements applicable to inventory recognition">{{ auditee_data_inventory.get('capital_test', {}).get('Audit_Plan_Asset_management_Legislative_Requirements') or '' }}</textarea>
+                                </td>
+                                <td>
+                                  <textarea class="form-control" name="computerised_system_inventory" rows="3"
+                                    placeholder="Document any computerised system(s) used for this process">{{ auditee_data_inventory.get('capital_test', {}).get('Audit_Plan_Asset_management_Computerised_System') or '' }}</textarea>
+                                </td>
+                                <td>
+                                  <textarea class="form-control" name="process_response_inventory" rows="5"
+                                    placeholder="Document the process/ response to compliance procedure">{{ auditee_data_inventory.get('capital_test', {}).get('Audit_Plan_Asset_management_Document_the_process') or '' }}</textarea>
+                                </td>
+                              </tr>
+                            </tbody>
+                          </table>
+                      
+                          <!-- Second table -->
+                          <table class="table table-bordered table-hover table-striped align-middle shadow-sm rounded" id="resourcesTable">
+                            <thead class="table-primary text-center">
+                              <tr>
+                                <th>Document the walkthrough performed</th>
+                                <th>Any non-compliance with legislation identified?</th>
+                                <th>Hyperlink to non-compliance WP / exception</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              <tr>
+                                <td>
+                                  <textarea class="form-control" name="walkthrough_inventory" rows="3"
+                                    placeholder="Describe the walkthrough performed">{{ auditee_data_inventory.get('capital_test', {}).get('Audit_Plan_Asset_management_Document_the_walkthrough_performed') or '' }}</textarea>
+                                </td>
+                                <td>
+                                  <select class="form-select" name="non_compliance_inventory" required>
+                                    <option value="">---- Select ----</option>
+                                    <option value="Yes" {% if auditee_data_inventory.get('capital_test', {}).get('Audit_Plan_Asset_management_Any_non_compliance') == 'Yes' %}selected{% endif %}>Yes</option>
+                                    <option value="No" {% if auditee_data_inventory.get('capital_test', {}).get('Audit_Plan_Asset_management_Any_non_compliance') == 'No' %}selected{% endif %}>No</option>
+                                  </select>
+                                </td>
+                                <td>
+                                  <input type="text" class="form-control" name="hyperlink_inventory"
+                                    placeholder="Add hyperlink to WP / exception if applicable"
+                                    value="{{ auditee_data_inventory.get('capital_test', {}).get('Audit_Plan_Asset_management_Hyperlink_to_non_compliance_WP') or '' }}" />
+                                </td>
+                              </tr>
+                            </tbody>
+                          </table>
+                      
+                          <!-- Comment section -->
+                          <div class="border rounded p-3 bg-white shadow-sm">
+                            <label>Asset Management Comment</label>
+                            <textarea class="form-control" name="asset_management_comment" rows="3"
+                              placeholder="Write your comment here...">{{ auditee_data_inventory.get('capital_test', {}).get('Audit_Plan_Asset_management_comments') or '' }}</textarea>
+                          </div>
+                      
+                          <!-- Submit Button -->
+                          <div class="text-end mt-4">
+                            <button type="submit" class="btn btn-primary">Save | Asset Management</button>
+                          </div>
+                        </div>
+                      </form>
+                      
+                      
+                    </div>
+                    <br />
+                   
+                    <h5
+                    class="text-primary d-flex justify-content-between align-items-center"
+                    role="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#idpTableCTB"
+                    aria-expanded="false"
+                    aria-controls="idpTableCTB"
+                    style="cursor: pointer">
+                    B). Process Flow: Construction (If Applicable)
+                    <i class="fas fa-chevron-down ms-2" id="idpTableCTB"></i>
+                    </h5>
+
+                    <div class="border rounded p-3 bg-white shadow-sm">
+                     <div class="collapse" id="idpTableCTB">
+                      <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                        1. Document the process to construct capital assets from raw materials
+                      </p>
+                      <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                        2. Consideration should be given to whether the process can continue further or be completed
+                        without entering information into a computerised system or using information that was created
+                        by a computerised system. If information needs to be entered into a computerised system, the
+                        controls (relating to input, process flow and output) relating to the computerised system also
+                        needs to be documented.
+                      </p>
+                      <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                        3. The auditor should consider the following matters when documenting the process which can
+                        either be done on a system or manually: Describe the construction process from the issue of
+                        raw materials, movement of items through the construction process, up to the transfer of
+                        finished items to capital assets. What controls are in place to accurately cost the various
+                        components of construction during the phase of WIP and when completed?
+                      </p>
+
+
+                     </div>
+
+                      <br />
+                      <form method="POST" action="{{ url_for('Senior_Auditor_Dashboard_workflow_business_process', sub_category='Inventory and capital assets', sub_sub_category='Construction (If Applicable)') }}">
+                        <input type="hidden" name="Audit_Plan_Name" value="{{ senior_audit_record['Audit_Plan_Name'] }}" />
+                        <input type="hidden" name="audit_id" value="{{ audit_id }}" />
+                      
+                        <div>
+                          <!-- First table -->
+                          <table class="table table-bordered table-hover table-striped align-middle shadow-sm rounded" id="resourcesTable">
+                            <thead class="table-primary text-center">
+                              <tr>
+                                <th>Legislative Requirements</th>
+                                <th>Computerised System(s) used for this process</th>
+                                <th>Document the process/ response to compliance procedure</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              <tr>
+                                <td>
+                                  <textarea class="form-control" name="legislative_requirements_inventory" rows="4"
+                                    placeholder="Document legislative requirements applicable to inventory recognition">{{ auditee_data_inventory.get('capital_test', {}).get('Audit_Plan_Construction_Legislative_Requirements') or '' }}</textarea>
+                                </td>
+                                <td>
+                                  <textarea class="form-control" name="computerised_system_inventory" rows="3"
+                                    placeholder="Document any computerised system(s) used for this process">{{ auditee_data_inventory.get('capital_test', {}).get('Audit_Plan_Construction_Computerised_System') or '' }}</textarea>
+                                </td>
+                                <td>
+                                  <textarea class="form-control" name="process_response_inventory" rows="5"
+                                    placeholder="Document the process/ response to compliance procedure">{{ auditee_data_inventory.get('capital_test', {}).get('Audit_Plan_Construction_Document_the_process') or '' }}</textarea>
+                                </td>
+                              </tr>
+                            </tbody>
+                          </table>
+                      
+                          <!-- Second table -->
+                          <table class="table table-bordered table-hover table-striped align-middle shadow-sm rounded" id="resourcesTable">
+                            <thead class="table-primary text-center">
+                              <tr>
+                                <th>Document the walkthrough performed</th>
+                                <th>Any non-compliance with legislation identified?</th>
+                                <th>Hyperlink to non-compliance WP / exception</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              <tr>
+                                <td>
+                                  <textarea class="form-control" name="walkthrough_inventory" rows="3"
+                                    placeholder="Describe the walkthrough performed">{{ auditee_data_inventory.get('capital_test', {}).get('Audit_Plan_Construction_Document_the_walkthrough_performed') or '' }}</textarea>
+                                </td>
+                                <td>
+                                  <select class="form-select" name="non_compliance_inventory" required>
+                                    <option value="">---- Select ----</option>
+                                    <option value="Yes" {% if auditee_data_inventory.get('capital_test', {}).get('Audit_Plan_Construction_Any_non_compliance') == 'Yes' %}selected{% endif %}>Yes</option>
+                                    <option value="No" {% if auditee_data_inventory.get('capital_test', {}).get('Audit_Plan_Construction_Any_non_compliance') == 'No' %}selected{% endif %}>No</option>
+                                  </select>
+                                </td>
+                                <td>
+                                  <input type="text" class="form-control" name="hyperlink_inventory"
+                                    placeholder="Add hyperlink to WP / exception if applicable"
+                                    value="{{ auditee_data_inventory.get('capital_test', {}).get('Audit_Plan_Construction_Hyperlink_to_non_compliance_WP') or '' }}" />
+                                </td>
+                              </tr>
+                            </tbody>
+                          </table>
+                      
+                          <!-- Comment section -->
+                          <div class="border rounded p-3 bg-white shadow-sm">
+                            <label>Construction Comment</label>
+                            <textarea class="form-control" name="construction_comment" rows="3"
+                              placeholder="Write your comment here...">{{ auditee_data_inventory.get('capital_test', {}).get('Audit_Plan_Construction_comments') or '' }}</textarea>
+                          </div>
+                      
+                          <!-- Submit Button -->
+                          <div class="text-end mt-4">
+                            <button type="submit" class="btn btn-primary">Save | Construction</button>
+                          </div>
+                        </div>
+                      </form>
+                      
+                    </div>
+
+                    <br />
+                  
+                    <h5
+                    class="text-primary d-flex justify-content-between align-items-center"
+                    role="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#idpTableCTC"
+                    aria-expanded="false"
+                    aria-controls="idpTableCTC"
+                    style="cursor: pointer">
+                    C). Process Flow: Asset Counts and Reconciliation
+                    <i class="fas fa-chevron-down ms-2" id="idpTableCTC"></i>
+                    </h5>
+
+                    <div class="border rounded p-3 bg-white shadow-sm">
+                      <div class="collapse" id="idpTableCTC">
+                        <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                          1. Document the process to count and reconcile assets
+                        </p>
+                        <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                          2. Consideration should be given to whether the process can continue further or be completed
+                          without entering information into a computerised system or using information that was created
+                          by a computerised system. If information needs to be entered into a computerised system, the
+                          controls (relating to input, process flow and output) relating to the computerised system also
+                          needs to be documented.
+                        </p>
+                        <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                          3. How often are asset counts conducted and are 100% counts performed every time, or are areas
+                          counted on a rotational basis? Are independent people involved in the counts (from other
+                          departments within the entity) and do two people count together? Describe the processes that
+                          are in place over moving assets during a count, to ensure it is correctly accounted for. Are
+                          there segregation of duties between those who sign off on the counted assets and those who
+                          prepare asset records and registers? Describe the processes that are in place to reconcile
+                          count results to the FAR and the financial system. How is write-offs that result from the
+                          count approved and who is authorised to approve it? How are assets dealt with that were
+                          identified during the count that was not on the entity's FAR? If assets are located at
+                          multiple locations, what controls are in place by management to ensure proper asset count and
+                          reconciliation at locations.
+                        </p>
+
+                      </div>
+                      <br />
+
+                      <form method="POST" action="{{ url_for('Senior_Auditor_Dashboard_workflow_business_process', sub_category='Inventory and capital assets', sub_sub_category='Asset Counts and Reconciliation') }}">
+                        <input type="hidden" name="Audit_Plan_Name" value="{{ senior_audit_record['Audit_Plan_Name'] }}" />
+                        <input type="hidden" name="audit_id" value="{{ audit_id }}" />
+                      
+                        <div>
+                          <!-- First table -->
+                          <table class="table table-bordered table-hover table-striped align-middle shadow-sm rounded" id="resourcesTable">
+                            <thead class="table-primary text-center">
+                              <tr>
+                                <th>Legislative Requirements</th>
+                                <th>Computerised System(s) used for this process</th>
+                                <th>Document the process/ response to compliance procedure</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              <tr>
+                                <td>
+                                  <textarea class="form-control" name="legislative_requirements_inventory" rows="4"
+                                    placeholder="Document legislative requirements applicable to inventory recognition">{{ auditee_data_inventory.get('capital_test', {}).get('Audit_Plan_Asset_Counts_and_Reconciliation_Legislative_Requirements') or '' }}</textarea>
+                                </td>
+                                <td>
+                                  <textarea class="form-control" name="computerised_system_inventory" rows="3"
+                                    placeholder="Document any computerised system(s) used for this process">{{ auditee_data_inventory.get('capital_test', {}).get('Audit_Plan_Asset_Counts_and_Reconciliation_Computerised_System') or '' }}</textarea>
+                                </td>
+                                <td>
+                                  <textarea class="form-control" name="process_response_inventory" rows="5"
+                                    placeholder="Document the process/ response to compliance procedure">{{ auditee_data_inventory.get('capital_test', {}).get('Audit_Plan_Asset_Counts_and_Reconciliation_Document_the_process') or '' }}</textarea>
+                                </td>
+                              </tr>
+                            </tbody>
+                          </table>
+                      
+                          <!-- Second table -->
+                          <table class="table table-bordered table-hover table-striped align-middle shadow-sm rounded" id="resourcesTable">
+                            <thead class="table-primary text-center">
+                              <tr>
+                                <th>Document the walkthrough performed</th>
+                                <th>Any non-compliance with legislation identified?</th>
+                                <th>Hyperlink to non-compliance WP / exception</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              <tr>
+                                <td>
+                                  <textarea class="form-control" name="walkthrough_inventory" rows="3"
+                                    placeholder="Describe the walkthrough performed">{{ auditee_data_inventory.get('capital_test', {}).get('Audit_Plan_Asset_Counts_and_Reconciliation_Document_the_walkthrough_performed') or '' }}</textarea>
+                                </td>
+                                <td>
+                                  <select class="form-select" name="non_compliance_inventory" required>
+                                    <option value="">---- Select ----</option>
+                                    <option value="Yes" {% if auditee_data_inventory.get('capital_test', {}).get('Audit_Plan_Asset_Counts_and_Reconciliation_Any_non_compliance') == 'Yes' %}selected{% endif %}>Yes</option>
+                                    <option value="No" {% if auditee_data_inventory.get('capital_test', {}).get('Audit_Plan_Asset_Counts_and_Reconciliation_Any_non_compliance') == 'No' %}selected{% endif %}>No</option>
+                                  </select>
+                                </td>
+                                <td>
+                                  <input type="text" class="form-control" name="hyperlink_inventory"
+                                    placeholder="Add hyperlink to WP / exception if applicable"
+                                    value="{{ auditee_data_inventory.get('capital_test', {}).get('Audit_Plan_Asset_Counts_and_Reconciliation_Hyperlink_to_non_compliance_WP') or '' }}" />
+                                </td>
+                              </tr>
+                            </tbody>
+                          </table>
+                      
+                          <!-- Comment section -->
+                          <div class="border rounded p-3 bg-white shadow-sm">
+                            <label>Asset Counts and Reconciliation Comment</label>
+                            <textarea class="form-control" name="asset_counts_comment" rows="3"
+                              placeholder="Write your comment here...">{{ auditee_data_inventory.get('capital_test', {}).get('Audit_Plan_Asset_Counts_and_Reconciliation_comments') or '' }}</textarea>
+                          </div>
+                      
+                          <!-- Submit Button -->
+                          <div class="text-end mt-4">
+                            <button type="submit" class="btn btn-primary">
+                              Save | Asset Counts and Reconciliation
+                            </button>
+                          </div>
+                        </div>
+                      </form>
+                      
+                    </div>
+
+                    <br />
+                   
+                    <h5
+                    class="text-primary d-flex justify-content-between align-items-center"
+                    role="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#idpTableCTD"
+                    aria-expanded="false"
+                    aria-controls="idpTableCTD"
+                    style="cursor: pointer">
+                    D). Process Flow: Valuation of Capital Assets
+                    <i class="fas fa-chevron-down ms-2" id="idpTableCTD"></i>
+                    </h5>
+
+                    <div class="border rounded p-3 bg-white shadow-sm">
+                      <div class="collapse" id="idpTableCTD">
+                        <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                          1.Document the process to value assets
+                        </p>
+                        <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                          2.Consideration should be given to whether the process can continue further or be completed
+                          without entering information into a computerised system or using information that was created
+                          by a computerised system. If information needs to be entered into a computerised system, the
+                          controls (relating to input, process flow and output) relating to the computerised system also
+                          needs to be documented.
+                        </p>
+                        <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                          3. The auditor should consider the following matters when documenting the process which can
+                          either be done on a system or manually:
+                        </p>
+
+                        Consider the recognition and measurement requirements of the financial reporting framework and
+                        controls to determine accurately:
+                        <ul>
+                          <li>Useful lives (considered annually?)</li>
+                          <li>Depreciation method</li>
+                          <li>Depreciation periods</li>
+                          <li>Fair value adjustments</li>
+                          <li>Impairment (how are indicators identified and considered)</li>
+                          <li>Residual values (considered annually?)</li>
+                          <li>Work in progress</li>
+                          <li>Etc.</li>
+                        </ul>
+                        <p>Does management make use of an expert to value assets?</p>
+
+
+                      </div>
+
+                      <form method="POST" action="{{ url_for('Senior_Auditor_Dashboard_workflow_business_process', sub_category='Inventory and capital assets', sub_sub_category='Valuation of Capital Assets') }}">
+                        <input type="hidden" name="Audit_Plan_Name" value="{{ senior_audit_record['Audit_Plan_Name'] }}" />
+                        <input type="hidden" name="audit_id" value="{{ audit_id }}" />
+                      
+                        <div>
+                          <!-- Table 1 -->
+                          <table class="table table-bordered table-hover table-striped align-middle shadow-sm rounded" id="resourcesTable">
+                            <thead class="table-primary text-center">
+                              <tr>
+                                <th>Legislative Requirements</th>
+                                <th>Computerised System(s) used for this process</th>
+                                <th>Document the process/ response to compliance procedure</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              <tr>
+                                <td>
+                                  <textarea class="form-control" name="legislative_requirements_inventory" rows="4"
+                                    placeholder="Document legislative requirements applicable to inventory recognition">{{ auditee_data_inventory.get('capital_test', {}).get('Audit_Plan_valuation_of_Capital_Assets_Legislative_Requirements') or '' }}</textarea>
+                                </td>
+                                <td>
+                                  <textarea class="form-control" name="computerised_system_inventory" rows="3"
+                                    placeholder="Document any computerised system(s) used for this process">{{ auditee_data_inventory.get('capital_test', {}).get('Audit_Plan_valuation_of_Capital_Assets_Computerised_System') or '' }}</textarea>
+                                </td>
+                                <td>
+                                  <textarea class="form-control" name="process_response_inventory" rows="5"
+                                    placeholder="Document the process/ response to compliance procedure">{{ auditee_data_inventory.get('capital_test', {}).get('Audit_Plan_valuation_of_Capital_Assets_Document_the_process') or '' }}</textarea>
+                                </td>
+                              </tr>
+                            </tbody>
+                          </table>
+                      
+                          <!-- Table 2 -->
+                          <table class="table table-bordered table-hover table-striped align-middle shadow-sm rounded" id="resourcesTable">
+                            <thead class="table-primary text-center">
+                              <tr>
+                                <th>Document the walkthrough performed</th>
+                                <th>Any non-compliance with legislation identified?</th>
+                                <th>Hyperlink to non-compliance WP / exception</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              <tr>
+                                <td>
+                                  <textarea class="form-control" name="walkthrough_inventory" rows="3"
+                                    placeholder="Describe the walkthrough performed">{{ auditee_data_inventory.get('capital_test', {}).get('Audit_Plan_valuation_of_Capital_Assets_Document_the_walkthrough_performed') or '' }}</textarea>
+                                </td>
+                                <td>
+                                  <select class="form-select" name="non_compliance_inventory" required>
+                                    <option value="">---- Select ----</option>
+                                    <option value="Yes" {% if auditee_data_inventory.get('capital_test', {}).get('Audit_Plan_valuation_of_Capital_Assets_Any_non_compliance') == 'Yes' %}selected{% endif %}>Yes</option>
+                                    <option value="No" {% if auditee_data_inventory.get('capital_test', {}).get('Audit_Plan_valuation_of_Capital_Assets_Any_non_compliance') == 'No' %}selected{% endif %}>No</option>
+                                  </select>
+                                </td>
+                                <td>
+                                  <input type="text" class="form-control" name="hyperlink_inventory"
+                                    placeholder="Add hyperlink to WP / exception if applicable"
+                                    value="{{ auditee_data_inventory.get('capital_test', {}).get('Audit_Plan_valuation_of_Capital_Assets_Hyperlink_to_non_compliance_WP') or '' }}" />
+                                </td>
+                              </tr>
+                            </tbody>
+                          </table>
+                      
+                          <!-- Comment -->
+                          <div class="border rounded p-3 bg-white shadow-sm">
+                            <label>Valuation of Capital Assets Comment</label>
+                            <textarea class="form-control" name="valuation_comment" rows="3"
+                              placeholder="Write your comment here...">{{ auditee_data_inventory.get('capital_test', {}).get('Audit_Plan_valuation_of_Capital_Assets_comments') or '' }}</textarea>
+                          </div>
+                      
+                          <!-- Button -->
+                          <div class="text-end mt-4">
+                            <button type="submit" class="btn btn-primary">Save | Valuation of Capital Assets</button>
+                          </div>
+                        </div>
+                      </form>
+                      
+                    </div>
+
+                    <br />
+                    
+
+                    <h5
+                    class="text-primary d-flex justify-content-between align-items-center"
+                    role="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#idpTableTA123"
+                    aria-expanded="false"
+                    aria-controls="idpTableTA123"
+                    style="cursor: pointer">
+                    E). Process Flow: Income tax considerations - capital allowances (if applicable)
+                    <i class="fas fa-chevron-down ms-2" id="idpTableTA123"></i>
+                    </h5>
+
+                    <div class="border rounded p-3 bg-white shadow-sm">
+                      <div class="collapse" id="idpTableTA123">
+                        <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                          1. Document the process for determining capital allowances to be claimed for tax purposes
+                        </p>
+                        <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                          2. Consideration should be given to whether the process can continue further or be completed
+                          without entering information into a computerised system or using information that was created
+                          by a computerised system. If information needs to be entered into a computerised system, the
+                          controls (relating to input, process flow and output) relating to the computerised system also
+                          needs to be documented.
+                        </p>
+                        <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                          3. Obtain an understanding of the identified capital allowances that are claimed by the
+                          auditee for each class of capital assets. What process does the entity have in place to
+                          identify capital assets on which capital tax allowances should be claimed? What measures does
+                          the entity have in place to ensure that the allowances claimed for tax on the qualifying
+                          capital assets are computed correctly for tax purposes - i.e. in terms of the Income tax act
+                          provisions?
+                        </p>
+
+                        
+
+
+                      </div>
+
+                      <br>
+
+                      <form method="POST" action="{{ url_for('Senior_Auditor_Dashboard_workflow_business_process', sub_category='Inventory and capital assets', sub_sub_category='Income tax considerations - capital allowances (if applicable)') }}">
+                        <input type="hidden" name="Audit_Plan_Name" value="{{ senior_audit_record['Audit_Plan_Name'] }}" />
+                        <input type="hidden" name="audit_id" value="{{ audit_id }}" />
+                      
+                        <div>
+                          <!-- Table 1 -->
+                          <table class="table table-bordered table-hover table-striped align-middle shadow-sm rounded" id="resourcesTable">
+                            <thead class="table-primary text-center">
+                              <tr>
+                                <th>Legislative Requirements</th>
+                                <th>Computerised System(s) used for this process</th>
+                                <th>Document the process/ response to compliance procedure</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              <tr>
+                                <td>
+                                  <textarea class="form-control" name="legislative_requirements_inventory" rows="4"
+                                    placeholder="Document legislative requirements applicable to inventory recognition">{{ auditee_data_inventory.get('capital_test', {}).get('Audit_Plan_Income_tax_considerations_Legislative_Requirements') or '' }}</textarea>
+                                </td>
+                                <td>
+                                  <textarea class="form-control" name="computerised_system_inventory" rows="3"
+                                    placeholder="Document any computerised system(s) used for this process">{{ auditee_data_inventory.get('capital_test', {}).get('Audit_Plan_Income_tax_considerations_Computerised_System') or '' }}</textarea>
+                                </td>
+                                <td>
+                                  <textarea class="form-control" name="process_response_inventory" rows="5"
+                                    placeholder="Document the process/ response to compliance procedure">{{ auditee_data_inventory.get('capital_test', {}).get('Audit_Plan_Income_tax_considerations_Document_the_process') or '' }}</textarea>
+                                </td>
+                              </tr>
+                            </tbody>
+                          </table>
+                      
+                          <!-- Table 2 -->
+                          <table class="table table-bordered table-hover table-striped align-middle shadow-sm rounded" id="resourcesTable">
+                            <thead class="table-primary text-center">
+                              <tr>
+                                <th>Document the walkthrough performed</th>
+                                <th>Any non-compliance with legislation identified?</th>
+                                <th>Hyperlink to non-compliance WP / exception</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              <tr>
+                                <td>
+                                  <textarea class="form-control" name="walkthrough_inventory" rows="3"
+                                    placeholder="Describe the walkthrough performed">{{ auditee_data_inventory.get('capital_test', {}).get('Audit_Plan_Income_tax_considerations_Document_the_walkthrough_performed') or '' }}</textarea>
+                                </td>
+                                <td>
+                                  <select class="form-select" name="non_compliance_inventory" required>
+                                    <option value="">---- Select ----</option>
+                                    <option value="Yes" {% if auditee_data_inventory.get('capital_test', {}).get('Audit_Plan_Income_tax_considerations_Any_non_compliance') == 'Yes' %}selected{% endif %}>Yes</option>
+                                    <option value="No" {% if auditee_data_inventory.get('capital_test', {}).get('Audit_Plan_Income_tax_considerations_Any_non_compliance') == 'No' %}selected{% endif %}>No</option>
+                                  </select>
+                                </td>
+                                <td>
+                                  <input type="text" class="form-control" name="hyperlink_inventory"
+                                    placeholder="Add hyperlink to WP / exception if applicable"
+                                    value="{{ auditee_data_inventory.get('capital_test', {}).get('Audit_Plan_Income_tax_considerations_Hyperlink_to_non_compliance_WP') or '' }}" />
+                                </td>
+                              </tr>
+                            </tbody>
+                          </table>
+                      
+                          <!-- Comment -->
+                          <div class="border rounded p-3 bg-white shadow-sm">
+                            <label>Income tax considerations Comment</label>
+                            <textarea class="form-control" name="income_tax_considerations_comment" rows="3"
+                              placeholder="Write your comment here...">{{ auditee_data_inventory.get('capital_test', {}).get('Audit_Plan_Income_tax_considerations_comments') or '' }}</textarea>
+                          </div>
+                      
+                          <!-- Button -->
+                          <div class="text-end mt-4">
+                            <button type="submit" class="btn btn-primary">Save | Income tax considerations</button>
+                          </div>
+                        </div>
+                      </form>
+                      
+                    </div>
+
+                    <br />
+                   
+                    <h5
+                    class="text-primary d-flex justify-content-between align-items-center"
+                    role="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#idpTableTA00"
+                    aria-expanded="false"
+                    aria-controls="idpTableTA00"
+                    style="cursor: pointer">
+                    F). Process Flow: Derecognition of assets
+                    <i class="fas fa-chevron-down ms-2" id="idpTableTA00"></i>
+                    </h5>
+
+                    <div class="border rounded p-3 bg-white shadow-sm">
+                     <div class="collapse" id="idpTableTA00">
+                      <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                        1. Document the process to derecognise the assets at the auditee
+                      </p>
+                      <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                        2. Consideration should be given to whether the process can continue further or be completed
+                        without entering information into a computerised system or using information that was created
+                        by a computerised system. If information needs to be entered into a computerised system, the
+                        controls (relating to input, process flow and output) relating to the computerised system also
+                        needs to be documented.
+                      </p>
+                      <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                        3. The auditor should consider the following matters when documenting the process which can
+                        either be done on a system or manually: What is the entity's policy for identifying and
+                        dealing with broken, damaged, stolen or scrapped capital assets? Describe the processes that
+                        are in place when the entity transfers inventory to another entity. Describe the controls that
+                        are in place over the issuance of inventory from stores to: - internal departments from
+                        internal requisitions - external customers from sales orders Does the entity distribute any
+                        inventory as part of its service delivery mandate? What controls are in place to ensure such
+                        distributions are authorised and accurately recorded?
+                      </p>
+
+                     </div>
+                      <br />
+
+                      <form method="POST" action="{{ url_for('Senior_Auditor_Dashboard_workflow_business_process', sub_category='Inventory and capital assets', sub_sub_category='Derecognition of assets') }}">
+                        <input type="hidden" name="Audit_Plan_Name" value="{{ senior_audit_record['Audit_Plan_Name'] }}" />
+                        <input type="hidden" name="audit_id" value="{{ audit_id }}" />
+                      
+                        <div>
+                          <!-- Table 1 -->
+                          <table class="table table-bordered table-hover table-striped align-middle shadow-sm rounded" id="resourcesTable">
+                            <thead class="table-primary text-center">
+                              <tr>
+                                <th>Legislative Requirements</th>
+                                <th>Computerised System(s) used for this process</th>
+                                <th>Document the process/ response to compliance procedure</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              <tr>
+                                <td>
+                                  <textarea class="form-control" name="legislative_requirements_inventory" rows="4"
+                                    placeholder="Document legislative requirements applicable to inventory recognition">{{ auditee_data_inventory.get('capital_test', {}).get('Audit_Plan_Derecognition_of_assets_Legislative_Requirements') or '' }}</textarea>
+                                </td>
+                                <td>
+                                  <textarea class="form-control" name="computerised_system_inventory" rows="3"
+                                    placeholder="Document any computerised system(s) used for this process">{{ auditee_data_inventory.get('capital_test', {}).get('Audit_Plan_Derecognition_of_assets_Computerised_System') or '' }}</textarea>
+                                </td>
+                                <td>
+                                  <textarea class="form-control" name="process_response_inventory" rows="5"
+                                    placeholder="Document the process/ response to compliance procedure">{{ auditee_data_inventory.get('capital_test', {}).get('Audit_Plan_Derecognition_of_assets_Document_the_process') or '' }}</textarea>
+                                </td>
+                              </tr>
+                            </tbody>
+                          </table>
+                      
+                          <!-- Table 2 -->
+                          <table class="table table-bordered table-hover table-striped align-middle shadow-sm rounded" id="resourcesTable">
+                            <thead class="table-primary text-center">
+                              <tr>
+                                <th>Document the walkthrough performed</th>
+                                <th>Any non-compliance with legislation identified?</th>
+                                <th>Hyperlink to non-compliance WP / exception</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              <tr>
+                                <td>
+                                  <textarea class="form-control" name="walkthrough_inventory" rows="3"
+                                    placeholder="Describe the walkthrough performed">{{ auditee_data_inventory.get('capital_test', {}).get('Audit_Plan_Derecognition_of_assets_Document_the_walkthrough_performed') or '' }}</textarea>
+                                </td>
+                                <td>
+                                  <select class="form-select" name="non_compliance_inventory" required>
+                                    <option value="">---- Select ----</option>
+                                    <option value="Yes" {% if auditee_data_inventory.get('capital_test', {}).get('Audit_Plan_Derecognition_of_assets_Any_non_compliance') == 'Yes' %}selected{% endif %}>Yes</option>
+                                    <option value="No" {% if auditee_data_inventory.get('capital_test', {}).get('Audit_Plan_Derecognition_of_assets_Any_non_compliance') == 'No' %}selected{% endif %}>No</option>
+                                  </select>
+                                </td>
+                                <td>
+                                  <input type="text" class="form-control" name="hyperlink_inventory"
+                                    placeholder="Add hyperlink to WP / exception if applicable"
+                                    value="{{ auditee_data_inventory.get('capital_test', {}).get('Audit_Plan_Derecognition_of_assets_Hyperlink_to_non_compliance_WP') or '' }}" />
+                                </td>
+                              </tr>
+                            </tbody>
+                          </table>
+                      
+                          <!-- Comment Section -->
+                          <div class="border rounded p-3 bg-white shadow-sm">
+                            <label>Derecognition of assets Comment</label>
+                            <textarea class="form-control" name="derecognition_assets_comment" rows="3"
+                              placeholder="Write your comment here...">{{ auditee_data_inventory.get('capital_test', {}).get('Audit_Plan_Derecognition_of_assets_comments') or '' }}</textarea>
+                          </div>
+                      
+                          <!-- Submit Button -->
+                          <div class="text-end mt-4">
+                            <button type="submit" class="btn btn-primary">Save | Derecognition of assets</button>
+                          </div>
+                        </div>
+                      </form>
+                      
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+
+              <div class="tab-pane fade" id="testinventory">
+                <!-- Inventory tab content -->
+                <div class="mb-5">
+                  <h3 class="form-label fw-semibold text-uppercase text-primary">
+                    Business cycle: Business cycle: Inventory
+                  </h3>
+                  <br />
+
+                  <div class="mb-4 p-3 bg-light border rounded shadow-sm">
+                    <h5 class="mb-0 text-primary">
+                      <i class="fas fa-file-alt me-2"></i>
+                      Audit Plan:
+                      <span class="fw-semibold text-dark">{{ senior_audit_record['Audit_Plan_Name'] }}</span>
+                    </h5>
+                  </div>
+
+              
+                </div>
+
+                <div class="mb-4">
+                  <div class="mb-4">
+                    <label class="form-label text-uppercase text-primary">
+                      Matters to prompt the auditor in documenting the Inventory recognition
+                    
+                      
+                    </label>
+                    <h5
+                    class="text-primary d-flex justify-content-between align-items-center"
+                    role="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#idpTableTA0011"
+                    aria-expanded="false"
+                    aria-controls="idpTableTA0011"
+                    style="cursor: pointer">
+                    A).Inventory recognition
+                    <i class="fas fa-chevron-down ms-2" id="idpTableTA0011"></i>
+                    </h5>
+                    <div class="border rounded p-3 bg-white shadow-sm">
+                      <div class="collapse" id="idpTableTA0011">
+                        <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                          1. Document the process to manage the assets at the auditee
+                        </p>
+                        <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                          2. Consideration should be given to whether the process can continue further or be completed
+                          without entering information into a computerised system or using information that was created
+                          by a computerised system. If information needs to be entered into a computerised system, the
+                          controls (relating to input, process flow and output) relating to the computerised system also
+                          needs to be documented.
+                        </p>
+                        <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                          3. The auditor should consider the following matters when documenting the process which can
+                          either be done on a system or manually: What types of inventory is the entity expected to
+                          have, by considering the entity's mandate? For departments - consider if the department
+                          qualifies as an inventory department, as defined in the MCS & SCOA (else inventory is treated
+                          with consumables). What is the purpose of holding inventory? E.g. production, sale,
+                          distribution for no charge, etc.
+                        </p>
+
+                      </div>
+
+                      <br />
+                      <form method="POST" action="{{ url_for('Senior_Auditor_Dashboard_workflow_business_process', sub_category='Inventory and capital assets', sub_sub_category='Inventory Inventory recognition') }}">
+                        <input type="hidden" name="Audit_Plan_Name" value="{{ senior_audit_record['Audit_Plan_Name'] }}" />
+                        <input type="hidden" name="audit_id" value="{{ audit_id }}" />
+                      
+                        <div>
+                         
+                      
+                          <!-- Table 1 -->
+                          <table class="table table-bordered table-hover table-striped align-middle shadow-sm rounded">
+                            <thead class="table-primary text-center">
+                              <tr>
+                                <th>Legislative Requirements</th>
+                                <th>Computerised System(s) used for this process</th>
+                                <th>Document the process/ response to compliance procedure</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              <tr>
+                                <td>
+                                  <textarea class="form-control" name="legislative_requirements_inventory" rows="4"
+                                    placeholder="Document legislative requirements applicable to inventory recognition">{{ auditee_data_inventory.get('inventory', {}).get('Audit_Plan_Inventory_recognition_Legislative_Requirements') or '' }}</textarea>
+                                </td>
+                                <td>
+                                  <textarea class="form-control" name="computerised_system_inventory" rows="3"
+                                    placeholder="Document any computerised system(s) used for this process">{{ auditee_data_inventory.get('inventory', {}).get('Audit_Plan_Inventory_recognition_Computerised_System') or '' }}</textarea>
+                                </td>
+                                <td>
+                                  <textarea class="form-control" name="process_response_inventory" rows="5"
+                                    placeholder="Document the process/ response to compliance procedure">{{ auditee_data_inventory.get('inventory', {}).get('Audit_Plan_Inventory_recognition_Document_the_process') or '' }}</textarea>
+                                </td>
+                              </tr>
+                            </tbody>
+                          </table>
+                      
+                          <!-- Table 2 -->
+                          <table class="table table-bordered table-hover table-striped align-middle shadow-sm rounded">
+                            <thead class="table-primary text-center">
+                              <tr>
+                                <th>Document the walkthrough performed</th>
+                                <th>Any non-compliance with legislation identified?</th>
+                                <th>Hyperlink to non-compliance WP / exception</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              <tr>
+                                <td>
+                                  <textarea class="form-control" name="walkthrough_inventory" rows="3"
+                                    placeholder="Describe the walkthrough performed">{{ auditee_data_inventory.get('inventory', {}).get('Audit_Plan_Inventory_recognition_Document_the_walkthrough_performed') or '' }}</textarea>
+                                </td>
+                                <td>
+                                  <select class="form-select" name="non_compliance_inventory" required>
+                                    <option value="">---- Select ----</option>
+                                    <option value="Yes" {% if auditee_data_inventory.get('inventory', {}).get('Audit_Plan_Inventory_recognition_Any_non_compliance') == 'Yes' %}selected{% endif %}>Yes</option>
+                                    <option value="No" {% if auditee_data_inventory.get('inventory', {}).get('Audit_Plan_Inventory_recognition_Any_non_compliance') == 'No' %}selected{% endif %}>No</option>
+                                  </select>
+                                </td>
+                                <td>
+                                  <input type="text" class="form-control" name="hyperlink_inventory"
+                                    placeholder="Add hyperlink to WP / exception if applicable"
+                                    value="{{ auditee_data_inventory.get('inventory', {}).get('Audit_Plan_Inventory_recognition_Hyperlink_to_non_compliance_WP') or '' }}">
+                                </td>
+                              </tr>
+                            </tbody>
+                          </table>
+                      
+                          <!-- Comment -->
+                          <div class="border rounded p-3 bg-white shadow-sm">
+                            <label>Inventory Recognition Comment</label>
+                            <textarea class="form-control" name="inventory_recognition_comment" rows="3"
+                              placeholder="Write your comment here...">{{ auditee_data_inventory.get('inventory', {}).get('Audit_Plan_Inventory_recognition_comments') or '' }}</textarea>
+                          </div>
+                      
+                          <!-- Submit -->
+                          <div class="text-end mt-4">
+                            <button type="submit" class="btn btn-primary">Save Inventory Recognition</button>
+                          </div>
+                        </div>
+                      </form>
+                      
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mb-4">
+                  <label class="form-label text-uppercase text-primary">
+                    Matters to prompt the auditor in documenting the Production (if applicable)
+                  </label>
+                  <h5
+                  class="text-primary d-flex justify-content-between align-items-center"
+                  role="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#idpTableTA0022"
+                  aria-expanded="false"
+                  aria-controls="idpTableTA0022"
+                  style="cursor: pointer">
+                  B.) Process Flow: Production
+                  <i class="fas fa-chevron-down ms-2" id="idpTableTA0022"></i>
+                  </h5>
+                  <div class="border rounded p-3 bg-white shadow-sm">
+                    <div class="collapse" id="idpTableTA0022">
+                        <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                          1. Document the process to produce inventory from raw materials:
+                        </p>
+                        <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                          2. Consideration should be given to whether the process can continue further or be completed
+                          without entering information into a computerised system or using information that was created by
+                          a computerised system. If information needs to be entered into a computerised system, the
+                          controls (relating to input, process flow and output) relating to the computerised system also
+                          needs to be documented.
+                        </p>
+                        <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                          3. The auditor should consider the following matters when documenting the process which can
+                          either be done on a system or manually: Describe the production process from the issue of raw
+                          materials, movement of items through the production process, up to the transfer of finished
+                          items to inventory. What controls are in place to accurately cost the various components of
+                          production during the phase of WIP and when completed?
+                        </p>
+
+                   </div>
+
+                    <br />
+                    <form method="POST" action="{{ url_for('Senior_Auditor_Dashboard_workflow_business_process', sub_category='Inventory and capital assets', sub_sub_category='Inventory Production') }}">
+                      <input type="hidden" name="Audit_Plan_Name" value="{{ senior_audit_record['Audit_Plan_Name'] }}" />
+                      <input type="hidden" name="audit_id" value="{{ audit_id }}" />
+                    
+                      <div>
+                        <!-- Table 1 -->
+                        <table class="table table-bordered table-hover table-striped align-middle shadow-sm rounded" id="resourcesTable">
+                          <thead class="table-primary text-center">
+                            <tr>
+                              <th>Legislative Requirements</th>
+                              <th>Computerised System(s) used for this process</th>
+                              <th>Document the process/ response to compliance procedure</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr>
+                              <td>
+                                <textarea class="form-control" name="legislative_requirements_inventory" rows="4"
+                                  placeholder="Document legislative requirements applicable to inventory recognition">{{ auditee_data_inventory.get('inventory', {}).get('Audit_Plan_Production_Legislative_Requirements') or '' }}</textarea>
+                              </td>
+                              <td>
+                                <textarea class="form-control" name="computerised_system_inventory" rows="3"
+                                  placeholder="Document any computerised system(s) used for this process">{{ auditee_data_inventory.get('inventory', {}).get('Audit_Plan_Production_Computerised_System') or '' }}</textarea>
+                              </td>
+                              <td>
+                                <textarea class="form-control" name="process_response_inventory" rows="5"
+                                  placeholder="Document the process/ response to compliance procedure">{{ auditee_data_inventory.get('inventory', {}).get('Audit_Plan_Production_Document_the_process') or '' }}</textarea>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                    
+                        <!-- Table 2 -->
+                        <table class="table table-bordered table-hover table-striped align-middle shadow-sm rounded" id="resourcesTable">
+                          <thead class="table-primary text-center">
+                            <tr>
+                              <th>Document the walkthrough performed</th>
+                              <th>Any non-compliance with legislation identified?</th>
+                              <th>Hyperlink to non-compliance WP / exception</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr>
+                              <td>
+                                <textarea class="form-control" name="walkthrough_inventory" rows="3"
+                                  placeholder="Describe the walkthrough performed">{{ auditee_data_inventory.get('inventory', {}).get('Audit_Plan_Production_Document_the_walkthrough_performed') or '' }}</textarea>
+                              </td>
+                              <td>
+                                <select class="form-select" name="non_compliance_inventory" required>
+                                  <option value="">---- Select ----</option>
+                                  <option value="Yes" {% if auditee_data_inventory.get('inventory', {}).get('Audit_Plan_Production_Any_non_compliance') == 'Yes' %}selected{% endif %}>Yes</option>
+                                  <option value="No" {% if auditee_data_inventory.get('inventory', {}).get('Audit_Plan_Production_Any_non_compliance') == 'No' %}selected{% endif %}>No</option>
+                                </select>
+                              </td>
+                              <td>
+                                <input type="text" class="form-control" name="hyperlink_inventory"
+                                  placeholder="Add hyperlink to WP / exception if applicable"
+                                  value="{{ auditee_data_inventory.get('inventory', {}).get('Audit_Plan_Production_Hyperlink_to_non_compliance_WP') or '' }}">
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                    
+                        <!-- Comment -->
+                        <div class="border rounded p-3 bg-white shadow-sm">
+                          <label>Production Comment</label>
+                          <textarea class="form-control" name="production_comment" rows="3"
+                            placeholder="Comment">{{ auditee_data_inventory.get('inventory', {}).get('Audit_Plan_Production_comments') or '' }}</textarea>
+                        </div>
+                    
+                        <!-- Submit -->
+                        <div class="text-end mt-4">
+                          <button type="submit" class="btn btn-primary">Save Production</button>
+                        </div>
+                      </div>
+                    </form>
+                    
+                </div>
+
+                <div class="mb-4">
+                  <label class="form-label text-uppercase text-primary">
+                    Matters to prompt the auditor in documenting the Inventory management
+                  </label>
+                  <h5
+                  class="text-primary d-flex justify-content-between align-items-center"
+                  role="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#idpTableTA0044"
+                  aria-expanded="false"
+                  aria-controls="idpTableTA0044"
+                  style="cursor: pointer">
+                  C.) Process Flow: Inventory Management
+                  <i class="fas fa-chevron-down ms-2" id="idpTableTA0044"></i>
+                  </h5>
+
+                  <div class="border rounded p-3 bg-white shadow-sm">
+                    <div class="collapse" id="idpTableTA0044">
+                      <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                        1. Document the process to produce inventory from raw materials:
+                      </p>
+                      <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                        2. Consideration should be given to whether the process can continue further or be completed
+                        without entering information into a computerised system or using information that was created by
+                        a computerised system. If information needs to be entered into a computerised system, the
+                        controls (relating to input, process flow and output) relating to the computerised system also
+                        needs to be documented.
+                      </p>
+                      <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                        3. The auditor should consider the following matters when documenting the process which can
+                        either be done on a system or manually: Describe the process of recording purchased and
+                        manufactured inventory. Are the duties of receiving, recording and writing off of inventory
+                        separated and who is authorised to make such changes? Describe the system in place to safeguard
+                        inventory from theft, losses, wastage and misuse. Describe the entity's inventory management
+                        system - periodic (continuous records not kept) or perpetual (continuous records kept)? If
+                        inventory is located at multiple locations, what controls are in place by management to manage
+                        inventory at locations.
+                      </p>
+
+
+                    </div>
+
+                    <br />
+                    <table
+                      class="table table-bordered table-hover table-striped align-middle shadow-sm rounded"
+                      id="resourcesTable">
+                      <h5>C.) Process Flow: Inventory Management</h5>
+                      <thead class="table-primary text-center">
+                        <tr>
+                          <th>Legislative Requirements</th>
+                          <th>Computerised System(s) used for this process</th>
+                          <th>Document the process/ response to compliance procedure</th>
+                        </tr>
+                      </thead>
+
+                      <tbody>
+                        <tr>
+                          <td>
+                            <textarea
+                              class="form-control"
+                              name="legislative_requirements_inventory"
+                              rows="4"
+                              placeholder="Document legislative requirements applicable to inventory recognition"></textarea>
+                          </td>
+
+                          <td>
+                            <textarea
+                              class="form-control"
+                              name="computerised_system_inventory"
+                              rows="3"
+                              placeholder="Document any computerised system(s) used for this process"></textarea>
+                          </td>
+
+                          <td>
+                            <textarea
+                              class="form-control"
+                              name="process_response_inventory"
+                              rows="5"
+                              placeholder="Document the process/ response to compliance procedure"></textarea>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+
+                    <table
+                      class="table table-bordered table-hover table-striped align-middle shadow-sm rounded"
+                      id="resourcesTable">
+                      <thead class="table-primary text-center">
+                        <tr>
+                          <th>Document the walkthrough performed</th>
+                          <th>Any non-compliance with legislation identified?</th>
+                          <th>Hyperlink to non-compliance WP / exception</th>
+                        </tr>
+                      </thead>
+
+                      <tbody>
+                        <tr>
+                          <td>
+                            <textarea
+                              class="form-control"
+                              name="walkthrough_inventory"
+                              rows="3"
+                              placeholder="Describe the walkthrough performed"></textarea>
+                          </td>
+
+                          <td>
+                            <select class="form-select" name="non_compliance_inventory" required>
+                              <option value="">---- Select ----</option>
+                              <option value="Yes">Yes</option>
+                              <option value="No">No</option>
+                            </select>
+                          </td>
+
+                          <td>
+                            <input
+                              type="url"
+                              class="form-control"
+                              name="hyperlink_inventory"
+                              placeholder="Add hyperlink to WP / exception if applicable" />
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                    <div class="border rounded p-3 bg-white shadow-sm">
+                      <label>Inventory management Comment</label>
+                      <textarea
+                        class="form-control"
+                        name="walkthrough_inventory"
+                        rows="3"
+                        placeholder="Comment"></textarea>
+                    </div>
+                    <div class="text-end mt-4">
+                      <button type="submit" class="btn btn-primary">Save Inventory management</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mb-4">
+                  <label class="form-label text-uppercase text-primary">
+                    Matters to prompt the auditor in documenting the Inventory counts and reconciliation
+                  </label>
+                  <h5
+                  class="text-primary d-flex justify-content-between align-items-center"
+                  role="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#idpTableTA0066"
+                  aria-expanded="false"
+                  aria-controls="idpTableTA0066"
+                  style="cursor: pointer">
+                  D.) Process Flow: Inventory counts and reconciliation
+                  <i class="fas fa-chevron-down ms-2" id="idpTableTA0066"></i>
+                  </h5>
+                  <div class="border rounded p-3 bg-white shadow-sm">
+                    <div class="collapse" id="idpTableTA0066">
+                    <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                      1.Document the process to count and reconcile inventory
+                    </p>
+                    <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                      2. Consideration should be given to whether the process can continue further or be completed
+                      without entering information into a computerised system or using information that was created by
+                      a computerised system. If information needs to be entered into a computerised system, the
+                      controls (relating to input, process flow and output) relating to the computerised system also
+                      needs to be documented.
+                    </p>
+                    <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                      3. The auditor should consider the following matters when documenting the process which can
+                      either be done on a system or manually: Describe the process of recording purchased and
+                      manufactured inventory. Are the duties of receiving, recording and writing off of inventory
+                      separated and who is authorised to make such changes? Describe the system in place to safeguard
+                      inventory from theft, losses, wastage and misuse. Describe the entity's inventory management
+                      system - periodic (continuous records not kept) or perpetual (continuous records kept)? If
+                      inventory is located at multiple locations, what controls are in place by management to manage
+                      inventory at locations.
+                    </p>
+
+                   </div>
+
+                    <br />
+                    <table
+                      class="table table-bordered table-hover table-striped align-middle shadow-sm rounded"
+                      id="resourcesTable">
+                      <h5>D.) Process Flow: Inventory counts and reconciliation</h5>
+                      <thead class="table-primary text-center">
+                        <tr>
+                          <th>Legislative Requirements</th>
+                          <th>Computerised System(s) used for this process</th>
+                          <th>Document the process/ response to compliance procedure</th>
+                        </tr>
+                      </thead>
+
+                      <tbody>
+                        <tr>
+                          <td>
+                            <textarea
+                              class="form-control"
+                              name="legislative_requirements_inventory"
+                              rows="4"
+                              placeholder="Document legislative requirements applicable to inventory recognition"></textarea>
+                          </td>
+
+                          <td>
+                            <textarea
+                              class="form-control"
+                              name="computerised_system_inventory"
+                              rows="3"
+                              placeholder="Document any computerised system(s) used for this process"></textarea>
+                          </td>
+
+                          <td>
+                            <textarea
+                              class="form-control"
+                              name="process_response_inventory"
+                              rows="5"
+                              placeholder="Document the process/ response to compliance procedure"></textarea>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+
+                    <table
+                      class="table table-bordered table-hover table-striped align-middle shadow-sm rounded"
+                      id="resourcesTable">
+                      <thead class="table-primary text-center">
+                        <tr>
+                          <th>Document the walkthrough performed</th>
+                          <th>Any non-compliance with legislation identified?</th>
+                          <th>Hyperlink to non-compliance WP / exception</th>
+                        </tr>
+                      </thead>
+
+                      <tbody>
+                        <tr>
+                          <td>
+                            <textarea
+                              class="form-control"
+                              name="walkthrough_inventory"
+                              rows="3"
+                              placeholder="Describe the walkthrough performed"></textarea>
+                          </td>
+
+                          <td>
+                            <select class="form-select" name="non_compliance_inventory" required>
+                              <option value="">---- Select ----</option>
+                              <option value="Yes">Yes</option>
+                              <option value="No">No</option>
+                            </select>
+                          </td>
+
+                          <td>
+                            <input
+                              type="url"
+                              class="form-control"
+                              name="hyperlink_inventory"
+                              placeholder="Add hyperlink to WP / exception if applicable" />
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                    <div class="border rounded p-3 bg-white shadow-sm">
+                      <label>Inventory Inventory counts and reconciliation</label>
+                      <textarea
+                        class="form-control"
+                        name="walkthrough_inventory"
+                        rows="3"
+                        placeholder="Comment"></textarea>
+                    </div>
+                    <div class="text-end mt-4">
+                      <button type="submit" class="btn btn-primary">Save Inventory counts and reconciliation</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mb-4">
+                  <label class="form-label text-uppercase text-primary">
+                    Matters to prompt the auditor in documenting the Inventory valuation
+                  </label>
+                  <h5
+                  class="text-primary d-flex justify-content-between align-items-center"
+                  role="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#idpTableTA0077"
+                  aria-expanded="false"
+                  aria-controls="idpTableTA0077"
+                  style="cursor: pointer">
+                  E.) Process Flow: Inventory Valuation
+                  <i class="fas fa-chevron-down ms-2" id="idpTableTA0077"></i>
+                  </h5>
+                  <div class="border rounded p-3 bg-white shadow-sm">
+                    <div class="collapse" id="idpTableTA0077">
+                    <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                      1. Document the process to count and reconcile inventory
+                    </p>
+                    <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                      2. Consideration should be given to whether the process can continue further or be completed
+                      without entering information into a computerised system or using information that was created by
+                      a computerised system. If information needs to be entered into a computerised system, the
+                      controls (relating to input, process flow and output) relating to the computerised system also
+                      needs to be documented.
+                    </p>
+                    <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                      3. The auditor should consider the following matters when documenting the process which can
+                      either be done on a system or manually: Describe the process used by the entity to determine the
+                      quantity and value of raw materials, work in progress and finished goods. What method is used to
+                      value inventory; FIFO, WAC Describe the processes that are in place at the entity to ensure that
+                      inventory valuation is done accurately? What are the recognition and measurement requirements in
+                      terms of the financial reporting framework? How is compliance thereof ensured? How does the
+                      entity value inventory at year-end (determine lower of cost or net realisable value)?
+                    </p>
+
+                   </div>
+                    <br />
+                    <table
+                      class="table table-bordered table-hover table-striped align-middle shadow-sm rounded"
+                      id="resourcesTable">
+                      <h5>E.) Process Flow: Inventory Valuation</h5>
+                      <thead class="table-primary text-center">
+                        <tr>
+                          <th>Legislative Requirements</th>
+                          <th>Computerised System(s) used for this process</th>
+                          <th>Document the process/ response to compliance procedure</th>
+                        </tr>
+                      </thead>
+
+                      <tbody>
+                        <tr>
+                          <td>
+                            <textarea
+                              class="form-control"
+                              name="legislative_requirements_inventory"
+                              rows="4"
+                              placeholder="Document legislative requirements applicable to inventory recognition"></textarea>
+                          </td>
+
+                          <td>
+                            <textarea
+                              class="form-control"
+                              name="computerised_system_inventory"
+                              rows="3"
+                              placeholder="Document any computerised system(s) used for this process"></textarea>
+                          </td>
+
+                          <td>
+                            <textarea
+                              class="form-control"
+                              name="process_response_inventory"
+                              rows="5"
+                              placeholder="Document the process/ response to compliance procedure"></textarea>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+
+                    <table
+                      class="table table-bordered table-hover table-striped align-middle shadow-sm rounded"
+                      id="resourcesTable">
+                      <thead class="table-primary text-center">
+                        <tr>
+                          <th>Document the walkthrough performed</th>
+                          <th>Any non-compliance with legislation identified?</th>
+                          <th>Hyperlink to non-compliance WP / exception</th>
+                        </tr>
+                      </thead>
+
+                      <tbody>
+                        <tr>
+                          <td>
+                            <textarea
+                              class="form-control"
+                              name="walkthrough_inventory"
+                              rows="3"
+                              placeholder="Describe the walkthrough performed"></textarea>
+                          </td>
+
+                          <td>
+                            <select class="form-select" name="non_compliance_inventory" required>
+                              <option value="">---- Select ----</option>
+                              <option value="Yes">Yes</option>
+                              <option value="No">No</option>
+                            </select>
+                          </td>
+
+                          <td>
+                            <input
+                              type="url"
+                              class="form-control"
+                              name="hyperlink_inventory"
+                              placeholder="Add hyperlink to WP / exception if applicable" />
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                    <div class="border rounded p-3 bg-white shadow-sm">
+                      <label>Inventory Valuation Comment</label>
+                      <textarea
+                        class="form-control"
+                        name="walkthrough_inventory"
+                        rows="3"
+                        placeholder="Comment"></textarea>
+                    </div>
+                    <div class="text-end mt-4">
+                      <button type="submit" class="btn btn-primary">Save Inventory Valuation</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mb-4">
+                  <label class="form-label text-uppercase text-primary">
+                    Matters to prompt the auditor in documenting the Derecognition of assets
+                  </label>
+                  <h5
+                  class="text-primary d-flex justify-content-between align-items-center"
+                  role="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#idpTableTA0088"
+                  aria-expanded="false"
+                  aria-controls="idpTableTA0088"
+                  style="cursor: pointer">
+                  F.) Process Flow: Derecognition of assets
+                  <i class="fas fa-chevron-down ms-2" id="idpTableTA0088"></i>
+                  </h5>
+                  <div class="border rounded p-3 bg-white shadow-sm">
+                    <div class="collapse" id="idpTableTA0088">
+                      <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                        1. Document the process to derecognise inventory at the auditee
+                      </p>
+                      <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                        2. Consideration should be given to whether the process can continue further or be completed
+                        without entering information into a computerised system or using information that was created by
+                        a computerised system. If information needs to be entered into a computerised system, the
+                        controls (relating to input, process flow and output) relating to the computerised system also
+                        needs to be documented.
+                      </p>
+                      <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                        3. The auditor should consider the following matters when documenting the process which can
+                        either be done on a system or manually: What is the entity's policy for identifying and dealing
+                        with broken, damaged, stolen or scrapped capital assets? Describe the processes that are in
+                        place when the entity transfers inventory to another entity. Describe the controls that are in
+                        place over the issuance of inventory from stores to: - internal departments from internal
+                        requisitions - external customers from sales orders Does the entity distribute any inventory as
+                        part of its service delivery mandate? What controls are in place to ensure such distributions
+                        are authorised and accurately recorded?
+                      </p>
+
+                    </div>
+                    <br />
+                    <table
+                      class="table table-bordered table-hover table-striped align-middle shadow-sm rounded"
+                      id="resourcesTable">
+                      <h5>F.) Process Flow: Derecognition of assets</h5>
+                      <thead class="table-primary text-center">
+                        <tr>
+                          <th>Legislative Requirements</th>
+                          <th>Computerised System(s) used for this process</th>
+                          <th>Document the process/ response to compliance procedure</th>
+                        </tr>
+                      </thead>
+
+                      <tbody>
+                        <tr>
+                          <td>
+                            <textarea
+                              class="form-control"
+                              name="legislative_requirements_inventory"
+                              rows="4"
+                              placeholder="Document legislative requirements applicable to inventory recognition"></textarea>
+                          </td>
+
+                          <td>
+                            <textarea
+                              class="form-control"
+                              name="computerised_system_inventory"
+                              rows="3"
+                              placeholder="Document any computerised system(s) used for this process"></textarea>
+                          </td>
+
+                          <td>
+                            <textarea
+                              class="form-control"
+                              name="process_response_inventory"
+                              rows="5"
+                              placeholder="Document the process/ response to compliance procedure"></textarea>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+
+                    <table
+                      class="table table-bordered table-hover table-striped align-middle shadow-sm rounded"
+                      id="resourcesTable">
+                      <thead class="table-primary text-center">
+                        <tr>
+                          <th>Document the walkthrough performed</th>
+                          <th>Any non-compliance with legislation identified?</th>
+                          <th>Hyperlink to non-compliance WP / exception</th>
+                        </tr>
+                      </thead>
+
+                      <tbody>
+                        <tr>
+                          <td>
+                            <textarea
+                              class="form-control"
+                              name="walkthrough_inventory"
+                              rows="3"
+                              placeholder="Describe the walkthrough performed"></textarea>
+                          </td>
+
+                          <td>
+                            <select class="form-select" name="non_compliance_inventory" required>
+                              <option value="">---- Select ----</option>
+                              <option value="Yes">Yes</option>
+                              <option value="No">No</option>
+                            </select>
+                          </td>
+
+                          <td>
+                            <input
+                              type="url"
+                              class="form-control"
+                              name="hyperlink_inventory"
+                              placeholder="Add hyperlink to WP / exception if applicable" />
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                    <div class="border rounded p-3 bg-white shadow-sm">
+                      <label>Derecognition of assets Comment</label>
+                      <textarea
+                        class="form-control"
+                        name="walkthrough_inventory"
+                        rows="3"
+                        placeholder="Comment"></textarea>
+                    </div>
+                    <div class="text-end mt-4">
+                      <button type="submit" class="btn btn-primary">Save Derecognition of assets</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="tab-pane fade" id="correctiontesterrors">
+                
+                <!-- Correction test errors tab content -->
+                <div class="mb-5">
+                  <h3 class="form-label fw-semibold text-uppercase text-primary">
+                    Business cycle: Business cycle: Detection and Correction of Errors
+                  </h3>
+                  <div class="mb-4 p-3 bg-light border rounded shadow-sm">
+                    <h5 class="mb-0 text-primary">
+                      <i class="fas fa-file-alt me-2"></i>
+                      Audit Plan:
+                      <span class="fw-semibold text-dark">{{ senior_audit_record['Audit_Plan_Name'] }}</span>
+                    </h5>
+                  </div>
+
+                 
+
+                 
+                </div>
+
+                <div class="mb-4">
+                  <div class="mb-4">
+                    <label class="form-label text-uppercase text-primary">
+                      Matters to prompt the auditor in documenting the Inventory recognition
+                    </label>
+                    <h5
+                    class="text-primary d-flex justify-content-between align-items-center"
+                    role="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#idpTableTA0099"
+                    aria-expanded="false"
+                    aria-controls="idpTableTA0099"
+                    style="cursor: pointer">
+                    A). Process Flow: Detection of errors
+                    <i class="fas fa-chevron-down ms-2" id="idpTableTA0099"></i>
+                    </h5>
+                  
+                    <div class="border rounded p-3 bg-white shadow-sm">
+                      <div class="collapse" id="idpTableTA0099">
+                        <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                          1. Describe how are errors detected
+                        </p>
+                        <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                          2.Consideration should be given to whether the process can continue further or be completed
+                          without entering information into a computerised system or using information that was created
+                          by a computerised system. If information needs to be entered into a computerised system, the
+                          controls (relating to input, process flow and output) relating to the computerised system also
+                          needs to be documented.
+                        </p>
+                        <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                          3. The auditor should consider the following matters when documenting the process which can
+                          either be done on a system or manually: E.g. monitoring exception reports, reconciliations
+                          between subsystems and general ledgers Where subsystems are used, are they reconciled on a
+                          regular basis by an independent senior person?
+                        </p>
+
+                      </div>
+
+                      <br />
+                      <form method="POST" action="{{ url_for('Senior_Auditor_Dashboard_workflow_business_process', sub_category='Inventory and capital assets', sub_sub_category='Correction Test Errors Detection of Errors') }}">
+                        <input type="hidden" name="Audit_Plan_Name" value="{{ senior_audit_record['Audit_Plan_Name'] }}" />
+                        <input type="hidden" name="audit_id" value="{{ audit_id }}" />
+                        <div>
+                          <!-- Table 1 -->
+                          <table class="table table-bordered table-hover table-striped align-middle shadow-sm rounded">
+                            <thead class="table-primary text-center">
+                              <tr>
+                                <th>Legislative Requirements</th>
+                                <th>Computerised System(s) used for this process</th>
+                                <th>Document the process/ response to compliance procedure</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              <tr>
+                                <td>
+                                  <textarea class="form-control" name="legislative_requirements_inventory" rows="4"
+                                    placeholder="Document legislative requirements applicable to inventory recognition">{{ auditee_data_inventory.get('correction_test_errors', {}).get('Audit_Plan_Detection_of_errors_Legislative_Requirements') or '' }}</textarea>
+                                </td>
+                                <td>
+                                  <textarea class="form-control" name="computerised_system_inventory" rows="3"
+                                    placeholder="Document any computerised system(s) used for this process">{{ auditee_data_inventory.get('correction_test_errors', {}).get('Audit_Plan_Detection_of_errors_Computerised_System') or '' }}</textarea>
+                                </td>
+                                <td>
+                                  <textarea class="form-control" name="process_response_inventory" rows="5"
+                                    placeholder="Document the process/ response to compliance procedure">{{ auditee_data_inventory.get('correction_test_errors', {}).get('Audit_Plan_Detection_of_errors_Document_the_process') or '' }}</textarea>
+                                </td>
+                              </tr>
+                            </tbody>
+                          </table>
+                      
+                          <!-- Table 2 -->
+                          <table class="table table-bordered table-hover table-striped align-middle shadow-sm rounded">
+                            <thead class="table-primary text-center">
+                              <tr>
+                                <th>Document the walkthrough performed</th>
+                                <th>Any non-compliance with legislation identified?</th>
+                                <th>Hyperlink to non-compliance WP / exception</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              <tr>
+                                <td>
+                                  <textarea class="form-control" name="walkthrough_inventory" rows="3"
+                                    placeholder="Describe the walkthrough performed">{{ auditee_data_inventory.get('correction_test_errors', {}).get('Audit_Plan_Detection_of_errors_Document_the_walkthrough_performed') or '' }}</textarea>
+                                </td>
+                                <td>
+                                  <select class="form-select" name="non_compliance_inventory" required>
+                                    <option value="">---- Select ----</option>
+                                    <option value="Yes" {% if auditee_data_inventory.get('correction_test_errors', {}).get('Audit_Plan_Detection_of_errors_Any_non_compliance') == 'Yes' %}selected{% endif %}>Yes</option>
+                                    <option value="No" {% if auditee_data_inventory.get('correction_test_errors', {}).get('Audit_Plan_Detection_of_errors_Any_non_compliance') == 'No' %}selected{% endif %}>No</option>
+                                  </select>
+                                </td>
+                                <td>
+                                  <input type="text" class="form-control" name="hyperlink_inventory"
+                                    placeholder="Add hyperlink to WP / exception if applicable"
+                                    value="{{ auditee_data_inventory.get('correction_test_errors', {}).get('Audit_Plan_Detection_of_errors_Hyperlink_to_non_compliance_WP') or '' }}">
+                                </td>
+                              </tr>
+                            </tbody>
+                          </table>
+                      
+                          <!-- Comment Section -->
+                          <div class="border rounded p-3 bg-white shadow-sm">
+                            <label>Detection of errors Comment</label>
+                            <textarea class="form-control" name="detection_of_errors_comment" rows="3"
+                              placeholder="Write your comment here...">{{ auditee_data_inventory.get('correction_test_errors', {}).get('Audit_Plan_Detection_of_errors_comments') or '' }}</textarea>
+                          </div>
+                      
+                          <!-- Submit -->
+                          <div class="text-end mt-4">
+                            <button type="submit" class="btn btn-primary">Save | Detection of errors</button>
+                          </div>
+                        </div>
+                      </form>
+                      
+                    </div>
+                  </div>
+
+                  <div class="mb-4">
+                    <label class="form-label text-uppercase text-primary">
+                      Matters to prompt the auditor in documenting the Inventory recognition
+                    </label>
+                    <h5
+                    class="text-primary d-flex justify-content-between align-items-center"
+                    role="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#idpTableTA00100"
+                    aria-expanded="false"
+                    aria-controls="idpTableTA00100"
+                    style="cursor: pointer">
+                    B). Process Flow: Correction of errors
+                    <i class="fas fa-chevron-down ms-2" id="idpTableTA00100"></i>
+                    </h5>
+                    
+                    <div class="border rounded p-3 bg-white shadow-sm">
+                      <div class="collapse" id="idpTableTA00100">
+                        <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                          1. Document the process for correcting errors
+                        </p>
+                        <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                          2. Consideration should be given to whether the process can continue further or be completed
+                          without entering information into a computerised system or using information that was created
+                          by a computerised system. If information needs to be entered into a computerised system, the
+                          controls (relating to input, process flow and output) relating to the computerised system also
+                          needs to be documented.
+                        </p>
+                        <p class="mb-0 text-justify text-dark" style="line-height: 1.6">
+                          3. The auditor should consider the following matters when documenting the process which can
+                          either be done on a system or manually: How does the auditee ensure that only authorised
+                          personnel pass correcting journal entries? Are the following done before the journal entry is
+                          passed:
+                        </p>
+                        <ul>
+                          <li>Correcting journal entries are prepared based on supporting information.</li>
+                          <li>
+                            The correcting journal and the supporting information are presented to the person who
+                            authorises the correction to be made.
+                          </li>
+                        </ul>
+                        <p>Is the journal entry processed agreed to the actual approved journal entry?</p>
+
+                      </div>
+
+                      <br />
+                      <form method="POST" action="{{ url_for('Senior_Auditor_Dashboard_workflow_business_process', sub_category='Inventory and capital assets', sub_sub_category='Correction Test Errors Correction Test Errors') }}">
+                        <input type="hidden" name="Audit_Plan_Name" value="{{ senior_audit_record['Audit_Plan_Name'] }}" />
+                        <input type="hidden" name="audit_id" value="{{ audit_id }}" />
+                      
+                        <div>
+                          <!-- Table 1 -->
+                          <table class="table table-bordered table-hover table-striped align-middle shadow-sm rounded" id="resourcesTable">
+                            <thead class="table-primary text-center">
+                              <tr>
+                                <th>Legislative Requirements</th>
+                                <th>Computerised System(s) used for this process</th>
+                                <th>Document the process/ response to compliance procedure</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              <tr>
+                                <td>
+                                  <textarea class="form-control" name="legislative_requirements_inventory" rows="4"
+                                    placeholder="Document legislative requirements applicable to inventory recognition">{{ auditee_data_inventory.get('correction_test_errors', {}).get('Audit_Plan_Correction_of_errors_Legislative_Requirements') or '' }}</textarea>
+                                </td>
+                                <td>
+                                  <textarea class="form-control" name="computerised_system_inventory" rows="3"
+                                    placeholder="Document any computerised system(s) used for this process">{{ auditee_data_inventory.get('correction_test_errors', {}).get('Audit_Plan_Correction_of_errors_Computerised_System') or '' }}</textarea>
+                                </td>
+                                <td>
+                                  <textarea class="form-control" name="process_response_inventory" rows="5"
+                                    placeholder="Document the process/ response to compliance procedure">{{ auditee_data_inventory.get('correction_test_errors', {}).get('Audit_Plan_Correction_of_errors_Document_the_process') or '' }}</textarea>
+                                </td>
+                              </tr>
+                            </tbody>
+                          </table>
+                      
+                          <!-- Table 2 -->
+                          <table class="table table-bordered table-hover table-striped align-middle shadow-sm rounded" id="resourcesTable">
+                            <thead class="table-primary text-center">
+                              <tr>
+                                <th>Document the walkthrough performed</th>
+                                <th>Any non-compliance with legislation identified?</th>
+                                <th>Hyperlink to non-compliance WP / exception</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              <tr>
+                                <td>
+                                  <textarea class="form-control" name="walkthrough_inventory" rows="3"
+                                    placeholder="Describe the walkthrough performed">{{ auditee_data_inventory.get('correction_test_errors', {}).get('Audit_Plan_Correction_of_errors_Document_the_walkthrough_performed') or '' }}</textarea>
+                                </td>
+                                <td>
+                                  <select class="form-select" name="non_compliance_inventory" required>
+                                    <option value="">---- Select ----</option>
+                                    <option value="Yes" {% if auditee_data_inventory.get('correction_test_errors', {}).get('Audit_Plan_Correction_of_errors_Any_non_compliance') == 'Yes' %}selected{% endif %}>Yes</option>
+                                    <option value="No" {% if auditee_data_inventory.get('correction_test_errors', {}).get('Audit_Plan_Correction_of_errors_Any_non_compliance') == 'No' %}selected{% endif %}>No</option>
+                                  </select>
+                                </td>
+                                <td>
+                                  <input type="text" class="form-control" name="hyperlink_inventory"
+                                    placeholder="Add hyperlink to WP / exception if applicable"
+                                    value="{{ auditee_data_inventory.get('correction_test_errors', {}).get('Audit_Plan_Correction_of_errors_Hyperlink_to_non_compliance_WP') or '' }}" />
+                                </td>
+                              </tr>
+                            </tbody>
+                          </table>
+                      
+                          <!-- Comment Section -->
+                          <div class="border rounded p-3 bg-white shadow-sm">
+                            <label>Correction of errors Comment</label>
+                            <textarea class="form-control" name="correction_of_errors_comment" rows="3"
+                              placeholder="Write your comment here...">{{ auditee_data_inventory.get('correction_test_errors', {}).get('Audit_Plan_Correction_of_errors_comments') or '' }}</textarea>
+                          </div>
+                      
+                          <!-- Submit Button -->
+                          <div class="text-end mt-4">
+                            <button type="submit" class="btn btn-primary">Save | Correction of errors</button>
+                          </div>
+                        </div>
+                      </form>
+                      
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+
+
+
+
+            </div>
+
+          </div>
+
+            {% endif %}

@@ -1,0 +1,107 @@
+USE [AuditPlanningDatabase]
+GO
+
+INSERT INTO [dbo].[Reporting_Main_Folder]
+           ([Main_Folder_Name])
+     VALUES
+          ('Reporting Main Folder 1'),
+
+
+
+
+
+		  ('Reporting Main Folder 1'),
+
+
+
+
+
+		  ('Reporting Main Folder 1'),
+
+
+
+
+
+		  ('Reporting Main Folder 2');
+GO
+
+
+
+
+
+
+
+
+
+
+USE [AuditPlanningDatabase]
+GO
+
+INSERT INTO [dbo].[Reporting_SUb_Folders]
+           ([Main_Folder_Name]
+           ,[Reporting_SUb_Folder_1]
+           ,[Reporting_SUb_Folder_2]
+           ,[Reporting_SUb_Folder_3])
+     VALUES
+           ('Reporting Main Folder 1','Reporting Revenue','Reporting Exchange Revenue','Reporting RE - Services charges – Electricity'),
+		   ('Reporting Main Folder 1','Reporting Revenue','Reporting Exchange Revenue','Reporting RE - Services charges – Waste management'),
+		   ('Reporting Main Folder 1','Reporting Revenue','Reporting Exchange Revenue','Reporting RE - Services charges – Water'),
+		   ('Reporting Main Folder 1','Reporting Revenue','Reporting Exchange Revenue','Reporting RE - Sales of goods and rendering of services'),
+		   ('Reporting Main Folder 1','Reporting Revenue','Reporting Exchange Revenue','Reporting RE - Interest earned from receivables'),
+
+
+		   ('Reporting Main Folder 1','Reporting Revenue','Reporting Non-exchange Revenue','Reporting NRE - Property rates'),
+		   ('Reporting Main Folder 1','Reporting Revenue','Reporting Non-exchange Revenue','Reporting NRE - Transfers and subsidies'),
+		   ('Reporting Main Folder 1','Reporting Revenue','Reporting Non-exchange Revenue','Reporting NRE - Interest earned from receivables'),
+
+
+		   ('Reporting Main Folder 1','Reporting Expenditure','Reporting Employee related cost','Reporting ERC - Employee related cost'),
+		   ('Reporting Main Folder 1','Reporting Expenditure','Reporting Remuneration of councillors ','Reporting RMC - Remuneration of councillors '),
+		   ('Reporting Main Folder 1','Reporting Expenditure','Reporting Bad Debts Written Off ','Reporting DBWO - Bad Debts Written Off '),
+		   ('Reporting Main Folder 1','Reporting Expenditure','Reporting Debt impairment ','Reporting DI - Debt impairment '),
+		   ('Reporting Main Folder 1','Reporting Expenditure','Reporting Depreciation and amortisation ',' - Depreciation and amortisation '),
+		   ('Reporting Main Folder 1','Reporting Expenditure','Reporting Finance costs','Reporting FC - Finance costs'),
+		   ('Reporting Main Folder 1','Reporting Expenditure','Reporting Bulk purchases ','Reporting BP - Bulk purchases '),
+		   ('Reporting Main Folder 1','Reporting Expenditure','Reporting Inventory consumed ','Reporting IC - Inventory consumed '),
+		   ('Reporting Main Folder 1','Reporting Expenditure','Reporting Contracted services ','Reporting IC - Contracted services '),
+		   ('Reporting Main Folder 1','Reporting Expenditure','Reporting Government grants and subsidies ','Reporting GGS - Government grants and subsidies '),
+		   ('Reporting Main Folder 1','Reporting Expenditure','Reporting Operational cost','Reporting E - Operational cost'),
+		   
+		   
+		   ------
+
+		   ('Reporting Main Folder 2','Reporting Assets','Reporting Current Assets','Reporting CA - Cash nd cash equivalent'),
+		   ('Reporting Main Folder 2','Reporting Assets','Reporting Current Assets','Reporting CA - Trade and other receivables exchange'),
+		   ('Reporting Main Folder 2','Reporting Assets','Reporting Current Assets','Reporting CA - Trade and other receivables from non exchange'),
+		   ('Reporting Main Folder 2','Reporting Assets','Reporting Current Assets','Reporting CA - Inventory'),
+
+		   ('Reporting Main Folder 2','Reporting Assets','Reporting Non-current Assets','Reporting NCA - Investments'),
+		   ('Reporting Main Folder 2','Reporting Assets','Reporting Non-current Assets','Reporting NCA - Investment property'),
+		   ('Reporting Main Folder 2','Reporting Assets','Reporting Non-current Assets','Reporting NCA - Property, plant and equipment'),
+		   ('Reporting Main Folder 2','Reporting Assets','Reporting Non-current Assets','Reporting NCA - Heritage assets'),
+
+
+		   ('Reporting Main Folder 2','Reporting Liabilities','Reporting Current Liabilities','Reporting CL - Bank overdraft'),
+		   ('Reporting Main Folder 2n','Reporting Liabilities','Reporting Current Liabilities','Reporting CL - Consumer deposits'),
+		   ('Reporting Main Folder 2','Reporting Liabilities','Reporting Current Liabilities','Reporting CL - Trade and other payables from exchange transaction'),
+		   ('Reporting Main Folder 2','Reporting Liabilities','Reporting Current Liabilities','Reporting CL - provisions'),
+
+
+		   ('Reporting Main Folder 2','Reporting Liabilities','Reporting Non-current liabilities','Reporting NCL - Non-current liabilities'),
+		   ('Reporting Main Folder 2','Reporting Liabilities','Reporting Non-current liabilities','Reporting NCL - Provisions'),
+		   ('Reporting Main Folder 2','Reporting Liabilities','Reporting Non-current liabilities','Reporting NCL - long term trade and other lioabilities'),
+		   -------
+
+		   ('Reporting Main Folder 3','Reporting Unauthorised Expenditure','Unauthorised Expenditure','Reporting UE - Unauthorised Expenditure'),
+		   ('Reporting Main Folder 3','Reporting Irregular expenditure','Irregular expenditure','Reporting IE - Irregular expenditure'),
+		   ('Reporting Main Folder 3','Reporting Fruitless and wasteful expenditure','Reporting Fruitless and wasteful expenditure','FWE - Fruitless and wasteful expenditure'),
+		   ('Reporting Main Folder 3','Reporting Related Parties','Reporting Related Parties','Reporting RP - Related Parties'),
+		   ('Reporting Main Folder 3','Reporting Commitments','Reporting Commitments','Reporting C - NCL - Commitments'),
+
+		   -------
+		   ('Reporting Main Folder 4','Reporting Supply Chain Management','Reporting Supply Chain Management','Reporting C - SCM- Supply Chain Management');
+
+
+GO
+
+

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Audit Planning Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet" />
+    <link href="{{ url_for('static', filename='CSS/styles.css') }}" rel="stylesheet" />
+  </head>
+
+  <body>
+    <!-- Sidebar -->
+    <div class="sidebar d-flex flex-column justify-content-between bg-dark text-white">
+      <!-- Top Navigation -->
+      <div>
+        <!-- Logo -->
+        <div class="text-center mb-4">
+          <img src="static/IMAGES/logo.JPG" alt="Logo" class="img-fluid" style="max-height: 50px" />
+        </div>
+
+        <!-- Main Navigation -->
+        <nav class="nav flex-column">
+          <a class="nav-link text-white active" href="{{ url_for('Chief_Executive_Officer_Dashboard') }}">
+            <i class="fas fa-home me-2"></i>
+            Home
+          </a>
+
+          <a
+            class="nav-link text-white"
+            href="{{ url_for('ChiefAuditExecutive_Dashboard_view_all_uploaded_documents') }}">
+            <i class="fas fa-calendar-check me-2"></i>
+            View Uploaded Planning Documents
+          </a>
+
+          <a class="nav-link text-white" href="{{url_for('ChiefAuditExecutive_execution')}}">
+            <i class="fas fa-clipboard-check me-2"></i>
+            Execution
+          </a>
+            <a class="nav-link text-white" href="">
+            <i class="fas fa-file-alt me-2"></i>
+            Reporting
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Navigation -->
+      <div>
+        <hr class="border-secondary" />
+
+        <!-- Settings and Admin Links -->
+        <nav class="nav flex-column px-1 mb-3">
+          <a class="nav-link text-white" href="{{ url_for('Chief_Executive_Officer_Dashboard_user_Management') }}">
+            <i class="fas fa-users me-2"></i>
+            User Management
+          </a>
+          <a
+            class="nav-link text-white position-relative"
+            href="{{ url_for('Chief_Executive_Officer_Dashboard_Announcement') }}">
+            <i class="fas fa-bullhorn me-2"></i>
+            Announcements {% if unread_announcement_count > 0 %}
+            <span class="position-absolute top-0 end-0 translate-middle badge rounded-pill bg-danger">
+              {{ unread_announcement_count }}
+            </span>
+            {% endif %}
+          </a>
+          <a class="nav-link text-white" href="{{ url_for('Chief_Executive_Officer_Dashboard_Settings') }}">
+            <i class="fas fa-cog me-2"></i>
+            Settings
+          </a>
+        </nav>
+
+        <!-- User Profile and Logout -->
+        <div class="sidebar-footer mt-auto px-3 py-4 border-top">
+          <div class="d-flex align-items-center mb-2">
+            <img
+              src="{{ user_profile['profile_picture'] or url_for('static', filename='IMAGES/default_profile.jpg') }}"
+              alt="User"
+              class="rounded-circle me-2 border border-light"
+              style="width: 40px; height: 40px; object-fit: cover" />
+            <div>
+              <div class="fw-semibold text-white">{{ user_profile['full_name'] }}</div>
+              <small class="text-muted">{{ user_profile['account_type'] }}</small>
+            </div>
+          </div>
+
+          <a
+            href="{{ url_for('logout') }}"
+            class="btn btn-outline-light w-100 d-flex align-items-center justify-content-center gap-2">
+            <i class="fas fa-sign-out-alt"></i>
+            Log Out
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content px-4 py-4">
+      <h4 class="fw-bold mb-4">Risk Register Overview</h4>
+      <p class="text-muted mb-4">
+        This register outlines key risks identified, their ratings, ownership, and mitigation actions.
+      </p>
+
+      <div class="table-responsive">
+        <table class="table table-bordered table-hover table-sm text-nowrap align-middle">
+          <thead class="table-dark">
+            <tr>
+              <th>Risk #</th>
+              <th>Risk Factor</th>
+              <th>AFS</th>
+              <th>APP/O</th>
+              <th>Compliance</th>
+              <th>Assertions</th>
+              <th>Root Cause</th>
+              <th>Impact</th>
+              <th>Likelihood</th>
+              <th>Risk Outcome</th>
+              <th>Risk Rating</th>
+              <th>Existing Controls</th>
+              <th>Control Effectiveness</th>
+              <th>Risk Owner</th>
+              <th>Mitigating Actions</th>
+              <th>Target Date</th>
+              <th>Status</th>
+              <th>Conclusion (Audit/PMOT)</th>
+              <th>Comment</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>Theft or misuse of municipal resources</td>
+              <td>✓</td>
+              <td>✓</td>
+              <td>✓</td>
+              <td>Existence</td>
+              <td>Weak access controls</td>
+              <td>5</td>
+              <td>2</td>
+              <td>10</td>
+              <td><span class="badge bg-warning text-dark">Medium</span></td>
+              <td>Segregation of duties</td>
+              <td>Moderate</td>
+              <td>Finance Manager</td>
+              <td>Implement new asset register</td>
+              <td>2025-07-31</td>
+              <td><span class="text-success">Ongoing</span></td>
+              <td class="fw-bold text-primary">Yes</td>
+              <td>Monitored quarterly</td>
+            </tr>
+            <!-- Repeat rows as needed -->
+          </tbody>
+        </table>
+      </div>
+
+      <div class="alert alert-info mt-4">
+        <strong>Note:</strong>
+        This view is read-only. For changes or additions, contact the assigned Risk Officer or Internal Auditor.
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

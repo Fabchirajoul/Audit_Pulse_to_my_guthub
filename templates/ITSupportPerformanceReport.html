@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Audit Planning Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet" />
+    <link href="{{ url_for('static', filename='CSS/styles.css') }}" rel="stylesheet" />
+  </head>
+
+  <body>
+    <!-- Sidebar -->
+    <div class="sidebar d-flex flex-column justify-content-between bg-dark text-white">
+      <!-- Top Navigation -->
+      <div>
+        <!-- Logo -->
+        <div class="text-center mb-4">
+          <img src="static/IMAGES/logo.JPG" alt="Logo" class="img-fluid" style="max-height: 50px" />
+        </div>
+
+        <!-- Main Navigation -->
+        <nav class="nav flex-column">
+          <a class="nav-link text-white active" href="{{ url_for('IT_Support_Dashboard') }}">
+            <i class="fas fa-home me-2"></i>
+            Home
+          </a>
+          <a class="nav-link text-white" href="{{ url_for('IT_Support_Dashboard_performance_report') }}">
+            <i class="fas fa-calendar-check me-2"></i>
+            Performance Report
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Navigation -->
+      <div>
+        <hr class="border-secondary" />
+
+        <!-- Settings and Admin Links -->
+        <nav class="nav flex-column px-1 mb-3">
+          <a class="nav-link text-white" href="{{ url_for('IT_Support_Dashboard_User_Management') }}">
+            <i class="fas fa-users me-2"></i>
+            User Management
+          </a>
+          <a class="nav-link text-white position-relative" href="{{ url_for('IT_Support_Dashboard_Announcement') }}">
+            <i class="fas fa-bullhorn me-2"></i>
+            Announcements {% if unread_announcement_count > 0 %}
+            <span class="position-absolute top-0 end-0 translate-middle badge rounded-pill bg-danger">
+              {{ unread_announcement_count }}
+            </span>
+            {% endif %}
+          </a>
+        </nav>
+
+        <!-- User Profile and Logout -->
+        <div class="sidebar-footer mt-auto px-3 py-4 border-top">
+          <div class="d-flex align-items-center mb-2">
+            <img
+              src="{{ user_profile['profile_picture'] or url_for('static', filename='IMAGES/default_profile.jpg') }}"
+              alt="User"
+              class="rounded-circle me-2 border border-light"
+              style="width: 40px; height: 40px; object-fit: cover" />
+            <div>
+              <div class="fw-semibold text-white">{{ user_profile['full_name'] }}</div>
+              <small class="text-muted">{{ user_profile['account_type'] }}</small>
+            </div>
+          </div>
+
+          <a
+            href="{{ url_for('logout') }}"
+            class="btn btn-outline-light w-100 d-flex align-items-center justify-content-center gap-2">
+            <i class="fas fa-sign-out-alt"></i>
+            Log Out
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+
+    <div class="main-content">
+      <!-- System Usage & Performance Report Section -->
+      <div class="bg-white p-4 rounded shadow-sm mb-4">
+        <h6 class="fw-bold mb-3 text-success">
+          <i class="fas fa-chart-line me-2"></i>
+          System Usage & Performance Reports
+        </h6>
+
+        <!-- Filter Form -->
+        <form class="row g-3 align-items-end">
+          <div class="col-md-4">
+            <label class="form-label small fw-semibold">Select Report Type</label>
+            <select class="form-select" name="reportType">
+              <option>User Activity Summary</option>
+              <option>Audit Execution Logs</option>
+              <option>System Load & Performance</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label small fw-semibold">From</label>
+            <input type="date" class="form-control" name="fromDate" />
+          </div>
+          <div class="col-md-3">
+            <label class="form-label small fw-semibold">To</label>
+            <input type="date" class="form-control" name="toDate" />
+          </div>
+          <div class="col-md-2 d-flex">
+            <button type="submit" class="btn btn-outline-primary w-100">
+              <i class="fas fa-file-download me-1"></i>
+              Download Report
+            </button>
+          </div>
+        </form>
+
+        <!-- Divider -->
+        <hr class="my-4" />
+
+        <!-- Detailed Report Table -->
+        <h6 class="fw-semibold mb-3">Report Details</h6>
+        <div class="table-responsive">
+          <table class="table table-bordered table-striped small align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>Date</th>
+                <th>User</th>
+                <th>Activity</th>
+                <th>Duration</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>2025-05-08</td>
+                <td>andile.mncube@auditpulse.com</td>
+                <td>Reviewed Audit Template</td>
+                <td>15 mins</td>
+                <td><span class="badge bg-success">Completed</span></td>
+              </tr>
+              <tr>
+                <td>2025-05-07</td>
+                <td>sizwe.mboni@auditpulse.com</td>
+                <td>Logged into dashboard</td>
+                <td>5 mins</td>
+                <td><span class="badge bg-secondary">Viewed</span></td>
+              </tr>
+              <tr>
+                <td>2025-05-06</td>
+                <td>nomsa.ndlovu@auditpulse.com</td>
+                <td>Exported System Report</td>
+                <td>2 mins</td>
+                <td><span class="badge bg-primary">Downloaded</span></td>
+              </tr>
+              <!-- Add more rows dynamically from the backend -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

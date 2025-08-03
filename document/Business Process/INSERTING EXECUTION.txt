@@ -1,0 +1,105 @@
+USE [AuditPlanningDatabase]
+GO
+
+INSERT INTO [dbo].[Execution_Main_Folder]
+           ([Main_Folder_Name])
+     VALUES
+          ('Statement of financial performance'),
+
+
+
+
+
+		  ('SStatement of financial Position'),
+
+
+
+
+
+		  ('Disclosure'),
+
+
+
+
+
+		  ('Compliance');
+GO
+
+
+
+
+
+
+
+
+
+
+USE [AuditPlanningDatabase]
+GO
+
+INSERT INTO [dbo].[Execution_SUb_Folders]
+           ([Main_Folder_Name]
+           ,[Execution_SUb_Folder_1]
+           ,[Execution_SUb_Folder_2]
+           ,[Execution_SUb_Folder_3])
+     VALUES
+           ('Statement of financial performance','Revenue','Exchange Revenue','RE - Services charges – Electricity'),
+		   ('Statement of financial performance','Revenue','Exchange Revenue','RE - Services charges – Waste management'),
+		   ('Statement of financial performance','Revenue','Exchange Revenue','RE - Services charges – Water'),
+		   ('Statement of financial performance','Revenue','Exchange Revenue','RE - Sales of goods and rendering of services'),
+		   ('Statement of financial performance','Revenue','Exchange Revenue','RE - Interest earned from receivables'),
+
+
+		   ('Statement of financial performance','Revenue','Non-exchange Revenue','NRE - Property rates'),
+		   ('Statement of financial performance','Revenue','Non-exchange Revenue','NRE - Transfers and subsidies'),
+		   ('Statement of financial performance','Revenue','Non-exchange Revenue','NRE - Interest earned from receivables'),
+
+
+		   ('Statement of financial performance','Expenditure','Employee related cost','ERC - Employee related cost'),
+		   ('Statement of financial performance','Expenditure','Remuneration of councillors ','RMC - Remuneration of councillors '),
+		   ('Statement of financial performance','Expenditure','Bad Debts Written Off ','DBWO - Bad Debts Written Off '),
+		   ('Statement of financial performance','Expenditure','Debt impairment ','DI - Debt impairment '),
+		   ('Statement of financial performance','Expenditure','Depreciation and amortisation ',' - Depreciation and amortisation '),
+		   ('Statement of financial performance','Expenditure','Finance costs','FC - Finance costs'),
+		   ('Statement of financial performance','Expenditure','Bulk purchases ','BP - Bulk purchases '),
+		   ('Statement of financial performance','Expenditure','Inventory consumed ','IC - Inventory consumed '),
+		   ('Statement of financial performance','Expenditure','Contracted services ','IC - Contracted services '),
+		   ('Statement of financial performance','Expenditure','Government grants and subsidies ','GGS - Government grants and subsidies '),
+		   ('Statement of financial performance','Expenditure','Operational cost','E - Operational cost'),
+
+
+		   ('Statement of financial Position','Assets','Current Assets','CA - Cash nd cash equivalent'),
+		   ('Statement of financial Position','Assets','Current Assets','CA - Trade and other receivables exchange'),
+		   ('Statement of financial Position','Assets','Current Assets','CA - Trade and other receivables from non exchange'),
+		   ('Statement of financial Position','Assets','Current Assets','CA - Inventory'),
+
+		   ('Statement of financial Position','Assets','Non-current Assets','NCA - Investments'),
+		   ('Statement of financial Position','Assets','Non-current Assets','NCA - Investment property'),
+		   ('Statement of financial Position','Assets','Non-current Assets','NCA - Property, plant and equipment'),
+		   ('Statement of financial Position','Assets','Non-current Assets','NCA - Heritage assets'),
+
+
+		   ('Statement of financial Position','Liabilities','Current Liabilities','CL - Bank overdraft'),
+		   ('Statement of financial Position','Liabilities','Current Liabilities','CL - Consumer deposits'),
+		   ('Statement of financial Position','Liabilities','Current Liabilities','CL - Trade and other payables from exchange transaction'),
+		   ('Statement of financial Position','Liabilities','Current Liabilities','CL - provisions'),
+
+
+		   ('Statement of financial Position','Liabilities','Non-current liabilities','NCL - Non-current liabilities'),
+		   ('Statement of financial Position','Liabilities','Non-current liabilities','NCL - Provisions'),
+		   ('Statement of financial Position','Liabilities','Non-current liabilities','NCL - long term trade and other lioabilities'),
+
+
+		   ('Disclosure','Unauthorised Expenditure','Unauthorised Expenditure','UE - Unauthorised Expenditure'),
+		   ('Disclosure','Irregular expenditure','Irregular expenditure','IE - Irregular expenditure'),
+		   ('Disclosure','Fruitless and wasteful expenditure','Fruitless and wasteful expenditure','FWE - Fruitless and wasteful expenditure'),
+		   ('Disclosure','Related Parties','Related Parties','RP - Related Parties'),
+		   ('Disclosure','Commitments','Commitments','C - NCL - Commitments'),
+
+
+		   ('Compliance','Supply Chain Management','Supply Chain Management','C - SCM- Supply Chain Management');
+
+
+GO
+
+

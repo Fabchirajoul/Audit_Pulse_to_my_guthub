@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Audit Planning Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet" />
+    <link href="{{ url_for('static', filename='CSS/styles.css') }}" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+     <script src="/static/JS/minutes.js"></script>
+    <!-- <script src="/static/JS/assessment_and_response.js"></script>-->
+    <script src="{{ url_for('static', filename='JS/Risk_assessment_per_assertion.js') }}"></script>
+      <script src="/static/JS/evaluation_of_internal_controls.js"></script>
+
+  </head>
+
+  <body>
+    <!-- Sidebar -->
+    <div class="sidebar d-flex flex-column justify-content-between bg-dark text-white">
+      <!-- Top Navigation -->
+      <div>
+        <!-- Logo -->
+        <div class="text-center mb-4">
+          <img src="static/IMAGES/logo.JPG" alt="Logo" class="img-fluid" style="max-height: 50px" />
+        </div>
+
+        <!-- Main Navigation -->
+        <nav class="nav flex-column">
+          <a class="nav-link text-white active" href="{{ url_for('Senior_Auditor_Dashboard') }}">
+            <i class="fas fa-home me-2"></i>
+            Home
+          </a>
+
+          <a class="nav-link text-white" href="Senior_Auditor_Dashboard_view_all_uploaded_documents">
+            <i class="fas fa-calendar-check me-2"></i>
+            View Uploaded Planning Templates
+          </a>
+           <a class="nav-link text-white" href="{{ url_for('Senior_audit_Manager_Dashboard_execution') }}">
+            <i class="fas fa-calendar-check me-2"></i>
+            Execution
+          </a>
+          <a class="nav-link text-white" href="">
+            <i class="fas fa-calendar-check me-2"></i>
+            Reporting
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Navigation -->
+      <div>
+        <hr class="border-secondary" />
+
+        <!-- Settings and Admin Links -->
+        <nav class="nav flex-column px-1 mb-3">
+          <a
+            class="nav-link text-white position-relative"
+            href="{{ url_for('Senior_Auditor_Dashboard_Announcement') }}">
+            <i class="fas fa-bullhorn me-2"></i>
+            Announcements {% if unread_announcement_count > 0 %}
+            <span class="position-absolute top-0 end-0 translate-middle badge rounded-pill bg-danger">
+              {{ unread_announcement_count }}
+            </span>
+            {% endif %}
+          </a>
+          <a class="nav-link text-white" href="{{ url_for('Senior_Auditor_Dashboard_Settings') }}">
+            <i class="fas fa-cog me-2"></i>
+            Settings
+          </a>
+        </nav>
+
+        <!-- User Profile and Logout -->
+        <div class="sidebar-footer mt-auto px-3 py-4 border-top">
+          <div class="d-flex align-items-center mb-2">
+            <img
+              src="{{ user_profile['profile_picture'] or url_for('static', filename='IMAGES/default_profile.jpg') }}"
+              alt="User"
+              class="rounded-circle me-2 border border-light"
+              style="width: 40px; height: 40px; object-fit: cover" />
+            <div>
+              <div class="fw-semibold text-white">{{ user_profile['full_name'] }}</div>
+              <small class="text-muted">{{ user_profile['account_type'] }}</small>
+            </div>
+          </div>
+
+          <a
+            href="{{ url_for('logout') }}"
+            class="btn btn-outline-light w-100 d-flex align-items-center justify-content-center gap-2">
+            <i class="fas fa-sign-out-alt"></i>
+            Log Out
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <!-- Page Header -->
+      <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap">
+        <div class="mb-4 page-header">
+          <h3 class="fw-bold mb-2">SENIOR AUDIT MANAGER DASHBOARD | WORKFLOW | Risk Assessment and Response</h3>
+          <p class="text-muted mb-0">Senior Audit Manager</p>
+        </div>
+      </div>
+
+      <!-- Tabs for Audit Manager Workflow Steps 5–8 -->
+      <div class="bg-white p-4 rounded shadow-sm mb-4">
+        <div class="mb-3">
+  <a href="{{ url_for('Senior_Auditor_Dashboard_workflow', audit_id=audit_id) }}" class="btn btn-outline-primary">
+  <i class="fas fa-arrow-left me-2"></i> Back
+</a>
+
+
+        </div>
+
+        <h6 class="fw-bold mb-4">
+          <i class="fas fa-briefcase me-2 text-primary"></i>
+          Senior Auditor Workflow
+        </h6>
+
+
+
+
+
+
+        <div class="tab-content" id="seniorTabsContent">
+              <ul class="nav nav-tabs mb-3" id="seniorTabs" role="tablist">
+                        
+
+                        <li class="nav-item">
+                          <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#test">Conduct Tests</button>
+                        </li>
+                        
+                       
+                        <li class="nav-item">
+                          <button class="nav-link" data-bs-toggle="tab" data-bs-target="#progress">Guidance Notes</button>
+                        </li>
+                        <li class="nav-item">
+                          <button class="nav-link" data-bs-toggle="tab" data-bs-target="#exceptions">Cover | Assessment Outcome</button>
+                        </li>
+                     
+                       
+              </ul>
+          <!-- Audit Scope -->
+         
+
+          <!-- Conduct Tests -->
+
+          <div class="tab-pane fade show active" id="test">
+            <!--This form will is for the Risk-Based Audit Planning-->
+
+            <!--This conduct is for the minutes and meeting report-->
+        
+
+ <form
+            method="post"
+            action="{{ url_for('Senior_Auditor_Dashboard_workflow_risk_assessment_and_response', audit_id=audit_id, sub_category='Risk assessment per assertion') }}"
+            >
+                  <!-- Hidden Inputs -->
+                  <input type="hidden" name="Audit_Plan_Name" value="{{ senior_audit_record['Audit_Plan_Name'] }}" />
+                  <input type="hidden" name="audit_id" value="{{ audit_id }}" />
+
+                  <div class="mb-4 p-3 bg-light border rounded shadow-sm">
+                    <h5 class="mb-0 text-primary">
+                      <i class="fas fa-file-alt me-2"></i>
+                      Audit Plan:
+                      <span class="fw-semibold text-dark">{{ senior_audit_record['Audit_Plan_Name'] }}</span>
+                    </h5>
+                  </div>
+                  <div class="row g-3">
+                    <div class="col-md-12">
+                      <label class="form-label small fw-semibold">Risk assessment and response</label>
+                      <input type="text" name="Risk_assessment_and_response"
+                        class="form-control" placeholder="Risk assessment and response"
+                        value="{{ data.assertion['Audit_Planning_Risk_assessment_and_response'] if data and data.assertion and 'Audit_Planning_Risk_assessment_and_response' in data.assertion else '' }}"
+                        required>
+                    </div>
+                  
+                    <div class="col-md-6">
+                      <label class="form-label small fw-semibold">Auditee:</label>
+                      <input type="text" name="Auditee" class="form-control" placeholder="Auditee"
+                        value="{{ data.assertion['Audit_Planning_Auditee'] if data and data.assertion and 'Audit_Planning_Auditee' in data.assertion else '' }}"
+                        required>
+                    </div>
+                  
+                    <div class="col-md-6">
+                      <label class="form-label small fw-semibold">Period-end:</label>
+                      <input type="text" name="Period_end" class="form-control" placeholder="Period-end"
+                        value="{{ data.assertion['Audit_Planning_Period_End'] if data and data.assertion and 'Audit_Planning_Period_End' in data.assertion else '' }}"
+                        required>
+                    </div>
+                  
+                    <div class="col-md-6">
+                      <label class="form-label small fw-semibold">Date:</label>
+                      <input type="date" name="Date" class="form-control"
+                        value="{{ data.assertion['Audit_Planning_date'].strftime('%Y-%m-%d') if data and data.assertion and data.assertion['Audit_Planning_date'] else '' }}"
+                        required>
+                    </div>
+                  
+                    <div class="col-md-6">
+                      <label class="form-label small fw-semibold">W/P reference:</label>
+                      <input type="text" name="W/P_reference" class="form-control" placeholder="W/P reference"
+                        value="{{ data.assertion['Audit_Planning_W_P_Reference'] if data and data.assertion and 'Audit_Planning_W_P_Reference' in data.assertion else '' }}"
+                        required>
+                    </div>
+                  </div>
+                  
+
+                <br><br>
+                      <!-- Risk Assessment Section -->
+                <div class="mb-4">
+                <label class="form-label fw-semibold">Risk assessment per assertion</label>
+                <table class="table table-bordered" id="riskAssessmentTable">
+
+                  <thead class="table-light">
+                  <tr>
+                  <td colspan="2" style="text-align:center;"><a href="">Guidance Note 1</a></td>
+                  <td colspan="1" style="text-align:center;"><a href="">Guidance Note 2</a></td>
+                  <td colspan="6" style="text-align:center;"><a href="">Guidance Note 3</a></td>
+                  </tr>
+                  <tr>
+                  <th>Assertion</th>
+                  <th>Risk factors identified</th>
+                  <th>Consideration?</th>
+                  <th>Reason</th>
+                  <th>Magnitude</th>
+                  <th>Likelihood</th>
+                  <th>Combined</th>
+                  <th>Overall assessment</th>
+                  <th>Reasons</th>
+                  </tr>
+                  </thead>
+                  <tbody id="riskAssessmentBody"></tbody>
+                      </table>
+                    
+                                 
+                                  <div class="mb-3">
+                                    <label class="form-label fw-semibold">Comment</label>
+                                    <textarea class="form-control" name="risk comment" rows="2" placeholder="Comment for Risk Assessment" required>{{ data.assertion['Audit_Planning_assertion_comment'] if data and data.assertion and 'Audit_Planning_assertion_comment' in data.assertion else '' }}</textarea>
+
+                                  </div>
+                                  
+                                  
+                              
+                      <div class="d-flex justify-content-end gap-2">
+                      <button type="submit" class="btn btn-primary">Save and Submit</button>
+                      <button type="button" class="btn btn-outline-success btn-sm" onclick="addRiskAssessmentRow()">
+                      <i class="fas fa-plus me-1"></i> Add
+                      </button>
+                      <button type="button" class="btn btn-outline-danger btn-sm" onclick="deleteRiskAssessmentRow()" id="deleteRowBtn" disabled>
+                      <i class="fas fa-trash me-1"></i> Delete
+                      </button>
+                      </div>
+                      </div>
+ </form>
+
+               <!--2. Evaluation of internal controls - standard and significant risks only-->
+  <form
+               method="post"
+               action="{{ url_for('Senior_Auditor_Dashboard_workflow_risk_assessment_and_response', audit_id=audit_id, sub_category='Evaluation of internal controls') }}"
+               >
+                     <!-- Hidden Inputs -->
+                     <input type="hidden" name="Audit_Plan_Name" value="{{ senior_audit_record['Audit_Plan_Name'] }}" />
+                     <input type="hidden" name="audit_id" value="{{ audit_id }}" />
+      <div class="mb-4">
+        <label class="form-label fw-semibold">Evaluation of internal controls - standard and significant risks only</label>
+      <table class="table table-bordered" id="internalControlsTable">
+          <thead class="table-light">
+             <tr>
+        <td colspan="2" style="text-align:center;"><a href="">Guidance Note 4</a></td>
+          <td colspan="2" style="text-align:center;"><a href="">Guidance Note 5</a></td>
+            <td colspan="2" style="text-align:center;"><a href="">Guidance Note 6</a></td>
+              <td colspan="1" style="text-align:center;"><a href="">Guidance Note 7</a></td>
+              <td colspan="1" style="text-align:center;"><a href="">Guidance Note 8</a></td>
+         </tr>
+            <tr>
+              
+              <th>Direct</th>
+              <th>Indirect</th>
+              <th>Control Appropriate ?</th>
+                <th>Why</th>
+                <th>Implemented Control</th>
+                 <th>Record of workdone</th>
+                  <th>control deficiencies</th>
+                  
+                    <th>Conclude</th>
+                   
+              
+            </tr>
+          </thead>
+                   
+          <tbody id="evaluationBody"></tbody>
+        </table>
+
+        </table>
+
+                  <div class="mb-3">
+                    <label class="form-label fw-semibold">Comment</label>
+                    <textarea class="form-control" name="comment" rows="2"></textarea>
+                  </div>
+                <div class="d-flex justify-content-end gap-2">
+                  
+                    <button type="submit" class="btn btn-primary">Save and Submit</button>
+                 
+
+                  <button type="button" class="btn btn-outline-success btn-sm" onclick="addInternalControlRows()">
+
+                    <i class="fas fa-plus me-1"></i> Add
+                  </button>
+                 <button type="button" class="btn btn-outline-danger btn-sm" onclick="deleteInternalControlRows()" id="deleteControlBtn" disabled>
+
+                    <i class="fas fa-trash me-1"></i> Delete
+                  </button>
+                </div>
+        </div>
+  </form>
+<!-- 3. Detailed Audit Plan Section -->
+<form
+               method="post"
+               action="{{ url_for('Senior_Auditor_Dashboard_workflow_risk_assessment_and_response', audit_id=audit_id, sub_category='Detailed audit plan') }}"
+               >
+
+                                    <!-- Hidden Inputs -->
+                                    <input type="hidden" name="Audit_Plan_Name" value="{{ senior_audit_record['Audit_Plan_Name'] }}" />
+                                    <input type="hidden" name="audit_id" value="{{ audit_id }}" />
+  <div class="mb-4">
+    <label class="form-label fw-semibold">Detailed audit plan</label>
+    <table class="table table-bordered" id="detailedAuditTable">
+      <thead class="table-light">
+         <tr>
+          <td colspan="5" style="text-align:center;"><a href="">Guidance Note 9</a></td>
+            <td colspan="1" style="text-align:center;"><a href="">Guidance Note 10</a></td>
+              <td colspan="3" style="text-align:center;"><a href="">Guidance Note 11</a></td>
+        </tr>
+      
+        <tr>
+          <th>Required</th>
+          <th>ToC</th>
+          <th>SAP</th>
+          <th>SToD</th>
+          <th>Unknown</th>
+          <th>Timing</th>
+          <th>ToC Link</th>
+          <th>SAP Link</th>
+          <th>SToD Link</th>
+        </tr>
+      </thead>
+      <tbody id="detailedAuditBody"></tbody>
+    </table>
+     <div class="mb-3">
+                              <label class="form-label fw-semibold">Comment</label>
+                              <textarea class="form-control" name="detail comment" rows="2" required placeholder="Comment for Detailed audit plan"></textarea>
+                            </div>
+                            <div class="text-end mt-4">
+                              <button type="submit" class="btn btn-primary">Save and Submit</button>
+                            </div>
+  </div>
+</form>
+
+<!-- 4. REVISED RISK SECTION DIV -->
+<form
+               method="post"
+               action="{{ url_for('Senior_Auditor_Dashboard_workflow_risk_assessment_and_response', audit_id=audit_id, sub_category='Revised risk assessment and detailed audit plan') }}"
+               >
+                     <!-- Hidden Inputs -->
+                     <input type="hidden" name="Audit_Plan_Name" value="{{ senior_audit_record['Audit_Plan_Name'] }}" />
+                     <input type="hidden" name="audit_id" value="{{ audit_id }}" />
+  <div class="mb-4">
+    <label class="form-label fw-semibold">Revised risk assessment and detailed audit plan</label>
+    <table class="table table-bordered" id="revisedTable">
+      <thead class="table-light">
+         <tr>
+          <td colspan="16" style="text-align:center;"><a href="">Guidance Note 12</a></td>
+          
+        </tr>
+        
+        <tr>
+          <td colspan="7" class="text-center">Step 12</td>
+          <td colspan="5" class="text-center">Nature and Extent</td>
+          <td></td>
+          <td colspan="3" class="text-center">Hyperlink</td>
+        </tr>
+        <tr>
+          <th>Reason for revision</th>
+          <th>Require Audit ?</th>
+          <th>Why</th>
+          <th>Magnitude</th>
+          <th>Likelihood</th>
+          <th>Combined</th>
+          <th>Overall assessment</th>
+          <th>Required</th>
+          <th>TOC</th>
+          <th>SAP</th>
+          <th>SToD</th>
+          <th></th>
+          <th>Timing</th>
+          <th>TOC</th>
+          <th>SAP</th>
+          <th>SToD</th>
+        </tr>
+      </thead>
+      <tbody id="revisedBody"></tbody>
+    </table>
+    <div class="mb-3">
+      <label class="form-label fw-semibold">Comment</label>
+      <textarea class="form-control" name="comment" rows="2" placeholder="Comment for revised section"></textarea>
+    </div>
+    <div class="text-end mt-4">
+      <button type="submit" class="btn btn-primary">Save and Submit</button>
+    </div>
+  </div>
+</form>
+
+             
+                
+ 
+                    
+<br><br>
+
+           
+ 
+
+        
+
+
+
+
+          </div>
+
+          <!-- Upload Evidence -->
+        
+
+          <!-- Review Work -->
+       
+
+          <!-- Update Progress -->
+          <div class="tab-pane fade" id="progress">
+         
+            <div class="mt-4">
+  <h6 class="fw-bold bg-primary text-white p-2">Guidance Note 1</h6>
+
+  <p>Select the assertions from the drop-down box that are relevant to the financial statement item. All assertions related to the financial statement item are required to be selected, for example, if the financial statement item is an account balance: Existence, Rights and obligations, Completeness, Accuracy Valuation and Allocation, Classification and Presentation should be selected. Below is a list of assertions with their abbreviations and meaning per account balance, class of transaction and disclosure.</p>
+
+  <div class="table-responsive">
+    <table class="table table-bordered table-striped small align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>Financial statement items</th>
+          <th>Assertions</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- First group: Transactions and events -->
+        <tr>
+          <td rowspan="6">
+            · Classes of transactions and events and its related disclosures<br>
+            · Disclosures that are similar in nature to classes of transactions and disclosures
+          </td>
+          <td>Occurrence</td>
+          <td>Transactions and events that have been recorded or disclosed, have occurred, and such transactions and events pertain to the entity.</td>
+        </tr>
+        <tr>
+          <td>Completeness</td>
+          <td>All transactions and events that should have been recorded have been recorded, and all related disclosures that should have been included in the financial statements have been included.</td>
+        </tr>
+        <tr>
+          <td>Accuracy</td>
+          <td>Amounts and other data relating to recorded transactions and events have been recorded appropriately, and related disclosures have been appropriately measured and described.</td>
+        </tr>
+        <tr>
+          <td>Cut-off</td>
+          <td>Transactions and events have been recorded in the correct accounting period.</td>
+        </tr>
+        <tr>
+          <td>Classification</td>
+          <td>Transactions and events have been recorded in the proper accounts.</td>
+        </tr>
+        <tr>
+          <td>Presentation</td>
+          <td>Transactions and events are appropriately aggregated or disaggregated and clearly described, and related disclosures are relevant and understandable in the context of the requirements of the applicable financial reporting framework.</td>
+        </tr>
+
+        <!-- Second group: Account balances -->
+        <tr>
+          <td rowspan="6">
+            · Account balances and its related disclosures<br>
+            · Disclosures that are similar in nature to account balances
+          </td>
+          <td>Existence</td>
+          <td>Assets, liabilities and equity interests exist.</td>
+        </tr>
+        <tr>
+          <td>Rights and obligations</td>
+          <td>The entity holds or controls the rights to assets, and liabilities are the obligations of the entity.</td>
+        </tr>
+        <tr>
+          <td>Completeness</td>
+          <td>All assets, liabilities and equity interests that should have been recorded have been recorded, and all related disclosures that should have been included in the financial statements have been included.</td>
+        </tr>
+        <tr>
+          <td>Accuracy, valuation and allocation</td>
+          <td>Assets, liabilities, and equity interests have been included in the financial statements at appropriate amounts and any resulting valuation or allocation adjustments have been appropriately recorded, and related disclosures have been appropriately measured and described.</td>
+        </tr>
+        <tr>
+          <td>Classification</td>
+          <td>Assets, liabilities and equity interests have been recorded in the proper accounts.</td>
+        </tr>
+        <tr>
+          <td>Presentation</td>
+          <td>Assets, liabilities and equity interests are appropriately aggregated or disaggregated and clearly described, and related disclosures are relevant and understandable in the context of the requirements of the applicable financial reporting framework.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>Insert a hyperlink from the Risk register and Business process documentation WP in column 2 and bring forward the risk factors relating to the assertions in column 3.</p>
+  <p>When documenting the risk factor, describe the information that indicate that the financial statement item could be misstated.</p>
+  <p>Risk factors that relate to more than one assertion should be copied for those assertions.</p>
+  <p><strong>“Risks”</strong> in terms of this WP are what can go wrong at the assertion level in relation to individual financial statement items (classes of transactions, account balance and disclosures).</p>
+  <p><strong>“Risk factors”</strong> are those conditions and events that may indicate the existence of risks of material misstatement. They are the characteristics or conditions of the auditee’s environment and circumstances (auditee facts or issues) that indicate what and how the financial statements may be misstated. They are the indicators of risk.</p>
+</div>
+
+<div class="mt-4">
+  <h6 class="fw-bold bg-primary text-white p-2">Guidance Note 2</h6>
+  <p>Indicate in column 4 whether any of the risk factors require special audit consideration and why. This is done by considering whether the risk factors relate to any of the following significant risk indicators:</p>
+  <ul>
+    <li>The risk factor relates to fraud.</li>
+    <li>The risk factor relates to significant economic, accounting or other development.</li>
+    <li>The risk factor relates to the complexity of transactions (including the complexity of the underlying activities or events or transactions involved and their recording and reporting).</li>
+    <li>The risk factor relates to significant transactions with related parties.</li>
+    <li>The risk factor relates to the degree of subjective measurement of financial information. For example those measurements with a wide range of estimation uncertainty (different interpretations and outcomes are possible, inconsistent application of assumptions, unusual assumptions, management bias, etc.).</li>
+    <li>The risk factor relates to significant transactions outside normal course of business or are unusual.</li>
+  </ul>
+  <p>Further to the significant risk indicators identified above, it may be useful to take into account that significant risks often relate to significant non-routine transactions or judgemental matters.</p>
+  <p>There may also be other circumstances that, in the auditor's judgement, require special audit consideration. Examples of these circumstances are when risk factors:</p>
+  <ul>
+    <li>Are an omission of information not specifically required by the applicable financial reporting framework but which, in the judgement of the auditor, is important to the user’s understanding of the financial position, financial information or cash flows of the auditee.</li>
+    <li>Relate to the incorrect selection or application of an accounting policy that has an immaterial effect on the current period’s financial statements but is likely to have a material effect on future period’s financial statements.</li>
+    <li>Mask a change in earnings or other trends.</li>
+    <li>Affect ratios used to evaluate the entity’s financial position, results of operations or cash flows.</li>
+    <li>Have the effect of increasing management compensation, for example by ensuring that the requirements for the award of bonuses or other incentives are satisfied.</li>
+    <li>Affect other information that will be communicated in documents containing the audited financial statements that may reasonably be expected to influence the economic decisions of the users of the financial statements.</li>
+    <li>Are affected by the auditor’s responsibilities established by law, regulation or other authority.</li>
+    <li>Relate to a matter of public interest, accountability, probity or ensuring effective legislative oversight.</li>
+  </ul>
+  <p>Whether a risk factor requires special audit consideration requires professional judgement unless it relates to the following presumed significant risks:</p>
+  <ul>
+    <li>Risks relating to fraud are significant risks.</li>
+    <li>There are risks of fraud in revenue recognition which means it is a significant risk.</li>
+    <li>The risk of management override of controls is present in all entities and it is a risk of material misstatement due to fraud, and thus a significant risk.</li>
+    <li>The auditor is required to determine whether any RMM pertaining to related parties are significant risks and if the auditor identified fraud risk factors in connection with related parties these risks are required to be assessed as significant.</li>
+    <li>This is not a presumption per se, but ISA 540.11 alerts the auditor to accounting estimates that exhibit a high degree of estimation uncertainty: “Determine whether any of those accounting estimates that have been identified as having high estimation uncertainty give rise to significant risks.”</li>
+  </ul>
+</div>
+
+<div class="mt-4">
+  <h6 class="fw-bold bg-primary text-white p-2">Guidance Note 3</h6>
+  <p>In column 5, assess, based on professional judgement, the magnitude of the risk factors on a scale of 1 – 3 (3 being the highest):</p>
+  <ul>
+    <li>“3”:  When the auditor has determined that the risk requires special audit consideration either because the risk is presumed to be significant (i.e. paragraph 29 is applicable) or the risk relates to one or more of the significant risk indicators (i.e. paragraphs 26 to 28 are applicable and the auditor determined that a level 3 is appropriate).
+
+Note:  The assessment of “3” is required, irrespective of the whether the financial statement item is material or not.</li>
+
+
+    <li> “2”:  If the R-value of the financial statement item equals or exceeds performance materiality (or the item is qualitatively material).</li>
+    
+    
+    <li>“1”:  If the R-value of the financial statement item is less than performance materiality (and the item is not qualitatively material).</li>
+ 
+ 
+  </ul>
+  <p>In column 6 assess, based on professional judgement, the likelihood of the risk factor occurring on a scale of 1 - 3 (3 being the highest) by ignoring possible controls in place to mitigate the risk.</p>
+  <ul>
+    <li>“3”: Required if presumed significant risks are applicable or the auditor determined special audit consideration is required.</li>
+    <li>“3” or “2”: If misstated in prior year, based on judgment and actions taken.</li>
+    <li>“2”: No prior misstatement but relates to risk indicators.</li>
+    <li>“2” or “1”: No prior misstatement and no indicators.</li>
+    <li>“1”: No risk factor identified and linked to the assertion.</li>
+  </ul>
+  <p>The combined risk rating in column 7 will calculate automatically. Use professional judgement in column 8 and justify the rating in column 9. Use “minimal”, “standard” or “significant”:</p>
+  <ul>
+    <li>1 - 2 = Minimal</li>
+    <li>3 - 6 = Standard</li>
+    <li>9 = Significant</li>
+  </ul>
+  <p>The risk assessment outcomes worksheet provides a summary overview of these outcomes.</p>
+</div>
+
+<div class="mt-4">
+  <h6 class="fw-bold bg-primary text-white p-2">Guidance Note 4</h6>
+  <p>In columns 10 and 11, bring forward the direct and indirect controls per assertion, that will address the assessed risks, from the Business processes documentation WP. (Note that the AGSA methodology does not allow for a combined approach if a risk is minimal and therefore this step only relates to standard and significant risks. The auditor is required to obtain an understanding of internal control relevant to the audit, this means those internal controls that the auditor judges necessary to understand in order to assess the risks of material misstatement at assertion level and to design further audit procedures that are responsive to assessed risks. An audit does not require an understanding of all the control activities related to each significant financial statement item or to every assertion relevant to them.)</p>
+  
+  <p>Steps 4-7 are performed by the auditor for the following purposes: </p>
+  <ul>
+    <li> to consider whether key controls exist (direct or indirect) to mitigate those risks assessed as standard or significant</li>
+    <li>if it exists, to evaluate whether it is designed to address the risk </li>
+    <li> if it is designed appropriately, to evaluate whether the control was implemented by performing walkthrough procedures to test the implementation of the control.</li>
+  </ul>
+  
+</div>
+
+<div class="mt-4">
+  <h6 class="fw-bold bg-primary text-white p-2">Guidance Note 5</h6>
+  <p>In column 12, evaluate the design of the direct controls listed to determine if they can effectively prevent/detect/correct errors.</p>
+  <p>If not, determine if this is possible with other indirect controls.</p>
+  <p>Refer to the “Understanding the entity’s internal control relevant to the audit” WP. If not appropriately designed, a deficiency exists and implementation should not be tested.</p>
+</div>
+
+<div class="mt-4">
+  <h6 class="fw-bold bg-primary text-white p-2">Guidance Note 6</h6>
+  <p>Indicate whether the appropriately designed controls have been implemented (i.e., they exist and are in use).</p>
+  <p>Document the record of work done, e.g., refer to walkthroughs in relevant business process WP.</p>
+  <p>Indicate “N/A” if the control is not appropriately designed.</p>
+</div>
+
+<div class="mt-4">
+  <h6 class="fw-bold bg-primary text-white p-2">Guidance Note 7</h6>
+  <p>A deficiency in internal control exists if:</p>
+  <ul>
+    <li>A control cannot be listed for a standard or significant risk.</li>
+    <li>A control is not appropriately designed.</li>
+    <li>An appropriately designed control is not implemented.</li>
+  </ul>
+  <p>The auditor needs to take all deficiencies in internal control that were identified throughout the audit (i.e. during planning and execution) to the internal control deficiencies working paper in order to make an assessment of whether they are significant or not. All internal control deficiencies identified during the audit of financial statements, predetermined objectives and compliance must be documented and assessed ( this includes deficiencies identified by the information systems audit which is an integral part of all the three areas of audit).</p>
+
+</div>
+
+<div class="mt-4">
+  <h6 class="fw-bold bg-primary text-white p-2">Guidance Note 8</h6>
+  <p>The auditor should state whether a "Combined" or "Substantive" approach will be followed and provide an explanation (considerations and motivation) for the approach to follow. The explanation is important as it could for example indicate that even though controls are appropriately designed and implemented, the financial statement item could be more efficiently tested with substantive analytical procedures.
+
+<p>As part of the explanation for the approach to follow, the auditor should describe the appropriacy of using accept-reject sampling as a means of testing substantive tests of details (if applicable). 
+
+<p>When this conclusion is made, consideration should also be given to the fact that for some risks, substantive procedures alone would not provide sufficient appropriate audit evidence (specifically for completeness and accuracy assertions when transactions are highly automated). If the controls in these circumstances cannot be tested the auditor should consider whether a modification to the auditor's report is necessary.</p>
+
+</div>
+
+<div class="mt-4">
+  <h6 class="fw-bold bg-primary text-white p-2">Guidance Note 9</h6>
+  <p>Indicate the level of evidence required. Refer to the general guidance on levels of assurance provided in chapter 8 and the audit evidence decision tree work sheet for a practical approach on the combination of audit procedures to obtain audit evidence at the required level of assurance (including combined approach and substantive approach).</p>
+  <p>Indicate how the evidence will be obtained from tests of controls, substantive analytical procedures and/or substantive tests of details, thereby indicating the nature and extent of procedures.</p>
+ 
+  <p>Evidence from tests of controls should only be obtained based on the auditor's conclusion in step 8 for risks that were assessed as standard or significant. </p>
+
+
+  <p>If a substantive approach is selected for significant risks, tests of details have to be included.</p>
+
+
+  <p>Where evidence will be obtained from substantive test of detail indicate the method of selection. Where the auditor plans on using more than one method of selection (i.e. sampling and specific) then the auditor should select other.</p>
+
+<p>Where evidence will be obtained from substantive test of detail indicate the method of selection. Where the auditor plans on using more than one method of selection (i.e. sampling and specific) then the auditor should select other.</p>
+</div>
+
+<div class="mt-4">
+  <h6 class="fw-bold bg-primary text-white p-2">Guidance Note 10</h6>
+  <p>Indicate whether the procedure will be performed at:</p>
+  <ul>
+    <li>Interim and final</li>
+    <li>Or final only</li>
+  </ul>
+</div>
+
+<div class="mt-4">
+  <h6 class="fw-bold bg-primary text-white p-2">Guidance Note 11</h6>
+  <p>Insert a reference/hyperlink to the relevant working papers to indicate:</p>
+  <ul>
+    <li>how the assessed risks were addressed.</li>
+    <li>the means of testing i.e. selecting all items, selecting specific items, accept-reject sampling and/or audit sampling will be used to test the 
+  population. The auditor could have used "other" means of testing, for example confirmations or estimates. Under these circumstances the 
+  auditor would replace [other] with the specific WP used.</li>
+    
+  </ul>
+</div>
+
+<div class="mt-4">
+  <h6 class="fw-bold bg-primary text-white p-2">Guidance Note 12</h6>
+  
+  <p>The auditor should be alert throughout the audit to new, updated or additional information. In circumstances where the auditor obtains audit evidence from performing further audit procedures, or if new information is obtained, either of which is inconsistent with the audit evidence on which the auditor originally based the assessment, the auditor shall revise the assessment and modify the further planned audit procedures accordingly.
+
+</p>
+</div>
+
+           
+          </div>
+
+         
+          <div class="tab-pane fade" id="exceptions">
+                <div class="mt-4">
+                <h6 class="fw-bold bg-primary text-white p-2">Purpose</h6>
+               <p>The purpose of this working paper is to facilitate compliance with the requirements of International Standards on Auditing (ISAs) regarding the assessment of risks per assertion and responding to the risks by determining the nature, timing and extent of the procedures required.</p>
+              
+              </div>
+
+              <div>
+                <h6 class="fw-bold bg-primary text-white p-2">Specific ISA and ISSAI requirements addressed in this working paper</h6>
+                <ul>
+                  <li>ISAs 240, 250, 265, 300, 315, 320, 330, 540 and 550</li>
+                  <li>ISSAIs 1240, 1250, 1265, 1300, 1315, 1320, 1330, 1540 and 1550</li>
+                </ul>
+             
+              </div>
+
+                            <div>
+                <h6 class="fw-bold bg-primary text-white p-2">AGSA audit methodology chapter addressed in this working paper</h6>
+                <ul>
+                  <li> Chapter 8 Risk assessment</li>
+                  <li>Chapter 9 Audit plan and risk response</li>
+                </ul>
+             
+              </div>
+
+                            <div>
+                <h6 class="fw-bold bg-primary text-white p-2">Objective</h6>
+                <p>The objective of this working paper is to: </p>
+                <ul>
+                  <li>Assess risk factors brought forward from the Risk register</li>
+                  <li> Determine whether there are any significant risks</li>
+                     <li>Document any revision of the risk assessment</li>
+                        <li>Bring forward direct and indirect controls identified in the "Understanding the entity's business processes and relevant controls" WP</li>
+                          
+                        <li>Evaluate whether these controls are designed appropriately (Can it either prevent or detect and 
+   correct misstatements) and implemented (Does the control exist and is management using it)</li>
+                          <li>Whether deficiencies in internal control exist</li>
+                              <li>Respond to assessed risks and evaluated controls by indicating the nature, timing and extent of 
+   further audit procedures.</li>
+                               
+                </ul>
+             
+              </div>
+
+                            <div>
+                <h6 class="fw-bold bg-primary text-white p-2">Senior manager/ audit partner sign-off</h6>
+                <p>The following aspects addressed in this working paper require senior manager/ audit partner sign-off:</p>
+                <ul>
+                  <li> the overall risk assessment per assertion before the audit process continue.
+</li>
+                  <li>revision of the risk assessment during the audit.</li>
+                </ul>
+             
+              </div>
+
+                            <div>
+                <h6 class="fw-bold bg-primary text-white p-2">Instructions for completion  </h6>
+                <ul>
+                  <li>Guidance 1 (Step 1)</li>
+                  <p>    Select the assertions applicable to the class of transaction, balance or disclosure and list 
+            the identified risk factors at the assertion level from the Risk register. 
+            Where risks have been  identified during the status of records review (key matters and commitments working paper), those risks must be considered for inclusion in this working paper.
+</p>
+
+<li>Guidance 2 (Step 2)</li>
+<p>Determine whether the risk factors relate to significant risk indicators and therefore require 
+           special audit consideration. 
+</p>
+
+<li>Guidance 3 (Step 3)</li>
+<p>Consider the magnitude of the risk factors and the likelihood of it resulting in a 
+           misstatement. Using professional judgement, determine the overall assessment per 
+           assertion from the combined assessment per risk factor.
+</p>
+
+<li>Guidance 4 (Step 4)</li>
+<p>List the direct and indirect controls for each assertion assessed as standard/ significant, 
+           from the relevant "Business process documentation" WPs.
+</p>
+
+<li>Guidance 5 (Step 5)</li>
+<p>Evaluate the design of each control that relates to a standard and significant risk.
+</p>
+
+<li>Guidance 6 (Step 6)</li>
+<p>Perform a walkthrough to determine whether appropriately designed controls are 
+           implemented. If the control is not designed appropriately do not test its implementation as 
+           this already indicates a deficiency in internal control.
+</p>
+
+<li>Guidance 7 (Step 7)</li>
+<p>Raise an exception if a deficiency exists. Communicate deficiencies to (the appropriate level 
+           of) management and those charged with governance. 
+</p>
+
+<li>Guidance 8 (Step 8)</li>
+<p>Conclude whether the operating effectiveness of controls will be tested. 
+</p>
+
+<li>Guidance 9 (Step 9)</li>
+<p>Indicate the required level of evidence that will be obtained from tests of controls, 
+           substantive analytical procedures and substantive tests of details. 
+</p>
+
+<li>Guidance 10 (Step 10)</li>
+<p> Indicate whether the procedures will be performed during interim and final or final only
+</p>
+
+<li>Guidance 11 (Step 11)</li>
+<p>Insert a reference/ hyperlink to the relevant working papers to indicate:</p>
+            <p>  - how the assessed risks were addressed.</p>
+            <p>  - the means of testing i.e. selecting all items, selecting specific items, accept-reject </p>
+            <p>  -  sampling and/or audit sampling will be used to test the population. </p>
+</p>
+
+<li>Guidance 12 (Step 12)</li>
+<p>Revise risk assessment as the audit progresses and additional audit evidence is obtained 
+             and amend the detailed audit plan accordingly.
+</p>
+                  
+                </ul>
+             
+              </div>
+
+                                          <div>
+                <h6 class="fw-bold bg-primary text-white p-2">Risk Assessment Outcomes</h6>
+            <div class="table-responsive">
+<table class="table table-bordered align-middle small">
+  <tr>
+    <td class="fw-bold text-center" rowspan="1">
+      Magnitude <br><hr>
+      <br>
+      Likelihood<br>
+    </td>
+    <td>
+      [Irrespective of materiality]<br>
+      Risk requires special audit consideration because the risk is presumed to be significant <strong>OR</strong> the risk relates to one/ more significant risk indicators and the auditor determined a level 3 is appropriate.
+    </td>
+    <td>
+      The R-value of the financial statement item ≥ performance materiality<br>
+      (or the item is qualitatively material)
+    </td>
+    <td>
+      The R-value of the financial statement item &lt; performance materiality<br>
+      (and the item is not qualitatively material)
+    </td>
+  </tr>
+
+  <tr>
+
+    <td>Risk requires special audit consideration because the risk is presumed significant OR the risk relates to one/ more significant risk indicators and the auditor determined that a level 3 is appropriate </td>
+     <td style="text-align:center;"> Likelihood x Magnitude<br>
+3  x  3<br>
+= 9<br>
+[Significant]</td>
+      <td> </td>
+       <td> </td>
+
+  </tr>
+
+  <tr>
+    <td>Prior year misstatements occurred AND the likelihood of misstatement in the current year is evaluated as high</td>
+      <td> </td>
+        <td style="text-align:center;"> Likelihood x Magnitude<br>
+3  x  2<br>
+= 6<br>
+[Standard]</td>
+          <td style="text-align:center;"> Likelihood x Magnitude<br>
+3  x  1<br>
+= 3
+[Standard] ***</td><br>
+  </tr>
+
+  <tr>
+
+    <td>Prior year misstatements occurred BUT the likelihood of misstatement in the current year is not evaluated as high</td>
+    <td></td>
+      <td style="text-align:center;">Likelihood x Magnitude<br>
+2  x  2<br>
+= 4<br>
+[Standard]</td>
+       <td style="text-align:center;">Likelihood x Magnitude<br>
+2  x  1<br>
+= 2<br>
+[Minimal]</td>
+
+  </tr>
+
+    <tr>
+
+    <td>No prior year misstatements occurred AND the risk relates to one/ more significant risk indicators BUT the auditor has determined that special audit consideration is not required</td>
+    
+    <td></td>
+      <td style="text-align:center;">Likelihood x Magnitude<br>
+2  x  2<br>
+= 4<br>
+[Standard]</td>
+       <td style="text-align:center;">Likelihood x Magnitude<br>
+2  x  1<br>
+= 2<br>
+[Minimal]</td>
+
+  </tr>
+
+    <tr>
+
+    <td>No prior year misstatements AND no significant risk indicators are applicable </td>
+    <td></td>
+      <td style="text-align:center;">Likelihood x Magnitude<br>
+2  x  2<br>
+= 4<br>
+[Standard]</td>
+       <td style="text-align:center;">Likelihood x Magnitude<br>
+2  x  1<br>
+= 2<br>
+[Minimal]</td>
+
+  </tr>
+
+    <tr>
+
+    <td>No prior year misstatements AND no significant risk indicators are applicable OR no risk factors were specifically identified and linked to the assertion </td>
+    
+    <td></td>
+      <td style="text-align:center;">Likelihood x Magnitude<br>
+2  x  2<br>
+= 4<br>
+[Standard]</td>
+       <td style="text-align:center;">Likelihood x Magnitude<br>
+1  x  1<br>
+= 1<br>
+[Minimal]</td>
+
+  </tr>
+</table>
+
+
+
+            </div>
+
+
+             
+              </div>
+          </div>
+
+
+        
+
+        
+       
+        </div>
+       
+
+             <!-- Audit Workflow Submission Preview -->
+        
+
+      </div>
+            
+
+ 
+
+
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+ 
+    
+    
+    
+    <script>
+      const existingRiskData = {{ risk_data_json | tojson }};
+    </script>
+    
+          
+  
+
+    
+    <script>
+      const existingInternalControlData = {{ existingInternalControlData | tojson | safe }};
+    </script>
+    
+    
+    
+    
+
+
+
+
+
+  
+
+  </body>
+</html>

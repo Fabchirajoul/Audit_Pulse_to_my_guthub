@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Audit Planning Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet" />
+    <link href="{{ url_for('static', filename='CSS/styles.css') }}" rel="stylesheet" />
+  </head>
+
+  <body>
+    <!-- Sidebar -->
+    <div class="sidebar d-flex flex-column justify-content-between bg-dark text-white">
+      <!-- Top Navigation -->
+      <div>
+        <!-- Logo -->
+        <div class="text-center mb-4">
+          <img src="static/IMAGES/logo.JPG" alt="Logo" class="img-fluid" style="max-height: 50px" />
+        </div>
+
+        <!-- Main Navigation -->
+        <nav class="nav flex-column">
+          <a class="nav-link text-white" href="{{ url_for('Chief_Executive_Officer_Dashboard') }}">
+            <i class="fas fa-home me-2"></i>
+            Home
+          </a>
+
+          <a
+            class="nav-link text-white"
+            href="{{ url_for('ChiefAuditExecutive_Dashboard_view_all_uploaded_documents') }}">
+            <i class="fas fa-calendar-check me-2"></i>
+            View Uploaded Planning Documents
+          </a>
+
+          <a class="nav-link text-white active" href="{{url_for('ChiefAuditExecutive_execution')}}">
+            <i class="fas fa-clipboard-check me-2"></i>
+            Execution
+          </a>
+
+        
+            <a class="nav-link text-white" href="">
+            <i class="fas fa-file-alt me-2"></i>
+            Reporting
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Navigation -->
+      <div>
+        <hr class="border-secondary" />
+
+        <!-- Settings and Admin Links -->
+        <nav class="nav flex-column px-1 mb-3">
+          <a class="nav-link text-white position-relative" href="{{ url_for('Audit_Manager_Dashboard_Announcement') }}">
+            <i class="fas fa-bullhorn me-2"></i>
+            Announcements {% if unread_announcement_count > 0 %}
+            <span class="position-absolute top-0 end-0 translate-middle badge rounded-pill bg-danger">
+              {{ unread_announcement_count }}
+            </span>
+            {% endif %}
+          </a>
+          <a class="nav-link text-white" href="{{ url_for('Audit_Manager_Dashboard_Settings') }}">
+            <i class="fas fa-cog me-2"></i>
+            Settings
+          </a>
+        </nav>
+
+        <!-- User Profile and Logout -->
+        <div class="sidebar-footer mt-auto px-3 py-4 border-top">
+          <div class="d-flex align-items-center mb-2">
+            <img
+              src="{{ user_profile['profile_picture'] or url_for('static', filename='IMAGES/default_profile.jpg') }}"
+              alt="User"
+              class="rounded-circle me-2 border border-light"
+              style="width: 40px; height: 40px; object-fit: cover" />
+            <div>
+              <div class="fw-semibold text-white">{{ user_profile['full_name'] }}</div>
+              <small class="text-muted">{{ user_profile['account_type'] }}</small>
+            </div>
+          </div>
+
+          <a
+            href="{{ url_for('logout') }}"
+            class="btn btn-outline-light w-100 d-flex align-items-center justify-content-center gap-2">
+            <i class="fas fa-sign-out-alt"></i>
+            Log Out
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+
+    <div class="main-content">
+      <!-- Welcome Section -->
+      <div class="mb-4 page-header">
+        <h3 class="fw-bold">CAE DASHBOARD | EXECUTION</h3>
+        <p class="text-muted mb-0">Chief Audit Executive</p>
+      </div>
+
+      <!-- Action Cards Row -->
+      <div class="row g-3 mb-4">
+        <!-- Create New Plan -->
+        <div class="col-md-6">
+          <div class="bg-white rounded shadow-sm p-4 h-100">
+            <h5 class="fw-semibold">Create New Execution Plan</h5>
+            <p class="text-muted small mb-3">Start new execution planning</p>
+            <a href="{{ url_for('ChiefAuditExecutive_execution_create_execution_plan') }}">
+              <button class="btn btn-dark">Create New Execution Plan</button>
+            </a>
+          </div>
+        </div>
+
+        <!-- Open Existing Plan -->
+      </div>
+
+      <!-- Recent Audit Plans -->
+      <div>
+        <h5 class="fw-bold mb-3">Recent Execution Plans</h5>
+        <div class="table-responsive">
+          <table
+            class="table table-bordered table-hover table-striped align-middle shadow-sm rounded"
+            id="resourcesTable">
+            <thead class="table-primary text-center">
+              <tr>
+                <th>Execution Plan Name</th>
+                <th>Execution Year</th>
+                <th>Status</th>
+                <th>Due Date</th>
+                <th class="text-center">Action</th>
+              </tr>
+            </thead>
+
+            <tbody class="small">
+              {% if execution_plans %} {% for row in execution_plans %}
+              <tr>
+                <td>
+                  <div class="fw-semibold">{{ row.Execution_Plan_Name }}</div>
+                  <small class="text-muted d-block">Created by {{ row.created_by_fullname }}</small>
+                </td>
+                <td>{{ row.Execution_Year }}</td>
+                <td>
+                  <span class="badge bg-warning text-dark fw-semibold px-3 py-1">{{ row.Execution_Plan_Status }}</span>
+                </td>
+                <td class="fw-semibold">{{ row.Execution_Due_Date }}</td>
+                <td class="text-center">
+                  <div class="d-flex justify-content-center gap-2">
+                    <a
+                      href="{{ url_for('ChiefAuditExecutive_execution_create_execution_plan', audit_plan_name=row.Execution_Plan_Name) }}">
+                      <button class="btn btn-sm btn-outline-primary px-3">
+                        <i class="fas fa-edit me-1"></i>
+                        Edit
+                      </button>
+                    </a>
+                    <a href="#">
+                      <button class="btn btn-sm btn-outline-success px-3">
+                        <i class="fas fa-folder-open me-1"></i>
+                        Open
+                      </button>
+                    </a>
+                  </div>
+                </td>
+              </tr>
+              {% endfor %} {% else %}
+              <tr>
+                <td colspan="5" class="text-center text-muted py-4">No execution plan created yet.</td>
+              </tr>
+              {% endif %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- File type validation + drag and drop behavior -->
+    <script>
+      const fileInput = document.getElementById("fileInput");
+      const dropZone = document.getElementById("uploadDropZone");
+      const fileNameField = document.getElementById("selectedFileName");
+
+      const allowedTypes = [
+        "application/pdf",
+        "application/vnd.ms-excel",
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "text/csv",
+      ];
+
+      fileInput.addEventListener("change", function () {
+        const file = this.files[0];
+        if (file && allowedTypes.includes(file.type)) {
+          fileNameField.value = file.name;
+        } else {
+          fileNameField.value = "";
+          alert("Invalid file type. Only PDF, Excel, or CSV files are allowed.");
+          this.value = "";
+        }
+      });
+
+      // Optional: prevent default drag behaviors
+      ["dragenter", "dragover", "dragleave", "drop"].forEach((eventName) => {
+        dropZone.addEventListener(eventName, (e) => e.preventDefault(), false);
+        document.body.addEventListener(eventName, (e) => e.preventDefault(), false);
+      });
+
+      // Highlight drop zone on dragover
+      dropZone.addEventListener("dragover", () => dropZone.classList.add("border-info"), false);
+      dropZone.addEventListener("dragleave", () => dropZone.classList.remove("border-info"), false);
+      dropZone.addEventListener("drop", (e) => {
+        dropZone.classList.remove("border-info");
+        const droppedFile = e.dataTransfer.files[0];
+        if (droppedFile && allowedTypes.includes(droppedFile.type)) {
+          fileInput.files = e.dataTransfer.files;
+          fileNameField.value = droppedFile.name;
+        } else {
+          fileNameField.value = "";
+          alert("Invalid file type. Only PDF, Excel, or CSV files are allowed.");
+        }
+      });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- jQuery (or fetch-based alternative below) -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+      // Populate sub folders based on first folder
+      // 1. Get Subfolders when Folder is selected
+      $("#subFolderSelect1").on("change", function () {
+        const parentId = $(this).val();
+        console.log("Parent Folder ID:", parentId);
+
+        $.post("/get_Execution_sub_folder1", { sub_folder_id: parentId }, function (data) {
+          const subFolderSelect = $("#subFolderSelect2");
+          subFolderSelect.empty().append("<option disabled selected>-- Select a subfolder --</option>");
+
+          data.forEach((item) => {
+            subFolderSelect.append(`<option value="${item.id}">${item.sub_folder_name}</option>`);
+          });
+
+          // Clear next levels
+          $("#templateSelect3").empty().append("<option disabled selected>-- Select a template --</option>");
+          $("#templateSelect4").empty().append("<option disabled selected>-- Select a template --</option>");
+        });
+      });
+
+      // 2. Get Templates when Subfolder is selected
+      $("#subFolderSelect2").on("change", function () {
+        const subFolderId = $(this).val();
+        console.log("Subfolder ID:", subFolderId);
+
+        $.post("/get_Execution_sub_folder2", { sub_folder_id: subFolderId }, function (data) {
+          const templateSelect3 = $("#templateSelect3");
+          templateSelect3.empty().append("<option disabled selected>-- Select a template --</option>");
+
+          data.forEach((template) => {
+            templateSelect3.append(`<option value="${template.id}">${template.sub_folder_name}</option>`);
+          });
+
+          // Clear next level
+          $("#templateSelect4").empty().append("<option disabled selected>-- Select a template --</option>");
+        });
+      });
+
+      // 3. Get Template Documents when Template is selected
+      $("#templateSelect3").on("change", function () {
+        const subSubFolderId = $(this).val();
+        console.log("Sub-subfolder ID:", subSubFolderId);
+
+        $.post("/get_Execution_sub_folder3", { sub_folder_id: subSubFolderId }, function (data) {
+          const templateSelect4 = $("#templateSelect4");
+          templateSelect4.empty().append("<option disabled selected>-- Select a template --</option>");
+
+          data.forEach((template) => {
+            templateSelect4.append(`<option value="${template.id}">${template.sub_folder_name}</option>`);
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

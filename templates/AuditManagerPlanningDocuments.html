@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Audit Planning Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet" />
+    <link href="{{ url_for('static', filename='CSS/styles.css') }}" rel="stylesheet" />
+  </head>
+
+  <body>
+    <!-- Sidebar -->
+    <div class="sidebar d-flex flex-column justify-content-between bg-dark text-white">
+      <!-- Top Navigation -->
+      <div>
+        <!-- Logo -->
+        <div class="text-center mb-4">
+          <img src="static/IMAGES/logo.JPG" alt="Logo" class="img-fluid" style="max-height: 50px" />
+        </div>
+
+        <!-- Main Navigation -->
+        <nav class="nav flex-column">
+          <a class="nav-link text-white" href="{{ url_for('Audit_Manager_Dashboard') }}">
+            <i class="fas fa-home me-2"></i>
+            Home
+          </a>
+
+          <a class="nav-link text-white" href="{{ url_for('Audit_Manager_Dashboard_Review_team_updates') }}">
+            <i class="fas fa-calendar-check me-2"></i>
+            Team Updates
+          </a>
+
+          <a class="nav-link text-white" href="{{ url_for('Audit_Manager_Dashboard_audit_test_plans') }}">
+            <i class="fas fa-calendar-check me-2"></i>
+            Audit Test Plans
+          </a>
+
+          <a class="nav-link text-white active" href="{{ url_for('Audit_Manager_Dashboard_planning_documents') }}">
+            <i class="fas fa-calendar-check me-2"></i>
+            Upload Planning Documents
+          </a>
+
+          <a class="nav-link text-white" href="{{ url_for('Audit_Manager_Dashboard_view_all_uploaded_documents') }}">
+            <i class="fas fa-calendar-check me-2"></i>
+            View Uploaded Planning Documents
+          </a>
+                     <a class="nav-link text-white" href="{{ url_for('Audit_Manager_Dashboard_execution') }}">
+            <i class="fas fa-calendar-check me-2"></i>
+            Execution
+          </a>
+
+
+          
+           <a class="nav-link text-white" href="">
+            <i class="fas fa-calendar-check me-2"></i>
+            Reporting
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Navigation -->
+      <div>
+        <hr class="border-secondary" />
+
+        <!-- Settings and Admin Links -->
+        <nav class="nav flex-column px-1 mb-3">
+          <a class="nav-link text-white position-relative" href="{{ url_for('Audit_Manager_Dashboard_Announcement') }}">
+            <i class="fas fa-bullhorn me-2"></i>
+            Announcements {% if unread_announcement_count > 0 %}
+            <span class="position-absolute top-0 end-0 translate-middle badge rounded-pill bg-danger">
+              {{ unread_announcement_count }}
+            </span>
+            {% endif %}
+          </a>
+          <a class="nav-link text-white" href="{{ url_for('Audit_Manager_Dashboard_Settings') }}">
+            <i class="fas fa-cog me-2"></i>
+            Settings
+          </a>
+        </nav>
+
+        <!-- User Profile and Logout -->
+        <div class="sidebar-footer mt-auto px-3 py-4 border-top">
+          <div class="d-flex align-items-center mb-2">
+            <img
+              src="{{ user_profile['profile_picture'] or url_for('static', filename='IMAGES/default_profile.jpg') }}"
+              alt="User"
+              class="rounded-circle me-2 border border-light"
+              style="width: 40px; height: 40px; object-fit: cover" />
+            <div>
+              <div class="fw-semibold text-white">{{ user_profile['full_name'] }}</div>
+              <small class="text-muted">{{ user_profile['account_type'] }}</small>
+            </div>
+          </div>
+
+          <a
+            href="{{ url_for('logout') }}"
+            class="btn btn-outline-light w-100 d-flex align-items-center justify-content-center gap-2">
+            <i class="fas fa-sign-out-alt"></i>
+            Log Out
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+
+    <div class="main-content">
+      <!-- Header -->
+      <div class="mb-4 page-header">
+        <h3 class="fw-bold">AUDIT MANAGER DASHBOARD | planning documents</h3>
+        <p class="text-muted mb-0">Audit Manager</p>
+        <div class="text-end">
+          <small class="d-block fw-semibold">Current Project: Financial Compliance Audit</small>
+          <small class="text-muted">Audit Year: 2025</small>
+        </div>
+      </div>
+
+      <div>
+        {% with messages = get_flashed_messages(with_categories=true) %} {% if messages %}
+        <div class="mb-3">
+          {% for category, message in messages %}
+          <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+          {% endfor %}
+        </div>
+        {% endif %} {% endwith %}
+      </div>
+
+      <!-- Aligned Content Row -->
+      <div class="d-flex flex-wrap gap-4">
+        <!-- Left Column -->
+        <div class="d-flex flex-column justify-content-between" style="flex: 1; min-width: 300px">
+          <!-- Documents Card -->
+          <div class="bg-white p-3 rounded shadow-sm flex-grow-1 mb-3">
+            <h6 class="fw-bold mb-3">Folders</h6>
+            <ul class="list-group list-group-flush small">
+              {% for item in sub_folder_counts %}
+              <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                {{ item.sub_folder_name }}
+                <span class="badge bg-secondary">{{ item.document_count }}</span>
+              </li>
+              {% endfor %}
+            </ul>
+          </div>
+
+          <!-- Recent Documents Card -->
+          <div class="bg-white p-3 rounded shadow-sm">
+            <h6 class="fw-bold mb-3">Recent Documents</h6>
+            <p class="text-muted small mb-0">No recent documents.</p>
+          </div>
+        </div>
+
+        <!-- Right Column -->
+        <div class="bg-white p-3 rounded shadow-sm flex-grow-1" style="flex: 2; min-width: 500px">
+          <h6 class="fw-bold mb-3">Upload Audit Document</h6>
+
+          <form method="POST" enctype="multipart/form-data">
+            <!-- First Dropdown: Sub Folder Name -->
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Select Audit Folder</label>
+              <select class="form-select" id="subFolderSelect" name="sub_folder_name" required>
+                <option selected disabled>-- Select a sub folder --</option>
+                {% for folder in sub_folder %}
+                <option value="{{ folder.sub_folder_name }}">{{ folder.sub_folder_name }}</option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <!-- Second Dropdown: Sub Folder Templates -->
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Select Folder Template</label>
+              <select class="form-select" id="templateSelect" name="sub_folder_template" required>
+                <option selected disabled>-- Select a template --</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-semibold small">Document Title</label>
+              <input
+                type="text"
+                name="minute_titlet"
+                class="form-control"
+                placeholder="e.g. Fraud reports and whistle blowing reports"
+                required />
+            </div>
+
+            <!-- Upload Box -->
+            <div
+              id="uploadDropZone"
+              class="border rounded d-flex justify-content-center align-items-center flex-column text-muted py-5 mb-3"
+              style="border-style: dashed; height: 200px; cursor: pointer; position: relative">
+              <i class="fas fa-upload fa-2x mb-2 text-secondary"></i>
+              <small>
+                Drag & drop audit files here
+                <br />
+                or click to browse
+              </small>
+              <input
+                type="file"
+                id="fileInput"
+                name="file"
+                accept=".pdf, .xls, .xlsx, .csv"
+                style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; opacity: 0; cursor: pointer" />
+            </div>
+
+            <!-- File name preview -->
+            <div class="mb-3">
+              <label class="form-label fw-semibold small">Selected File</label>
+              <input
+                type="text"
+                class="form-control"
+                id="selectedFileName"
+                readonly
+                placeholder="No file selected"
+                required />
+            </div>
+
+            <!-- Upload Button -->
+            <button type="submit" class="btn btn-info text-white">Upload Files</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- File type validation + drag and drop behavior -->
+    <script>
+      const fileInput = document.getElementById("fileInput");
+      const dropZone = document.getElementById("uploadDropZone");
+      const fileNameField = document.getElementById("selectedFileName");
+
+      const allowedTypes = [
+        "application/pdf",
+        "application/vnd.ms-excel",
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "text/csv",
+      ];
+
+      fileInput.addEventListener("change", function () {
+        const file = this.files[0];
+        if (file && allowedTypes.includes(file.type)) {
+          fileNameField.value = file.name;
+        } else {
+          fileNameField.value = "";
+          alert("Invalid file type. Only PDF, Excel, or CSV files are allowed.");
+          this.value = "";
+        }
+      });
+
+      // Optional: prevent default drag behaviors
+      ["dragenter", "dragover", "dragleave", "drop"].forEach((eventName) => {
+        dropZone.addEventListener(eventName, (e) => e.preventDefault(), false);
+        document.body.addEventListener(eventName, (e) => e.preventDefault(), false);
+      });
+
+      // Highlight drop zone on dragover
+      dropZone.addEventListener("dragover", () => dropZone.classList.add("border-info"), false);
+      dropZone.addEventListener("dragleave", () => dropZone.classList.remove("border-info"), false);
+      dropZone.addEventListener("drop", (e) => {
+        dropZone.classList.remove("border-info");
+        const droppedFile = e.dataTransfer.files[0];
+        if (droppedFile && allowedTypes.includes(droppedFile.type)) {
+          fileInput.files = e.dataTransfer.files;
+          fileNameField.value = droppedFile.name;
+        } else {
+          fileNameField.value = "";
+          alert("Invalid file type. Only PDF, Excel, or CSV files are allowed.");
+        }
+      });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- jQuery (or fetch-based alternative below) -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+      $("#subFolderSelect").on("change", function () {
+        const selectedFolder = $(this).val();
+
+        $.post("/get_templates_by_sub_folder", { sub_folder_name: selectedFolder }, function (data) {
+          const templateSelect = $("#templateSelect");
+          templateSelect.empty();
+          if (data.length === 0) {
+            templateSelect.append("<option disabled selected>No templates found</option>");
+          } else {
+            templateSelect.append("<option disabled selected>-- Select a template --</option>");
+            data.forEach(function (template) {
+              templateSelect.append(`<option value="${template}">${template}</option>`);
+            });
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Audit Planning Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet" />
+    <link href="{{ url_for('static', filename='CSS/styles.css') }}" rel="stylesheet" />
+  </head>
+
+  <body>
+    <!-- Sidebar -->
+    <div class="sidebar d-flex flex-column justify-content-between bg-dark text-white">
+      <!-- Top Navigation -->
+      <div>
+        <!-- Logo -->
+        <div class="text-center mb-4">
+          <img src="static/IMAGES/logo.JPG" alt="Logo" class="img-fluid" style="max-height: 50px" />
+        </div>
+
+        <!-- Main Navigation -->
+        <nav class="nav flex-column">
+          <a class="nav-link text-white" href="{{ url_for('Senior_Auditor_Dashboard') }}">
+            <i class="fas fa-home me-2"></i>
+            Home
+          </a>
+
+          <a
+            class="nav-link text-white active"
+            href="{{ url_for('Senior_Auditor_Dashboard_view_all_uploaded_documents') }}">
+            <i class="fas fa-calendar-check me-2"></i>
+            View Uploaded Planning Templates
+          </a>
+           <a class="nav-link text-white" href="{{ url_for('Senior_audit_Manager_Dashboard_execution') }}">
+            <i class="fas fa-calendar-check me-2"></i>
+            Execution
+          </a>
+          <a class="nav-link text-white" href="">
+            <i class="fas fa-calendar-check me-2"></i>
+            Reporting
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Navigation -->
+      <div>
+        <hr class="border-secondary" />
+
+        <!-- Settings and Admin Links -->
+        <nav class="nav flex-column px-1 mb-3">
+          <a
+            class="nav-link text-white position-relative"
+            href="{{ url_for('Senior_Auditor_Dashboard_Announcement') }}">
+            <i class="fas fa-bullhorn me-2"></i>
+            Announcements {% if unread_announcement_count > 0 %}
+            <span class="position-absolute top-0 end-0 translate-middle badge rounded-pill bg-danger">
+              {{ unread_announcement_count }}
+            </span>
+            {% endif %}
+          </a>
+          <a class="nav-link text-white" href="{{ url_for('Senior_Auditor_Dashboard_Settings') }}">
+            <i class="fas fa-cog me-2"></i>
+            Settings
+          </a>
+        </nav>
+
+        <!-- User Profile and Logout -->
+        <div class="sidebar-footer mt-auto px-3 py-4 border-top">
+          <div class="d-flex align-items-center mb-2">
+            <img
+              src="{{ user_profile['profile_picture'] or url_for('static', filename='IMAGES/default_profile.jpg') }}"
+              alt="User"
+              class="rounded-circle me-2 border border-light"
+              style="width: 40px; height: 40px; object-fit: cover" />
+            <div>
+              <div class="fw-semibold text-white">{{ user_profile['full_name'] }}</div>
+              <small class="text-muted">{{ user_profile['account_type'] }}</small>
+            </div>
+          </div>
+
+          <a
+            href="{{ url_for('logout') }}"
+            class="btn btn-outline-light w-100 d-flex align-items-center justify-content-center gap-2">
+            <i class="fas fa-sign-out-alt"></i>
+            Log Out
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content px-4 py-4">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <div class="mb-4 page-header">
+          <h3 class="fw-bold">SENIOR AUDIT MANAGER DASHBOARD| VIEW ALL DOCUMENTS</h3>
+          <p class="text-muted mb-0">Recent Documents</p>
+        </div>
+      </div>
+
+      {% for folder_name, templates in grouped_documents.items() %}
+      <div class="accordion-item mb-3">
+        <h2 class="accordion-header" id="heading-{{ loop.index }}">
+          <button
+            class="accordion-button collapsed fw-bold text-uppercase"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#collapse-{{ loop.index }}"
+            aria-expanded="false"
+            aria-controls="collapse-{{ loop.index }}">
+            {{ folder_name }}
+          </button>
+        </h2>
+        <div
+          id="collapse-{{ loop.index }}"
+          class="accordion-collapse collapse"
+          aria-labelledby="heading-{{ loop.index }}"
+          data-bs-parent="#documentsAccordion">
+          <div class="accordion-body">
+            {% for template_name, pagination in templates.items() %}
+            <div class="mb-4">
+              <h6 class="fw-semibold text-secondary border-start border-4 ps-2 border-primary">{{ template_name }}</h6>
+
+              <div class="table-responsive">
+                <table class="table table-hover table-bordered table-sm align-middle">
+                  <thead class="table-light">
+                    <tr>
+                      <th class="text-uppercase small">Title</th>
+                      <th class="text-uppercase small">Upload Date</th>
+                      <th class="text-uppercase small">Uploaded By</th>
+                      <th class="text-uppercase small">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {% for doc in pagination.documents %}
+                    <tr>
+                      <td>{{ doc.Document_title }}</td>
+                      <td>{{ doc.created_at.strftime('%d-%m-%Y') }}</td>
+                      <td>{{ doc.uploaded_by }}</td>
+                      <td>
+                        <a
+                          href="{{ url_for('view_minutes', report_id=doc.id) }}"
+                          target="_blank"
+                          class="btn btn-sm btn-outline-primary">
+                          Open
+                        </a>
+                      </td>
+                    </tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- Pagination Controls for this block -->
+              <div class="d-flex justify-content-between align-items-center mb-4">
+                {% set page_param = pagination.page_param %} {% set current = pagination.current_page %} {% set total =
+                pagination.total_pages %}
+
+                <a
+                  href="{{ url_for('Audit_Manager_Dashboard_view_all_uploaded_documents', **{page_param: current - 1}) }}"
+                  class="btn btn-sm btn-outline-primary {% if current <= 1 %}disabled{% endif %}">
+                  <i class="fas fa-chevron-left"></i>
+                  Prev
+                </a>
+
+                <span class="mx-2 small text-muted">Page {{ current }} of {{ total }}</span>
+
+                <a
+                  href="{{ url_for('Audit_Manager_Dashboard_view_all_uploaded_documents', **{page_param: current + 1}) }}"
+                  class="btn btn-sm btn-outline-primary {% if current >= total %}disabled{% endif %}">
+                  Next
+                  <i class="fas fa-chevron-right"></i>
+                </a>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+
+      <div>
+        <div class="d-flex flex-column justify-content-between" style="flex: 1; min-width: 300px">
+          <!-- Documents Card -->
+          <div class="bg-white p-3 rounded shadow-sm flex-grow-1 mb-3">
+            <h5 class="fw-bold mb-3">UPLOADED TEMPLATE SUMMARY</h5>
+            <ul class="list-group list-group-flush small">
+              {% for item in sub_folder_counts %}
+              <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                {{ item.sub_folder_name }}
+                <span class="badge bg-secondary">{{ item.document_count }}</span>
+              </li>
+              {% endfor %}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
